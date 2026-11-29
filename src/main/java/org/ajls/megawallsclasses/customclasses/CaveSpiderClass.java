@@ -44,18 +44,43 @@ public class CaveSpiderClass extends AbstractCustomClass{
         player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 0, true, true));
         player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 100 , 0, true, true));
         float pitch = -abs(player.getLocation().getPitch());
+        float absPitch = abs(player.getLocation().getPitch());
+        int type;
+        double horizontalMultiplier;
+        double verticalMultiplier;
+        if (absPitch < 30) {
+            type = 0;
+            horizontalMultiplier = 1.9;
+            verticalMultiplier = 1;
+        }
+        else if (absPitch < 80) {
+            type = 1;
+            horizontalMultiplier = 1.5;
+            verticalMultiplier = 1.2;
+        }
+        else {
+            type = 2;
+            horizontalMultiplier = 0;
+            verticalMultiplier = 1.4;
+        }
+
+
         Location location = player.getLocation();
-        location.setPitch(pitch);
         Vector vector = location.getDirection();
+        vector.setY(0).normalize();
         String jumpType = "大跳";
         double velMultiplier = 1.3;
         if (caveSpiderMode.get(playerUUID) == 1) {
             jumpType = "小跳";
             velMultiplier = 1.2;
+
+            horizontalMultiplier*=0.8;
+            verticalMultiplier*=0.8;
         }
-        vector.setX(vector.getX() * 1.4);
-        vector.setZ(vector.getZ() * 1.4);
-        player.setVelocity(player.getVelocity().add(vector.multiply(velMultiplier)));
+//        vector.setX(vector.getX() * 1.4);
+//        vector.setZ(vector.getZ() * 1.4);
+//        player.setVelocity(player.getVelocity().add(vector.multiply(velMultiplier)));
+        player.setVelocity(new Vector(vector.getX() * horizontalMultiplier, verticalMultiplier, vector.getZ() * horizontalMultiplier));
 
         player.sendMessage(ChatColor.DARK_PURPLE + jumpType + " " + ChatColor.RED + "生命回复I 5s " +  ChatColor.GOLD + "伤害吸收I 5s");
         addEnergy(player, -100);

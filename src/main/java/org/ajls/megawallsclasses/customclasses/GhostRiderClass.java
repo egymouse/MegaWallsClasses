@@ -10,6 +10,7 @@ import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.MyListener;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.*;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.*;
@@ -18,6 +19,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
 import java.util.*;
 
@@ -189,6 +191,11 @@ public class GhostRiderClass extends AbstractCustomClass{
         }
 
         AbstractHorse skeletonHorse = abstractHorse;  //懒得改名了
+
+        Vector vector = player.getVelocity();
+        abstractHorse.setVelocity(vector);
+
+        abstractHorse.getAttribute(Attribute.GENERIC_STEP_HEIGHT).setBaseValue(2);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
 
         ghostRiderHorse_player.put(skeletonHorse.getUniqueId(), player.getUniqueId());
 //        skeletonHorse.setRearing(false);

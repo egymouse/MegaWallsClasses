@@ -136,6 +136,10 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 监守者聆听到人会显示信息， 对应的人也会显示 行踪暴露 然后只有不发光了再被聆听才会继续触发 需要可更新的优先队列（一个绑定hashmap，之后获取二叉堆的地址更新）
 
     //todo ## 解决方案
+    //todo 恶灵骑士马增加step 2 blocks height
+    //todo 我的世界mcp研究跳跃和速度包的覆盖特点
+    //todo 洞穴蜘蛛如果超过一段时间没用毒液之击就取消
+    //todo 幻变大师切换职业导致恶灵骑士的大招一直不消失
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //

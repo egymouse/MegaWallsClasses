@@ -155,7 +155,8 @@ public class Cooldown {
                         }
                     }
                     else if (index == 2) {
-                        if (classEnum == ClassEnum.GHOST_RIDER) {
+                        boolean isTF = ClassU.isTransformationMaster(player);
+                        if (classEnum == ClassEnum.GHOST_RIDER || isTF) {
                             GhostRiderClass.ghostRiderVenom.put(uuid, 0);
                             player.removePotionEffect(PotionEffectType.RESISTANCE);
                             if (!GhostRiderClass.ghostRiderHorse_player.containsValue(uuid)) {
