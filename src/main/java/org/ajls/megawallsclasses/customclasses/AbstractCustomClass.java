@@ -6,6 +6,7 @@ import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.megawallsclasses.inventory.item.ItemStackProvider;
+import org.ajls.megawallsclasses.inventory.key.ItemKind;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.layout.InventoryLayout;
@@ -101,21 +102,34 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         throw new IllegalStateException("No free inventory slot");
     }
 
+
+    public void addClassItem(ItemStackProvider itemStackProvider) {
+        addClassItem(itemStackProvider, 1);
+
+    }
+
+    public void addClassItem(ItemStackProvider itemStackProvider, int totalStacks) {
+        ItemStack itemStack = itemStackProvider.getItemStack();
+        ItemKindI itemKindI = ItemKind.getItemKindFromItemStack(itemStack);
+        addClassItem(itemKindI, itemStackProvider, totalStacks);
+    }
+
     //itemKind_itemStack每个类都有，来决定对应类的实例物品
     //inventoryLayout是默认的布局，classItemKind_count决定了职业默认物品以及数量（都是默认的）
     //玩家自己会保存，所以有load的都很简单，只需要查询itemKind_itemStack就行了
     //记得补充从config读取和写入的代码，还有默认没用布局时候获取默认布局的代码（读取玩家的通用默认布局，然后加入职业默认物品的itemKind就行了）
     //todo 记得改成slot: itemKind:count的格式
-    public void addClassItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider) {
-        addClassItem(itemKindE, itemStackProvider, 1);
+    //todo 加入自动注册classDiff，排除鱿鱼药和魔女药就行，当然其实如果能区分职业加入的和其他形式获取（鱿鱼药开局自带）的就好了
+    public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider) {
+        addClassItem(itemKindI, itemStackProvider, 1);
     }
 
-    public void addClassItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider, int totalStacks) {  //如果没indexes就默认加入第一个空位
+    public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider, int totalStacks) {  //如果没indexes就默认加入第一个空位
         ItemStack itemStack = itemStackProvider.getItemStack();
 // 注意：官方文档指出，服务器目前仅支持英语。若要支持其他语言，需要替换服务端jar内的语言文件。
-        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
-        itemKind_itemStack.put(itemKindE, itemStack);
-        classItemKind_totalStacks.put(itemKindE, totalStacks);
+        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindI.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
+        itemKind_itemStack.put(itemKindI, itemStack);
+        classItemKind_totalStacks.put(itemKindI, totalStacks);
     }
 
 

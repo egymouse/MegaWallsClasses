@@ -2,17 +2,16 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashBiMap;
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
-import org.ajls.megawallsclasses.BukkitTaskMap;
-import org.ajls.megawallsclasses.Cooldown;
-import org.ajls.megawallsclasses.MegaWallsClasses;
-import org.ajls.megawallsclasses.MyListener;
+import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -45,6 +44,30 @@ public class GhostRiderClass extends AbstractCustomClass{
 
     }
 
+    @Override
+    public ItemStack createClassSword() {
+        ItemStack classSword = ClassItemFactory.classSword(Material.NETHERITE_SWORD);
+        classSword.addEnchantment(Enchantment.SMITE, 3);
+        return classSword;
+    }
+
+    @Override
+    public void initializeClassItems() {
+        addClassItem(() -> {
+            ItemStack diamond_shovel = new ItemStack(Material.DIAMOND_SHOVEL, 1);
+            ItemStackU.setStringPersistentData(diamond_shovel, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+            return diamond_shovel;
+        });
+        addClassItem(() -> {
+            ItemStack snow_block_1 = new ItemStack(Material.SOUL_SAND, 64);
+            ItemStackU.setStringPersistentData(snow_block_1, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+            return snow_block_1;
+        }, 2);
+
+
+
+    }
+
 
     public static int GHOST_RIDER_NETHERRACK_DISAPPEAR_TIME = 4*20;
     public static int GHOST_RIDER_SOUL_SAND_DISAPPEAR_TIME = 4*20;
@@ -69,6 +92,8 @@ public class GhostRiderClass extends AbstractCustomClass{
         else {
             abstractHorse = getHorse(player, false);
         }
+
+        player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 114514, 0, true, true));
 
         GhostRiderRunnable ghostRiderRunnable = new GhostRiderRunnable(player, abstractHorse);
 
@@ -123,15 +148,17 @@ public class GhostRiderClass extends AbstractCustomClass{
 
     }
 
+
+    public static int GHOST_RIDER_BLOCK_RADIUS = 3;
     public static void activeNormalSkillTask(Player player) {
         if (player == null) return;
         UUID playerUUID = player.getUniqueId();
         BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
         BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.getPlugin(), () -> {
             Location location = player.getLocation();
-            for (int x = location.getBlockX() - 2; x <= location.getBlockX() + 2; x++) {
-                for (int y = location.getBlockY() - 2; y <= location.getBlockY() + 2; y++) {
-                    for (int z = location.getBlockZ() - 2; z <= location.getBlockZ() + 2; z++) {
+            for (int x = location.getBlockX() - GHOST_RIDER_BLOCK_RADIUS; x <= location.getBlockX() + GHOST_RIDER_BLOCK_RADIUS; x++) {
+                for (int y = location.getBlockY() - GHOST_RIDER_BLOCK_RADIUS; y <= location.getBlockY() + GHOST_RIDER_BLOCK_RADIUS; y++) {
+                    for (int z = location.getBlockZ() - GHOST_RIDER_BLOCK_RADIUS; z <= location.getBlockZ() + GHOST_RIDER_BLOCK_RADIUS; z++) {
                         Location blockLocation = new Location(location.getWorld(), x, y, z);
                         Block block = blockLocation.getBlock();
 //                        Location realBlockLocation = block.getLocation();
@@ -211,6 +238,31 @@ public class GhostRiderClass extends AbstractCustomClass{
     }
 
 
+    public static void judgeLoseHorse(Entity entity, boolean isDeath) {
+        if (!GhostRiderClass.ghostRiderHorse_player.containsKey(entity.getUniqueId())) return;
+
+        if (!isDeath) {
+            entity.remove();  //让马死的壮观一点
+        }
+
+
+        UUID playerUUID = GhostRiderClass.ghostRiderHorse_player.remove(entity.getUniqueId());
+        Player player = Bukkit.getPlayer(playerUUID);
+
+        Cooldown.player_passiveSkill1Cooldown.put(playerUUID, GhostRiderClass.GHOST_RIDER_HORSE_COOLDOWN);
+        GhostRiderClass.ghostRider_HorseTaskMap.remove(playerUUID);
+
+        if (player == null) return;
+        player.removePotionEffect(PotionEffectType.REGENERATION);
+        if (!Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+            player.getInventory().setHelmet(ClassItemFactory.ghostRiderPumpkin());
+        }
+        else {
+            GhostRiderClass.activeNormalSkillTask(player);
+        }
+    }
+
+
 
     public static void fusion(Player player) {
         player.sendMessage(ChatColor.DARK_PURPLE + " bruhbruh" + ChatColor.RED + "生命回复I 5s " +  ChatColor.GOLD + "伤害吸收I 5s");
@@ -247,9 +299,9 @@ public class GhostRiderClass extends AbstractCustomClass{
 
             horse.setRearing(false);  //todo 看看效果如何
             Location horseBlockLocation = horse.getLocation().toBlockLocation();
-            for (int x = horseBlockLocation.getBlockX() - 2; x <= horseBlockLocation.getBlockX() + 2; x++) {
-                for (int y = horseBlockLocation.getBlockY() - 2; y <= horseBlockLocation.getBlockY() + 2; y++) {
-                    for (int z = horseBlockLocation.getBlockZ() - 2; z <= horseBlockLocation.getBlockZ() + 2; z++) {
+            for (int x = horseBlockLocation.getBlockX() - GHOST_RIDER_BLOCK_RADIUS; x <= horseBlockLocation.getBlockX() + GHOST_RIDER_BLOCK_RADIUS; x++) {
+                for (int y = horseBlockLocation.getBlockY() - GHOST_RIDER_BLOCK_RADIUS; y <= horseBlockLocation.getBlockY() + GHOST_RIDER_BLOCK_RADIUS; y++) {
+                    for (int z = horseBlockLocation.getBlockZ() - GHOST_RIDER_BLOCK_RADIUS; z <= horseBlockLocation.getBlockZ() + GHOST_RIDER_BLOCK_RADIUS; z++) {
                         Location blockLocation = new Location(world, x, y, z);
 //                                blockLocation.getBlock().setType(Material.NETHERRACK);
                         Block block = blockLocation.getBlock();
@@ -349,9 +401,11 @@ public class GhostRiderClass extends AbstractCustomClass{
                 }
                 else if (ghostRiderSkillType == GhostRiderSkillType.SOUL_SAND) {
                     player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 1 , true, true));
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 60, 1 , true, true));
                 }
                 else if (ghostRiderSkillType == GhostRiderSkillType.OBSIDIAN) {
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 0 , true, true));//没用的，只是帅而已，火焰等效凋零2了
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 1 , true, true));//没用的，只是帅而已，火焰等效凋零2了
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 60, 1 , true, true));
                     if (player.getFireTicks() < 60) {
                         player.setFireTicks(60);  //todo 龙的弓和大招也一样
                     }

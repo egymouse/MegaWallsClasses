@@ -140,6 +140,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 我的世界mcp研究跳跃和速度包的覆盖特点
     //todo 洞穴蜘蛛如果超过一段时间没用毒液之击就取消
     //todo 幻变大师切换职业导致恶灵骑士的大招一直不消失
+    //todo 重写原版potion,使得职业自定义效果可以随时移除而不影响原版 想一想数据结构
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //

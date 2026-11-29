@@ -2140,13 +2140,13 @@ public class MyListener implements Listener {
     @EventHandler
     public void onEntityDismount(EntityDismountEvent event) {
         Entity dismounted = event.getDismounted();  // horse etc
-        Entity entity = event.getEntity();  // player etc
+        Entity rider = event.getEntity();  // player etc
         UUID dismountedUUID = dismounted.getUniqueId();
-        if (entity instanceof Player) {
-            Player player = (Player) entity;
+        if (rider instanceof Player) {
+            Player player = (Player) rider;
             UUID playerUUID = player.getUniqueId();
             if (elaina_slime.containsValue(dismountedUUID)) {
-                if (entity instanceof Player) {
+                if (rider instanceof Player) {
                     elaina_passive_skill_2_disable(player);
                 }
 
@@ -2160,18 +2160,8 @@ public class MyListener implements Listener {
                     task.cancel();
                 }
             }
-            else if (GhostRiderClass.ghostRiderHorse_player.containsKey(dismounted.getUniqueId())) {
-                GhostRiderClass.ghostRiderHorse_player.remove(dismounted.getUniqueId());
-                dismounted.remove();
-                Cooldown.player_passiveSkill1Cooldown.put(playerUUID, GhostRiderClass.GHOST_RIDER_HORSE_COOLDOWN);
-                GhostRiderClass.ghostRider_HorseTaskMap.remove(player.getUniqueId());
-                if (!Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
-                    player.getInventory().setHelmet(ClassItemFactory.ghostRiderPumpkin());
-                }
-                else {
-                    GhostRiderClass.activeNormalSkillTask(player);
-                }
-            }
+
+            GhostRiderClass.judgeLoseHorse(dismounted, false);
         }
 
     }
@@ -2454,21 +2444,6 @@ public class MyListener implements Listener {
                 task.cancel();
             }
         }
-        else if (GhostRiderClass.ghostRiderHorse_player.containsKey(entity.getUniqueId())) {
-            UUID playerUUID = GhostRiderClass.ghostRiderHorse_player.remove(entity.getUniqueId());
-            Cooldown.player_passiveSkill1Cooldown.put(playerUUID, GhostRiderClass.GHOST_RIDER_HORSE_COOLDOWN);
-            GhostRiderClass.ghostRider_HorseTaskMap.remove(playerUUID);
-            Player player = Bukkit.getPlayer(playerUUID);
-            if (player != null) {
-                if (!Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
-                    player.getInventory().setHelmet(ClassItemFactory.ghostRiderPumpkin());
-                }
-                else {
-                    GhostRiderClass.activeNormalSkillTask(player);
-                }
-            }
-
-        }
         else if (wither_team.containsKey(entityUUID)) {
             String teamName = wither_team.remove(entityUUID);
             witherDeadTeams.add(teamName);
@@ -2512,6 +2487,10 @@ public class MyListener implements Listener {
             Player elaina = getPlayer(HashMapUtils.getFirstKey(entityUUID, elaina_slime));
             elaina_passive_skill_2_disable(elaina);
         }
+
+        GhostRiderClass.judgeLoseHorse(entity, true);
+
+
 
     }
 
@@ -3321,10 +3300,11 @@ public class MyListener implements Listener {
                 InitializeClass.warden_initialize_class(player);
                 break;
             case 31:
-                chestplate = getClassItem(Material.IRON_CHESTPLATE);
-                chestplate.addEnchantment(Enchantment.PROTECTION, 1);
+//                chestplate = getClassItem(Material.IRON_CHESTPLATE);
+//                chestplate.addEnchantment(Enchantment.PROTECTION, 1);
                 helmet = ClassItemFactory.ghostRiderPumpkin();
                 leggings = getClassItem(Material.NETHERITE_LEGGINGS);
+                leggings.addEnchantment(Enchantment.PROTECTION, 3);
                 boots = getClassItem(Material.NETHERITE_BOOTS);
                 boots.addEnchantment(Enchantment.SOUL_SPEED, 3);
                 boots.addEnchantment(Enchantment.FIRE_PROTECTION, 1);

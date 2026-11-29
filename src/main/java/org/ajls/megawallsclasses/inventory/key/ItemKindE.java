@@ -118,6 +118,10 @@ public enum ItemKindE implements ItemKindI{
         BY_ID.put(id, kind);
     }
 
+
+    public static Map<String, ItemKindI> getByIDMap() {
+        return BY_ID;
+    }
     public static ItemKindI fromId(String id) {
         ItemKindI kind = BY_ID.get(id);
         if (kind == null) {
