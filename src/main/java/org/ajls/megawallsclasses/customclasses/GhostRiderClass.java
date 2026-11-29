@@ -62,7 +62,7 @@ public class GhostRiderClass extends AbstractCustomClass{
             ItemStack snow_block_1 = new ItemStack(Material.SOUL_SAND, 64);
             ItemStackU.setStringPersistentData(snow_block_1, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
             return snow_block_1;
-        }, 2);
+        }, 3);
 
 
 

@@ -5,6 +5,8 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Locale;
+
 public class ItemKind implements ItemKindI{
 
 
@@ -25,7 +27,7 @@ public class ItemKind implements ItemKindI{
             return null;
         }
         Material material = itemStack.getType();
-        return material.name();
+        return material.name().toLowerCase(Locale.ENGLISH);
     }
 
     public ItemKind(String id) {
