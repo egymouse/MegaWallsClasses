@@ -2,11 +2,8 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HaxhMap;
-import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
-import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;

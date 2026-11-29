@@ -1,10 +1,8 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import org.ajls.megawallsclasses.InitializeClass;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 public class WardenClass extends AbstractCustomClass {
@@ -27,7 +25,7 @@ public class WardenClass extends AbstractCustomClass {
 
     @Override
     public void initializeClassItems() {
-        addClassItem(ItemKind.WARDEN_SENSOR, () -> {
+        addClassItem(ItemKindE.WARDEN_SENSOR, () -> {
             return ClassItemFactory.wardenSensor();
         });
     }

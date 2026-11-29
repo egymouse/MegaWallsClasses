@@ -6,53 +6,35 @@ import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.megawallsclasses.inventory.item.ItemStackProvider;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.layout.InventoryLayout;
 import org.ajls.trackercompass.CompassItemStack;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
 
-import static org.ajls.megawallsclasses.ActiveSkills.*;
-import static org.ajls.megawallsclasses.ActiveSkills.creeper_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.drownking_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.entity_303_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.mole_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.shaman_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.skeleton_lord_active_skill_1;
-import static org.ajls.megawallsclasses.ActiveSkills.skeleton_lord_active_skill_2;
-import static org.ajls.megawallsclasses.ActiveSkills.spider_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.squid_active_skill;
 import static org.ajls.megawallsclasses.ActiveSkills.transformation_master_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.undead_knight_active_skill;
-import static org.ajls.megawallsclasses.ActiveSkills.warden_active_skill;
 import static org.ajls.megawallsclasses.EnergyAccumulate.addEnergy;
 import static org.ajls.megawallsclasses.GamemodeUtils.isPlayerPlayable;
 import static org.ajls.megawallsclasses.ItemStackModify.*;
 import static org.ajls.megawallsclasses.MegaWallsClasses.getPlugin;
 import static org.ajls.megawallsclasses.ScoreboardsAndTeams.getScore;
-import static org.ajls.megawallsclasses.ScoreboardsAndTeams.setScore;
-import static org.bukkit.Bukkit.getServer;
 import static org.bukkit.Bukkit.getWorld;
 
 public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象类implement之前那个接口的，但算了反正一样
     private ClassEnum classEnum = null;  // 存储注入的枚举
-    public Map<ItemKind, ItemStack> itemKind_itemStack = new HashMap<>();  //不同的职业 同类物品对应不同的itemStack
+    public Map<ItemKindI, ItemStack> itemKind_itemStack = new HashMap<>();  //不同的职业 同类物品对应不同的itemStack
     public InventoryLayout inventoryLayout = new InventoryLayout();  //直接static，毕竟其他职业以玩家自定义默认物品配置来加载
-    public HashMap<ItemKind, Integer> classItemKind_totalStacks = new HashMap<>();
+    public HashMap<ItemKindI, Integer> classItemKind_totalStacks = new HashMap<>();
 
     AbstractCustomClass() {
     }
@@ -78,22 +60,22 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
                 .getClassShortName(classId);
     }
 
-    public void addCommonItem(ItemKind itemKind, ItemStackProvider itemStackProvider, int... indexes) {  //如果没indexes就默认加入第一个空位
+    public void addCommonItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider, int... indexes) {  //如果没indexes就默认加入第一个空位
         //传入的只能是一维数组 要实现指定位置+数量很麻烦
         ItemStack itemStack = itemStackProvider.getItemStack();
-        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKind.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
-        itemKind_itemStack.put(itemKind, itemStack);
+        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
+        itemKind_itemStack.put(itemKindE, itemStack);
 
         if (this.classEnum == ClassEnum.NONE) {
             if (indexes != null && indexes.length > 0) {
                 for (int i = 0; i < indexes.length; i++) {
-                    inventoryLayout.setSlot(indexes[i], itemKind, itemStack.getAmount());
+                    inventoryLayout.setSlot(indexes[i], itemKindE, itemStack.getAmount());
                 }
             }
             else {
                 //say 有bug
                 int freeSlot = findFirstFreeSlot(inventoryLayout);
-                inventoryLayout.setSlot(freeSlot, itemKind, itemStack.getAmount());
+                inventoryLayout.setSlot(freeSlot, itemKindE, itemStack.getAmount());
             }
 
         }
@@ -124,16 +106,16 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     //玩家自己会保存，所以有load的都很简单，只需要查询itemKind_itemStack就行了
     //记得补充从config读取和写入的代码，还有默认没用布局时候获取默认布局的代码（读取玩家的通用默认布局，然后加入职业默认物品的itemKind就行了）
     //todo 记得改成slot: itemKind:count的格式
-    public void addClassItem(ItemKind itemKind, ItemStackProvider itemStackProvider) {
-        addClassItem(itemKind, itemStackProvider, 1);
+    public void addClassItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider) {
+        addClassItem(itemKindE, itemStackProvider, 1);
     }
 
-    public void addClassItem(ItemKind itemKind, ItemStackProvider itemStackProvider, int totalStacks) {  //如果没indexes就默认加入第一个空位
+    public void addClassItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider, int totalStacks) {  //如果没indexes就默认加入第一个空位
         ItemStack itemStack = itemStackProvider.getItemStack();
 // 注意：官方文档指出，服务器目前仅支持英语。若要支持其他语言，需要替换服务端jar内的语言文件。
-        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKind.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
-        itemKind_itemStack.put(itemKind, itemStack);
-        classItemKind_totalStacks.put(itemKind, totalStacks);
+        ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
+        itemKind_itemStack.put(itemKindE, itemStack);
+        classItemKind_totalStacks.put(itemKindE, totalStacks);
     }
 
 
@@ -152,19 +134,19 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         // 只有none使用时候是默认配置+物品对应，那其他class使用的时候就需要对应处理了
         // 比方说addItem只是加入一个hashset，然后根据是initialize还是inject layout来决定
 
-        addCommonItem(ItemKind.TOOLKIT, () -> {
+        addCommonItem(ItemKindE.TOOLKIT, () -> {
             ItemStack item = new ItemStack(Material.CLOCK);
             setDisplayName(item, "超级战墙工具箱");
             setClassItem(item);
             return item;
         }, 0);
-        addCommonItem(ItemKind.COMPASS, () -> {
+        addCommonItem(ItemKindE.COMPASS, () -> {
             ItemStack item =  CompassItemStack.trackerCompass.clone();
 //            ItemStackModify.setClassItem(item);
             return item;
 //            return CompassItemStack.trackerCompass.clone();
         }, 1);
-        addCommonItem(ItemKind.PICKAXE, () -> {
+        addCommonItem(ItemKindE.PICKAXE, () -> {
             ItemStack item = new ItemStack(Material.DIAMOND_PICKAXE);
 //            setDisplayName(item, "diamond_pickaxe");
             setUnbreakable(item);
@@ -172,18 +154,18 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
             setClassItem(item);
             return item;
         }, 2);
-        addCommonItem(ItemKind.ENDER_CHEST, () -> {
+        addCommonItem(ItemKindE.ENDER_CHEST, () -> {
             ItemStack ender_chest = new ItemStack(Material.ENDER_CHEST);
             setClassItem(ender_chest);
             return ender_chest;
         }, 13);
-        addCommonItem(ItemKind.NETHER_STAR, () -> {
+        addCommonItem(ItemKindE.NETHER_STAR, () -> {
             ItemStack nether_star = new ItemStack(Material.NETHER_STAR);
             setClassItem(nether_star);
             return nether_star;
         }, 17);
 
-        addCommonItem(ItemKind.SWORD, () -> {
+        addCommonItem(ItemKindE.SWORD, () -> {
 //            ItemStack iron_sword = new ItemStack(Material.IRON_SWORD);
 ////            setDisplayName(iron_sword, "iron_sword");
 //            setUnbreakable(iron_sword);
@@ -194,44 +176,44 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
             return createClassSword();
         }, 5);
 
-        addCommonItem(ItemKind.FOOD, () -> {
+        addCommonItem(ItemKindE.FOOD, () -> {
             ItemStack cooked_porkchop = new ItemStack(Material.COOKED_PORKCHOP, 64);
             return cooked_porkchop;
         }, 6);
 
-        addCommonItem(ItemKind.BOW, () -> {
+        addCommonItem(ItemKindE.BOW, () -> {
             return createClassBow();
         }, 7);
 
-        addCommonItem(ItemKind.SPEED_POTION, () -> {
+        addCommonItem(ItemKindE.SPEED_POTION, () -> {
             return createSpeedPotion();
         }, 10);
 
-        addCommonItem(ItemKind.HEAL_POTION, () -> {
+        addCommonItem(ItemKindE.HEAL_POTION, () -> {
             return createHealthPotion();
         }, 8);
-        addCommonItem(ItemKind.ARROW, () -> {
+        addCommonItem(ItemKindE.ARROW, () -> {
             return new ItemStack(Material.ARROW, 64);
         }, 12);
-        addCommonItem(ItemKind.COBBLESTONE, () -> {
+        addCommonItem(ItemKindE.COBBLESTONE, () -> {
             return new ItemStack(Material.COBBLESTONE, 64);
         }, 3, 19, 20, 21);
-        addCommonItem(ItemKind.PLANKS, () -> {
+        addCommonItem(ItemKindE.PLANKS, () -> {
             return new ItemStack(Material.OAK_PLANKS, 64);
         }, 14, 22, 23, 24);
-        addCommonItem(ItemKind.AXE, () -> {
+        addCommonItem(ItemKindE.AXE, () -> {
             return new ItemStack(Material.IRON_AXE, 1);
         }, 15);
-        addCommonItem(ItemKind.HAY_BLOCK, () -> {
+        addCommonItem(ItemKindE.HAY_BLOCK, () -> {
             return new ItemStack(Material.HAY_BLOCK, 16);
         }, 16);
-        addCommonItem(ItemKind.SQUID_POTION, () -> {
+        addCommonItem(ItemKindE.SQUID_POTION, () -> {
             return ClassItemFactory.squidPotion();
         }, 4);
-        addCommonItem(ItemKind.SHOVEL, () -> {
+        addCommonItem(ItemKindE.SHOVEL, () -> {
             return new ItemStack(Material.IRON_SHOVEL, 1);
         }, 17);
-        addCommonItem(ItemKind.HOE, () -> {
+        addCommonItem(ItemKindE.HOE, () -> {
             return new ItemStack(Material.IRON_HOE, 1);
         }, 18);
 
@@ -253,7 +235,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
      * 根据 key 生成真实物品。
      * 大部分职业不需要重写全部，只重写 getSwordMaterial / getBow / getPotionProfile 即可。
      */
-    public ItemStack createInventoryItem(ItemKind kind, int count) {
+    public ItemStack createInventoryItem(ItemKindI kind, int count) {
         ItemStack itemStack = itemKind_itemStack.get(kind).clone();
         if (count > 0) {
             itemStack.setAmount(count);
@@ -343,9 +325,9 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 //        return getDefaultLayoutKeys().contains(key);
 //    }
 
-    public int getPotionCount(ItemKind kind) {
-        if (kind == ItemKind.HEAL_POTION) return getHealthPotionAmount();
-        if (kind == ItemKind.SPEED_POTION) return getSpeedPotionAmount();
+    public int getPotionCount(ItemKindE kind) {
+        if (kind == ItemKindE.HEAL_POTION) return getHealthPotionAmount();
+        if (kind == ItemKindE.SPEED_POTION) return getSpeedPotionAmount();
         return 1;
     }
 

@@ -5,13 +5,12 @@ import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.ajls.megawallsclasses.customclasses.WardenClass;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.inventory.key.LayoutKey;
 import org.ajls.megawallsclasses.utils.PotionU;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
@@ -116,7 +115,7 @@ public final class ClassItemFactory {
         setDisplayName(item, "snowman_blood_block");
         setClassItem(item);
 
-        return mark(LayoutKey.of(ItemKind.SNOWMAN_SNOW_BLOCK), item);
+        return mark(LayoutKey.of(ItemKindE.SNOWMAN_SNOW_BLOCK), item);
     }
 
     public static ItemStack molePie() {
@@ -125,7 +124,7 @@ public final class ClassItemFactory {
         addLore(item, "junk_food");
 //        setClassItem(item);
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
-        return mark(LayoutKey.of(ItemKind.MOLE_PIE), item);
+        return mark(LayoutKey.of(ItemKindE.MOLE_PIE), item);
     }
 
     public static ItemStack moleBeef() {
@@ -134,7 +133,7 @@ public final class ClassItemFactory {
         addLore(item, "junk_food");
 //        setClassItem(item);
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
-        return mark(LayoutKey.of(ItemKind.MOLE_BEEF), item);
+        return mark(LayoutKey.of(ItemKindE.MOLE_BEEF), item);
     }
 
     public static ItemStack wardenSensor() {
@@ -142,13 +141,13 @@ public final class ClassItemFactory {
 //        setDisplayName(item, "warden_sensor");
 //        setClassItem(item);
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
-        return mark(LayoutKey.of(ItemKind.WARDEN_SENSOR), item);
+        return mark(LayoutKey.of(ItemKindE.WARDEN_SENSOR), item);
     }
 
     public static ItemStack caveSpiderShovel() {
         ItemStack item = new ItemStack(Material.IRON_SHOVEL, 1);
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
-        return mark(LayoutKey.of(ItemKind.CAVE_SPIDER_SHOVEL), item);
+        return mark(LayoutKey.of(ItemKindE.CAVE_SPIDER_SHOVEL), item);
     }
 
     public static ItemStack ghostRiderPumpkin() {

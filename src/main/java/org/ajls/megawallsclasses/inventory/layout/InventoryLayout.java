@@ -1,13 +1,13 @@
 package org.ajls.megawallsclasses.inventory.layout;
 
 import org.ajls.megawallsclasses.inventory.key.ItemCount;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.key.LayoutKey;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.OptionalInt;
 
 public class InventoryLayout {
 
@@ -25,8 +25,8 @@ public class InventoryLayout {
     }
 
 
-    public void setSlot(int slot, ItemKind itemKind, int count) {
-        setSlot(slot, new ItemCount(itemKind, count));
+    public void setSlot(int slot, ItemKindI itemKindI, int count) {
+        setSlot(slot, new ItemCount(itemKindI, count));
     }
 
     public void setSlot(int slot, ItemCount itemCount) {
@@ -36,8 +36,8 @@ public class InventoryLayout {
         slots.put(slot, itemCount);
     }
 
-    public void setSlot(int slot, ItemKind itemKind) {
-        setSlot(slot, itemKind, -1);
+    public void setSlot(int slot, ItemKindE itemKindE) {
+        setSlot(slot, itemKindE, -1);
     }
 
     public void removeSlot(int slot) {

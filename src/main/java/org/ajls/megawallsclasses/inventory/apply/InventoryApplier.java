@@ -6,10 +6,10 @@ import org.ajls.megawallsclasses.ClassU;
 import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.ajls.megawallsclasses.inventory.key.ItemCount;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.layout.InventoryLayout;
 import org.ajls.megawallsclasses.inventory.layout.LayoutRepository;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -48,10 +48,10 @@ public class InventoryApplier {
         for (Map.Entry<Integer, ItemCount> entry : layoutMap.entrySet()) {
             Integer slot = entry.getKey();
             ItemCount itemCount = entry.getValue();
-            ItemKind itemKind = itemCount.getKind();
+            ItemKindI itemKindI = itemCount.getKind();
             int count = itemCount.getCount();
 
-            ItemStack itemStack = customClass.createInventoryItem(itemKind, count);
+            ItemStack itemStack = customClass.createInventoryItem(itemKindI, count);
             String itemType = ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
             String itemCategory = ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
             if (TFImitate) {

@@ -6,7 +6,8 @@ import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.ajls.megawallsclasses.inventory.key.ItemCount;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.key.LayoutKey;
 import org.ajls.megawallsclasses.inventory.layout.InventoryLayout;
 import org.ajls.megawallsclasses.inventory.layout.LayoutRepository;
@@ -39,8 +40,8 @@ public class InventoryOrderEditor {
             int slot = entry.getKey();
             ItemCount itemCount = entry.getValue();
             int count = itemCount.getCount();
-            ItemKind itemKind = itemCount.getKind();
-            ItemStack itemStack = abstractCustomClass.createInventoryItem(itemKind, count);
+            ItemKindI itemKindI = itemCount.getKind();
+            ItemStack itemStack = abstractCustomClass.createInventoryItem(itemKindI, count);
 
             inventory.setItem(slot, itemStack);
         }
@@ -104,7 +105,7 @@ public class InventoryOrderEditor {
             String keyId = ItemStackU.getStringPersistentData(item, NameSpacedKeys.ITEM_TYPE);
             if (keyId == null) continue;
 
-            layout.setSlot(slot, ItemKind.fromId(keyId), item.getAmount());
+            layout.setSlot(slot, ItemKindE.fromId(keyId), item.getAmount());
         }
 
         return layout;

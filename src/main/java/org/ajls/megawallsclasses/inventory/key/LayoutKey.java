@@ -4,10 +4,10 @@ import java.util.Objects;
 
 public final class LayoutKey {
 
-    private final ItemKind kind;
+    private final ItemKindI kind;
     private final int index;
 
-    private LayoutKey(ItemKind kind, int index) {
+    private LayoutKey(ItemKindI kind, int index) {
         if (index < 1) {
             throw new IllegalArgumentException("index must >= 1");
         }
@@ -15,15 +15,15 @@ public final class LayoutKey {
         this.index = index;
     }
 
-    public static LayoutKey of(ItemKind kind) {
+    public static LayoutKey of(ItemKindI kind) {
         return new LayoutKey(kind, 1);
     }
 
-    public static LayoutKey of(ItemKind kind, int index) {
+    public static LayoutKey of(ItemKindI kind, int index) {
         return new LayoutKey(kind, index);
     }
 
-    public ItemKind kind() {
+    public ItemKindI kind() {
         return kind;
     }
 
@@ -57,7 +57,7 @@ public final class LayoutKey {
 
     public static LayoutKey fromId(String id) {
         int lastUnderscore = id.lastIndexOf('_');
-        final ItemKind kind;
+        final ItemKindI kind;
         final int index;
 
         if (lastUnderscore != -1) {
@@ -66,16 +66,16 @@ public final class LayoutKey {
             String indexStr = id.substring(lastUnderscore + 1);
             // 判断末尾是不是数字，防止类似 a_b_c 这种末尾不是数字的情况
             if (isNumeric(indexStr)) {
-                kind = ItemKind.fromId(kindPart);
+                kind = ItemKindE.fromId(kindPart);
                 index = Integer.parseInt(indexStr);
             } else {
                 // 末尾不是数字，整体当作kind，index默认1
-                kind = ItemKind.fromId(id);
+                kind = ItemKindE.fromId(id);
                 index = 1;
             }
         } else {
             // 没有下划线
-            kind = ItemKind.fromId(id);
+            kind = ItemKindE.fromId(id);
             index = 1;
         }
         return LayoutKey.of(kind, index);

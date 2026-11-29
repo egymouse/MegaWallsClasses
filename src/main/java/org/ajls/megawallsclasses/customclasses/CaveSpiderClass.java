@@ -2,11 +2,9 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.megawallsclasses.ClassEnum;
-import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -31,7 +29,7 @@ public class CaveSpiderClass extends AbstractCustomClass{
 
     @Override
     public void initializeClassItems() {
-        addClassItem(ItemKind.CAVE_SPIDER_SHOVEL, ClassItemFactory::caveSpiderShovel);
+        addClassItem(ItemKindE.CAVE_SPIDER_SHOVEL, ClassItemFactory::caveSpiderShovel);
     }
 
     public static final int CAVE_SPIDER_VENOM_MAX = 4;

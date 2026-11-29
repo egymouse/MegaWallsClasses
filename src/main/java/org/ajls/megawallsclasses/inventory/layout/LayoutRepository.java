@@ -5,7 +5,8 @@ import org.ajls.megawallsclasses.ClassEnum;
 import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.ajls.megawallsclasses.inventory.key.ItemCount;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -50,12 +51,12 @@ public class LayoutRepository {
 
 
 
-        for (Map.Entry<ItemKind, Integer> entry : customClass.classItemKind_totalStacks.entrySet()) {
-            ItemKind itemKind = entry.getKey();
+        for (Map.Entry<ItemKindI, Integer> entry : customClass.classItemKind_totalStacks.entrySet()) {
+            ItemKindI itemKindI = entry.getKey();
             int amount = entry.getValue();
             for (int i = 0; i < amount; i++) {
                 int freeslot = AbstractCustomClass.findFirstFreeSlot(commonLayout);
-                commonLayout.setSlot(freeslot, itemKind, -1);
+                commonLayout.setSlot(freeslot, itemKindI, -1);
             }
         }
 
@@ -79,25 +80,25 @@ public class LayoutRepository {
         for (Map.Entry<Integer, ItemCount> entry : new ArrayList<>(layoutMap.entrySet())) {  //防止玩家把血药和速度药拆开了
             int slot = entry.getKey();
             ItemCount itemCount = entry.getValue();
-            ItemKind itemKind = itemCount.getKind();
+            ItemKindI itemKindI = itemCount.getKind();
             int count = itemCount.getCount();
-            if (itemKind == ItemKind.SPEED_POTION) {
+            if (itemKindI == ItemKindE.SPEED_POTION) {
                 if (speed) {
                     inventoryLayout.removeSlot(slot);
                 }
                 else {
-                    ItemCount newItemCount = new ItemCount(itemKind, -1);
+                    ItemCount newItemCount = new ItemCount(itemKindI, -1);
                     inventoryLayout.setSlot(slot, newItemCount);
                     speed = true;
                 }
 
             }
-            else if (itemKind == ItemKind.HEAL_POTION) {
+            else if (itemKindI == ItemKindE.HEAL_POTION) {
                 if (health) {
                     inventoryLayout.removeSlot(slot);
                 }
                 else {
-                    ItemCount newItemCount = new ItemCount(itemKind, -1);
+                    ItemCount newItemCount = new ItemCount(itemKindI, -1);
                     inventoryLayout.setSlot(slot, newItemCount);
                     health = true;
                 }
@@ -157,9 +158,9 @@ public class LayoutRepository {
             ConfigurationSection slotSection = section.getConfigurationSection(slotString);
             slotSection.getKeys(false).forEach(key -> {
                 int count = slotSection.getInt(key);
-                ItemKind itemKind = ItemKind.fromId(key);
+                ItemKindI itemKindI = ItemKindE.fromId(key);
 //                    ConfigurationSection kindSection = slotSection.getConfigurationSection(key);
-                layout.setSlot(slot, itemKind, count);
+                layout.setSlot(slot, itemKindI, count);
 
             });
 

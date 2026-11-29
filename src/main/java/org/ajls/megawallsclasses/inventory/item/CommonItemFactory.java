@@ -2,7 +2,6 @@ package org.ajls.megawallsclasses.inventory.item;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.NameSpacedKeys;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
 import org.ajls.megawallsclasses.inventory.key.LayoutKey;
 import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.Material;
@@ -11,6 +10,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 import static org.ajls.megawallsclasses.ItemStackModify.*;
+import static org.ajls.megawallsclasses.inventory.key.ItemKindE.*;
 
 public final class CommonItemFactory {
 

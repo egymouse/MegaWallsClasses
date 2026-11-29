@@ -3,10 +3,10 @@ package org.ajls.megawallsclasses.inventory.key;
 import java.util.Objects;
 
 public final class ItemCount {
-    private final ItemKind kind;
+    private final ItemKindI kind;
     private final int count;
 
-    public ItemCount(ItemKind kind, int count) {
+    public ItemCount(ItemKindI kind, int count) {
 //        if (count < 0) {
 //            throw new IllegalArgumentException("Count cannot be negative");
 //        }
@@ -14,7 +14,7 @@ public final class ItemCount {
         this.count = count;
     }
 
-    public ItemKind getKind() { return kind; }
+    public ItemKindI getKind() { return kind; }
     public int getCount() { return count; }
 
     @Override
