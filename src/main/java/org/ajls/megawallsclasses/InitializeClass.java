@@ -364,6 +364,12 @@ public class InitializeClass {
     }
 
 
+    public static ItemStack getSuperpowerClassDefaultItem(Material material) {
+        //方便以后统一修改 目前就是原版物品
+        return new ItemStack(material);
+    }
+
+
     //entity 303
     public static void entity_303_initialize_class(Player player) {
         initializeClassBase(player);

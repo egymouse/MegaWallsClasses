@@ -17,6 +17,7 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wither;
+import org.bukkit.entity.WitherSkull;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -276,6 +277,11 @@ public final class MegaWallsClasses extends JavaPlugin {
 
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
+                            if (classEnum == ClassEnum.WITHER_GUARDIAN) {
+                                if (Bukkit.getCurrentTick() % 20 == 0) {
+                                    WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
+                                }
+                            }
                         }
                     }
                 }

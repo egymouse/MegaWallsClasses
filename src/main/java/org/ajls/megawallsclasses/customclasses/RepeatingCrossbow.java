@@ -1,35 +1,39 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.megawallsclasses.InitializeClass;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 public class RepeatingCrossbow extends AbstractCustomClass{
     @Override
+    public ItemStack createClassSword() {
+        ItemStack classSword = this.superpowerClassSword(Material.NETHERITE_SWORD);
+        return classSword;
+    }
+
+    @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getClassItem(Material.DIAMOND_HELMET, false);
+        ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.LEATHER_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getClassItem(Material.IRON_CHESTPLATE, false);
-        chestplate.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+        ItemStack chestplate = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = InitializeClass.getClassItem(Material.GOLDEN_LEGGINGS, false);
+        ItemStack leggings = InitializeClass.getSuperpowerClassDefaultItem(Material.NETHERITE_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getClassItem(Material.NETHERITE_BOOTS, false);
-        boots.addEnchantment(Enchantment.SOUL_SPEED, 2);
-        boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
+        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.DIAMOND_BOOTS);
         return boots;
 
     }

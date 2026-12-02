@@ -50,6 +50,8 @@ public class InventoryManager {
         setDisplayName(domcerClassNormal, "d服职业");
         ItemStack domcerClassLegendary = new ItemStack(Material.NETHERITE_SWORD);
         setDisplayName(domcerClassLegendary, "d服传奇职业");
+        ItemStack superpowerClass = new ItemStack(Material.TRIDENT, 1);
+        setDisplayName(superpowerClass, "超能力职业大乱斗职业");
 
         inventory.setItem(0,class_selection);
         inventory.setItem(1,reorder_inventory);
@@ -58,6 +60,7 @@ public class InventoryManager {
         inventory.setItem(4,documents);
         inventory.setItem(5,domcerClassNormal);
         inventory.setItem(6,domcerClassLegendary);
+        inventory.setItem(7,superpowerClass);
         return inventory;
     }
 
@@ -74,6 +77,17 @@ public class InventoryManager {
         ItemStack cave_spider = new ItemStack(Material.SPIDER_EYE, 1);
         setDisplayName(cave_spider, "洞穴蜘蛛");
         inventory.setItem(16, cave_spider);
+        return inventory;
+    }
+
+    public static Inventory createSuperpowerClassSelectionInventory(Player player) {
+        Inventory inventory = Bukkit.createInventory(player, 36, "Superpower Class Selection");
+        for (ClassEnum classEnum : ClassEnum.values()) {
+            if (classEnum.classId > 2000 && classEnum.classId < 3000) {
+                ItemStack itemStack = classEnum.customClass.getClassSelectionItemStack();
+                inventory.setItem(classEnum.classId-2001, itemStack);
+            }
+        }
         return inventory;
     }
 
@@ -579,10 +593,12 @@ public class InventoryManager {
         return health;
     }
 
+    @Deprecated
     public static ItemStack getClassSword(Material material) {
         return getClassSword(material, true);
     }
 
+    @Deprecated
     public static ItemStack getClassSword(Material material, boolean unbreaking) {
         ItemStack classSword = new ItemStack(material);
         setDisplayName(classSword, "iron_sword");
@@ -596,9 +612,12 @@ public class InventoryManager {
         return classSword;
     }
 
+    @Deprecated
     public static ItemStack getClassBow() {
         return getClassBow(null, 0);
     }
+
+    @Deprecated
     public static ItemStack getClassBow(Enchantment enchantment, int level) {
         ItemStack classBow = new ItemStack(Material.BOW);
         setDisplayName(classBow, "bow");

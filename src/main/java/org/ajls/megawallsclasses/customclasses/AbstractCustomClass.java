@@ -193,8 +193,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         }, 5);
 
         addCommonItem(ItemKindE.FOOD, () -> {
-            ItemStack cooked_porkchop = new ItemStack(Material.COOKED_PORKCHOP, 64);
-            return cooked_porkchop;
+            return createClassFood();
         }, 6);
 
         addCommonItem(ItemKindE.BOW, () -> {
@@ -277,6 +276,22 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         return ClassItemFactory.classSword(Material.IRON_SWORD);
 
         //可以用ClassItemFactory的模板来快速加载职业武器
+    }
+
+    public ItemStack createClassFood() {
+        return new ItemStack(Material.COOKED_PORKCHOP, 64);
+    }
+
+
+    public ItemStack superpowerClassSword(Material material) {
+        return ClassItemFactory.superpowerClassSword(material, getClassEnum());
+    }
+
+
+    public ItemStack getClassSelectionItemStack() {
+        ItemStack itemStack = new ItemStack(Material.BARRIER, 1);
+        ItemStackU.setDisplayName(itemStack, "无职业");
+        return itemStack;
     }
 
 

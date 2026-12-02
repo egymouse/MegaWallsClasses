@@ -671,6 +671,10 @@ public class MyListener implements Listener {
             isClassSelection= true;
             classOffset = 200;
         }
+        else if (title.equals("DSuperpower Class Selection")) {
+            isClassSelection= true;
+            classOffset = 2000;
+        }
         if (isClassSelection) {
             if (event.getClickedInventory() == null) return;
             if (event.getClickedInventory().getType() != InventoryType.CHEST) return;  // and cancel event
@@ -933,6 +937,9 @@ public class MyListener implements Listener {
                                 break;
                             case 6:
                                 player.openInventory(createDomcerLegendaryClassSelectionInventory(player));
+                                break;
+                            case 8:
+                                player.openInventory(createSuperpowerClassSelectionInventory(player));
                                 break;
                         }
                     }

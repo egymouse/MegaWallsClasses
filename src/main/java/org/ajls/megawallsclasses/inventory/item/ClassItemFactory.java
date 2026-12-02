@@ -24,15 +24,21 @@ public final class ClassItemFactory {
     private ClassItemFactory() {
     }
 
+    public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {
+        ItemStack classSword = classSword(material, false);
+        ClassEnum.addClassEnchantment(classSword, classEnum);
+        return classSword;
+    }
+
     public static ItemStack classSword(Material material) {
         return classSword(material, true);
     }
 
     public static ItemStack classSword(Material material, boolean unbreaking) {
         ItemStack item = new ItemStack(material);
-        setUnbreakable(item);
         setClassItem(item);
         if (unbreaking) {
+            setUnbreakable(item);
             item.addEnchantment(Enchantment.UNBREAKING, 3);
         }
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_SAME);
