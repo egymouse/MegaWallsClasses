@@ -283,13 +283,14 @@ public final class MegaWallsClasses extends JavaPlugin {
                             }
                             else if (classEnum == ClassEnum.REPEATING_CROSSBOW) {
                                 if (currentTick % 2 == 0) {
-                                    Arrow arrow =  player.launchProjectile(Arrow.class, player.getLocation().getDirection().multiply(1));
+//                                    Arrow arrow =  player.launchProjectile(Arrow.class, player.getLocation().getDirection().multiply(1));
+//                                    arrow.setGravity(false);
+
+
+                                    Arrow arrow = (Arrow) world.spawnEntity(player.getEyeLocation(), EntityType.ARROW);
+                                    arrow.setVelocity(player.getLocation().getDirection().multiply(2));
+                                    arrow.setShooter(player);
                                     arrow.setGravity(false);
-
-
-//                                    Arrow arrow = (Arrow) world.spawnEntity(player.getEyeLocation(), EntityType.ARROW);
-//                                    arrow.setVelocity(player.getLocation().getDirection().multiply(1));
-//                                    arrow.setShooter(player);
 //                                    scheduler.runTaskLater(getPlugin(), () -> {
 //                                        arrow.setNoPhysics(true);
 //                                    }, 0);
