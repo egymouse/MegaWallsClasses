@@ -6,6 +6,7 @@ import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.*;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
+import org.ajls.megawallsclasses.listeners.DisableOffHandListener;
 import org.ajls.megawallsclasses.listeners.InventoryListener;
 import org.ajls.megawallsclasses.listeners.PlayerDropItemListener;
 import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListener;
@@ -21,6 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -179,10 +181,15 @@ public final class MegaWallsClasses extends JavaPlugin {
         setTracked_teams(tracked_teams);
         Bloody.registerPlayerDeathItems(CustomEventsOld.getPlayer_deathItems());
         ClassConfigManager.getInstance(this);  //其实也不用写，反正调用时会自动传入instance
+
+
+        PluginManager pluginManager = getServer().getPluginManager();
         MyListener myListener = new  MyListener();
         getServer().getPluginManager().registerEvents(myListener, this);
         getServer().getPluginManager().registerEvents(new InventoryListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerDropItemListener(), this);
+        pluginManager.registerEvents(new DisableOffHandListener(), this);
+
         new SpawnProtectionListener();
 
         getCommand("class").setExecutor(new ChangeClass());
@@ -295,6 +302,11 @@ public final class MegaWallsClasses extends JavaPlugin {
 //                                    scheduler.runTaskLater(getPlugin(), () -> {
 //                                        arrow.setNoPhysics(true);
 //                                    }, 0);
+                                }
+                            }
+                            else if (classEnum == ClassEnum.IMMORTAL_REDEMPTION) {
+                                if (currentTick % 20 == 0) {
+                                    player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
                                 }
                             }
                         }
