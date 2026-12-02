@@ -15,6 +15,8 @@ import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.displayname.DisplayNameManager;
 import org.ajls.megawallsclasses.inventory.editor.InventoryOrderEditor;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListener;
 import org.ajls.megawallsclasses.nmsmodify.SnowGolemShoot;
 import org.ajls.megawallsclasses.nmsmodify.TamedTeleport;
@@ -463,7 +465,13 @@ public class MyListener implements Listener {
                     Action action = event.getAction();
                     if ((action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK)) { // || action == Action.RIGHT_CLICK_BLOCK
 //                    player.sendMessage("right clicked");
-                        if (itemInHand == Material.STONE_SWORD || itemInHand == Material.IRON_SWORD || itemInHand == Material.DIAMOND_SWORD || itemInHand == Material.NETHERITE_SWORD ||itemInHand == Material.STICK || containsLore(itemStack, "classSword") && itemInHand != Material.TRIDENT){  //
+                        if (itemInHand == Material.STONE_SWORD
+                                || itemInHand == Material.IRON_SWORD
+                                || itemInHand == Material.DIAMOND_SWORD
+                                || itemInHand == Material.NETHERITE_SWORD
+                                ||itemInHand == Material.STICK
+                                || Objects.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE), ItemKindE.SWORD.id())
+                                && itemInHand != Material.TRIDENT){  //
                             event.setCancelled(true);
                             if (getScore(player, "class") == 15) {
                                 elaina_switch_mode(player);

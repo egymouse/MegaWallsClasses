@@ -3,6 +3,8 @@ package org.ajls.megawallsclasses.customclasses;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
@@ -27,7 +29,9 @@ public class DrownkingClass extends AbstractCustomClass {
 
     @Override
     public ItemStack createClassSword() {
-        return InventoryManager.drownking_trident_for_inventory();
+        ItemStack trident = ClassItemFactory.classSword(Material.TRIDENT);
+        trident.addEnchantment(Enchantment.LOYALTY, 3);
+        return trident;
     }
 
 
@@ -54,13 +58,13 @@ public class DrownkingClass extends AbstractCustomClass {
         }
 
         // 原代码：占位符物品
-        ItemStack placeholderItem = new ItemStack(Material.COMMAND_BLOCK);  //todo 设计这些占位符以及职业物品无法丢弃
-        ItemStackU.setAttributePlayerBlockRange(placeholderItem, -114514);
-        ItemStackU.setStringPersistentData(placeholderItem, NameSpacedKeys.ITEM_TYPE, "drownking_trident");
+        ItemStack placeholderItem = trident.getItemStack();  //todo 设计这些占位符以及职业物品无法丢弃
+        placeholderItem.setType(Material.BRICK);
 
         // 原代码：替换主手/副手三叉戟
         if (player.getInventory().getItemInMainHand().getType() == Material.TRIDENT) {
             player.getEquipment().setItemInMainHand(placeholderItem);
+//            player.getEquipment().getItemInMainHand().setType(Material.BRICK);  //不行，估计是原版调用了itemStack.remove什么的 我猜
         } else if (player.getInventory().getItemInOffHand().getType() == Material.TRIDENT) {
             player.getEquipment().setItemInOffHand(placeholderItem);
         }
@@ -190,14 +194,11 @@ public class DrownkingClass extends AbstractCustomClass {
                 if (playerItem != null) {
                     String itemType = ItemStackU.getStringPersistentData(playerItem, NameSpacedKeys.ITEM_TYPE);
                     if (itemType != null){
-                        if (itemType.equals("drownking_trident")) {
+                        if (itemType.equals(ItemKindE.SWORD.id())) {
                             if (!found) {
                                 found = true;
-//                                                        playerItem.setType(Material.SCULK_SENSOR);
-//                                                        playerItem.setAmount(MyListener.warden_sensorAmount.get(uuid));
-                                ItemStack item = InventoryManager.drownking_trident();  //todo 要么这个drownking_trident method缓存到内存，别每次都新建，包括菜单物品栏也缓存到内存,reorder也酌情根据玩家职业选择缓存（改职业就改缓存），要么就直接trident.getItemStack()
+                                ItemStack item = itemKind_itemStack.get(ItemKindE.SWORD);  //todo 要么这个drownking_trident method缓存到内存，别每次都新建，包括菜单物品栏也缓存到内存,reorder也酌情根据玩家职业选择缓存（改职业就改缓存），要么就直接trident.getItemStack()
                                 player.getInventory().setItem(i, item);
-//                                            break;
 
                             }
                             else {
@@ -209,7 +210,7 @@ public class DrownkingClass extends AbstractCustomClass {
                 }
             }
             if (!found) {
-                ItemStack item = InventoryManager.drownking_trident();
+                ItemStack item = itemKind_itemStack.get(ItemKindE.SWORD);
                 player.getInventory().addItem(item); //todo 如果玩家物品栏满了会不会被吞，注意看return值
             }
 

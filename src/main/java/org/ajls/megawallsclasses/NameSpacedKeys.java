@@ -20,7 +20,8 @@ public class NameSpacedKeys {
 
     public static NamespacedKey ITEM_CATEGORY = new NamespacedKey(MegaWallsClasses.getPlugin(), "ItemCategory");  //存储tf same 还是diff
     //same表示要更新 diff表示要回收 没有表示别动
-    //那怎么表示加载新职业的血药，鱿鱼药那些不要加载，可能还需要一个tf don't load标签来表示不要加载
+    //那怎么表示加载新职业的血药，鱿鱼药那些不要加载，可能还需要一个tf don't load标签来表示不要加载\
+    //todo 在注册物品的时候再加入这个鬼东西ITEM_CATEGORY
 //
 //    public static NamespacedKey CLASS_SAME = new NamespacedKey(MegaWallsClasses.getPlugin(), "ClassSame");  //剑 弓
 //    public static NamespacedKey CLASS_DIFF = new NamespacedKey(MegaWallsClasses.getPlugin(), "ClassDiff");  //金胡萝卜 鱿鱼的鱿鱼药

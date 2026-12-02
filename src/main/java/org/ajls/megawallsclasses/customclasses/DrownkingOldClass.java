@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.*;
@@ -22,7 +23,7 @@ public class DrownkingOldClass extends AbstractCustomClass {
 
     @Override
     public ItemStack createClassSword() {
-        return InventoryManager.drownking_trident_for_inventory();
+        return ClassEnum.DROWNKING.customClass.createClassSword();
     }
 
     @Override
@@ -43,9 +44,8 @@ public class DrownkingOldClass extends AbstractCustomClass {
 //        }
 
         // 原代码：占位符物品
-        ItemStack placeholderItem = new ItemStack(Material.COMMAND_BLOCK);  //todo 设计这些占位符物品能被忠诚识别
-        ItemStackU.setAttributePlayerBlockRange(placeholderItem, -114514);
-        ItemStackU.setStringPersistentData(placeholderItem, NameSpacedKeys.ITEM_TYPE, "drownking_trident");
+        ItemStack placeholderItem = trident.getItemStack();  //todo 设计这些占位符物品能被忠诚识别
+        placeholderItem.setType(Material.BRICK);
 
         // 原代码：替换主手/副手三叉戟
         if (player.getInventory().getItemInMainHand().getType() == Material.TRIDENT) {
@@ -75,25 +75,22 @@ public class DrownkingOldClass extends AbstractCustomClass {
 
     }
 
-    static void tridentReturn(Player player, ItemStack itemStack) {
+    void tridentReturn(Player player, ItemStack itemStack) {
         boolean found = false;
         for (int i = 0; i < player.getInventory().getSize(); i++) {
             ItemStack playerItem = player.getInventory().getItem(i);
             if (playerItem != null) {
                 String itemType = ItemStackU.getStringPersistentData(playerItem, NameSpacedKeys.ITEM_TYPE);
                 if (itemType != null){
-                    if (itemType.equals("drownking_trident")) {
+                    if (itemType.equals(ItemKindE.SWORD.id())) {
                         if (!found) {
                             found = true;
-//                                                        playerItem.setType(Material.SCULK_SENSOR);
-//                                                        playerItem.setAmount(MyListener.warden_sensorAmount.get(uuid));
                             ItemStack item = itemStack;
                             player.getInventory().setItem(i, item);
-//                                            break;  //不break，是想要清理所有多余的Placeholder吧 我不太知道
 
                         }
                         else {
-                            playerItem.setAmount(0);// = new ItemStack(Material.AIR);
+                            playerItem.setAmount(0);
                         }
                     }
                 }

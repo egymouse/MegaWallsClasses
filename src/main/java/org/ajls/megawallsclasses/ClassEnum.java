@@ -53,7 +53,8 @@ public enum ClassEnum {
     REPEATING_CROSSBOW(2002, new RepeatingCrossbow()),
     LUNAR_REACH(2003, new LunarReach()),
     IMMORTAL_REDEMPTION(2004, new ImmortalRedemption()),
-    BOMBING_MANIAC(2005, new BombingManiac());
+    BOMBING_MANIAC(2005, new BombingManiac()),
+    GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulence());
 
 
 //    static {

@@ -302,34 +302,46 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         ItemStack boots = creatClassBoots();
         Inventory inventory = player.getInventory();
         EntityEquipment entityEquipment = player.getEquipment();
-        entityEquipment.setHelmet(helmet);
-        entityEquipment.setChestplate(chestplate);
-        entityEquipment.setLeggings(leggings);
-        entityEquipment.setBoots(boots);
+        if (!containsLore(helmet, "dont_load")) {
+            player.getInventory().setHelmet(helmet);
+        }
+        if (!containsLore(chestplate, "dont_load")) {
+            player.getInventory().setChestplate(chestplate);
+        }
+        if (!containsLore(leggings, "dont_load")) {
+            player.getInventory().setLeggings(leggings);
+        }
+        if (!containsLore(boots, "dont_load")) {
+            player.getInventory().setBoots(boots);
+        }
     }
 
 
     public ItemStack creatClassHelmet() {
         ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_HELMET));
         setClassItem(helmet);
+        addLore(helmet, "dont_load");
         return helmet;
     }
 
     public ItemStack creatClassChestplate() {
         ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_CHESTPLATE));
         setClassItem(helmet);
+        addLore(helmet, "dont_load");
         return helmet;
     }
 
     public ItemStack creatClassLeggings() {
         ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_LEGGINGS));
         setClassItem(helmet);
+        addLore(helmet, "dont_load");
         return helmet;
     }
 
     public ItemStack creatClassBoots() {
         ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_BOOTS));
         setClassItem(helmet);
+        addLore(helmet, "dont_load");
         return helmet;
     }
 
