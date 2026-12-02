@@ -51,7 +51,7 @@ public class InventoryManager {
         ItemStack domcerClassLegendary = new ItemStack(Material.NETHERITE_SWORD);
         setDisplayName(domcerClassLegendary, "d服传奇职业");
         ItemStack superpowerClass = new ItemStack(Material.TRIDENT, 1);
-        setDisplayName(superpowerClass, "超能力职业大乱斗职业");
+        setDisplayName(superpowerClass, "超能力职业战争职业");
 
         inventory.setItem(0,class_selection);
         inventory.setItem(1,reorder_inventory);

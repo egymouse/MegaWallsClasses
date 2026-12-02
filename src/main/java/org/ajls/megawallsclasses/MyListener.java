@@ -3060,6 +3060,11 @@ public class MyListener implements Listener {
         else {
             victim.setHealth(victim.getMaxHealth());
         }
+
+        if (victim instanceof Player) {
+            Player victimPlayer = (Player) victim;
+            victimPlayer.sendHealthUpdate();
+        }
     }
 
 
