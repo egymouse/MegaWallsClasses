@@ -6,7 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
-public class WitherGuardian extends AbstractCustomClass{
+public class WitherGuardianClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createClassSword() {

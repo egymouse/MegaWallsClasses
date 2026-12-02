@@ -1,5 +1,7 @@
 package org.ajls.megawallsclasses;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.ajls.cactusgenerator.cosmetics.Bloody;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
@@ -350,6 +352,14 @@ public final class MegaWallsClasses extends JavaPlugin {
                         player.getInventory().addItem(new ItemStack(Material.SNOWBALL));
                     }
                 }
+
+                double health = player.getHealth();
+                // 使用 Adventure Component (Paper 推荐)
+                Component name = Component.text(player.getName())
+                        .append(Component.text(" ❤" + (int) Math.ceil(health))
+                                .color(NamedTextColor.RED));
+                player.playerListName(name); // Paper API
+                // Spigot 旧版: player.setPlayerListName(player.getName() + " ❤" + (int) health);
 
 
 

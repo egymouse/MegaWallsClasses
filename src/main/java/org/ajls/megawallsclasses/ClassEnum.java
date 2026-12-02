@@ -49,12 +49,13 @@ public enum ClassEnum {
 
 //    PVP(1001, new PVPClass()),;
 
-    WITHER_GUARDIAN(2001, new WitherGuardian()),
-    REPEATING_CROSSBOW(2002, new RepeatingCrossbow()),
-    LUNAR_REACH(2003, new LunarReach()),
-    IMMORTAL_REDEMPTION(2004, new ImmortalRedemption()),
-    BOMBING_MANIAC(2005, new BombingManiac()),
-    GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulence());
+    WITHER_GUARDIAN(2001, new WitherGuardianClass()),
+    REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),
+    LUNAR_REACH(2003, new LunarReachClass()),
+    IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()),
+    BOMBING_MANIAC(2005, new BombingManiacClass()),
+    GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()),
+    TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
 
 
 //    static {

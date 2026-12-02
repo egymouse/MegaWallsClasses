@@ -5,9 +5,8 @@ import org.ajls.megawallsclasses.InitializeClass;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.LeatherArmorMeta;
 
-public class LunarReach extends AbstractCustomClass{
+public class LunarReachClass extends AbstractCustomClass{
     @Override
     public ItemStack createClassSword() {
         ItemStack classSword = this.superpowerClassSword(Material.IRON_SWORD);

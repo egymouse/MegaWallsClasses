@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.HashSet;
 import java.util.UUID;
 
-public class GravitationalTurbulence extends AbstractCustomClass {
+public class GravitationalTurbulenceClass extends AbstractCustomClass {
     public static HashSet<UUID> holeTridents = new HashSet<>();
 
 

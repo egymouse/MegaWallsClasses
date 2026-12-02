@@ -2,7 +2,6 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.InitializeClass;
-import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -10,7 +9,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.HashSet;
 import java.util.UUID;
 
-public class BombingManiac extends AbstractCustomClass{
+public class BombingManiacClass extends AbstractCustomClass{
     public static HashSet<UUID> explosiveSnowball = new HashSet<>();
     @Override
     public ItemStack createClassSword() {

@@ -2,7 +2,6 @@ package org.ajls.megawallsclasses;
 
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.collections.HashManyToOneMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
@@ -15,7 +14,6 @@ import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.displayname.DisplayNameManager;
 import org.ajls.megawallsclasses.inventory.editor.InventoryOrderEditor;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListener;
 import org.ajls.megawallsclasses.nmsmodify.SnowGolemShoot;
@@ -1906,7 +1904,7 @@ public class MyListener implements Listener {
             if (projectileSource instanceof Player) {
                 Player player = (Player) projectileSource;
                 if (getClassEnum(player) == ClassEnum.BOMBING_MANIAC) {
-                    BombingManiac.explosiveSnowball.add(snowball.getUniqueId());
+                    BombingManiacClass.explosiveSnowball.add(snowball.getUniqueId());
                     new BukkitRunnable() {
                         @Override
                         public void run() {
