@@ -1077,7 +1077,7 @@ public class ActiveSkills {
         }
 
         ClassEnum classEnum = ClassEnum.TRANSFIGURATION_MASTER;
-        while (classEnum == ClassEnum.TRANSFIGURATION_MASTER || classEnum == ClassEnum.NONE) {
+        while (classEnum == ClassEnum.TRANSFIGURATION_MASTER || classEnum == ClassEnum.NONE || classEnum.classId > 1000) {
             int randomResult = Utils.random(0, ClassEnum.values().length - 1);
             classEnum = ClassEnum.values()[randomResult];
         }

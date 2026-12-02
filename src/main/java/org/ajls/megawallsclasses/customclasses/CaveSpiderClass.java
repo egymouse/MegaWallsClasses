@@ -53,8 +53,8 @@ public class CaveSpiderClass extends AbstractCustomClass{
         }
         else if (absPitch < 80) {
             type = 1;
-            horizontalMultiplier = 1.5;
-            verticalMultiplier = 1.2;
+            horizontalMultiplier = 1.9;
+            verticalMultiplier = 2;
         }
         else {
             type = 2;
@@ -65,7 +65,7 @@ public class CaveSpiderClass extends AbstractCustomClass{
 
         Location location = player.getLocation();
         Vector vector = location.getDirection();
-        vector.setY(0).normalize();
+        vector.setY(0);
         String jumpType = "大跳";
         double velMultiplier = 1.3;
         if (caveSpiderMode.get(playerUUID) == 1) {

@@ -3326,6 +3326,16 @@ public class MyListener implements Listener {
                 break;
 
         }
+
+
+
+        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
+//        if (classEnum == ClassEnum.WITHER_GUARDIAN) {
+//            helmet = getClassItem(Material.DIAMOND_HELMET);
+//        }
+
+
+
         if (!containsLore(helmet, "dont_load")) {
             player.getInventory().setHelmet(helmet);
         }
@@ -3338,6 +3348,7 @@ public class MyListener implements Listener {
         if (!containsLore(boots, "dont_load")) {
             player.getInventory().setBoots(boots);
         }
+        classEnum.customClass.initializeClass(player);
 //        initializeClassSpecific(player);
 
 

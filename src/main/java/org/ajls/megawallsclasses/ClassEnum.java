@@ -1,9 +1,11 @@
 package org.ajls.megawallsclasses;
 
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -42,10 +44,13 @@ public enum ClassEnum {
     CAVE_SPIDER(217, new CaveSpiderClass()),
 
 
-    DRAGON(311, new DragonClass()),;  //todo 改成每个玩家一个职业instance 存储在Playerdata里面
+    DRAGON(311, new DragonClass()),  //todo 改成每个玩家一个职业instance 存储在Playerdata里面
 
 
 //    PVP(1001, new PVPClass()),;
+
+    WITHER_GUARDIAN(2001, new WitherGuardian()),
+    REPEATING_CROSSBOW(2002, new RepeatingCrossbow());
 
 
 //    static {
@@ -56,6 +61,18 @@ public enum ClassEnum {
 
     public final int classId;
     public final AbstractCustomClass customClass;
+
+
+    public static ItemStack addClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
+        ItemStackU.addLore(itemStack, classEnum.name());
+        return itemStack;
+    }
+
+
+    public static boolean hasClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
+        return ItemStackU.containsLore(itemStack, classEnum.name());
+    }
+
 
     ClassEnum(int classId, AbstractCustomClass abstractCustomClass) {
         this.classId = classId;

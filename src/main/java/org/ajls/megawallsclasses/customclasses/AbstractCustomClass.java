@@ -18,6 +18,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -276,6 +278,46 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
         //可以用ClassItemFactory的模板来快速加载职业武器
     }
+
+
+    public void initializeClass(Player player) {
+        ItemStack helmet = creatClassHelmet();
+        ItemStack chestplate = creatClassChestplate();
+        ItemStack leggings = creatClassLeggings();
+        ItemStack boots = creatClassBoots();
+        Inventory inventory = player.getInventory();
+        EntityEquipment entityEquipment = player.getEquipment();
+        entityEquipment.setHelmet(helmet);
+        entityEquipment.setChestplate(chestplate);
+        entityEquipment.setLeggings(leggings);
+        entityEquipment.setBoots(boots);
+    }
+
+
+    public ItemStack creatClassHelmet() {
+        ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_HELMET));
+        setClassItem(helmet);
+        return helmet;
+    }
+
+    public ItemStack creatClassChestplate() {
+        ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_CHESTPLATE));
+        setClassItem(helmet);
+        return helmet;
+    }
+
+    public ItemStack creatClassLeggings() {
+        ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_LEGGINGS));
+        setClassItem(helmet);
+        return helmet;
+    }
+
+    public ItemStack creatClassBoots() {
+        ItemStack helmet = setUnbreakable(new ItemStack(Material.IRON_BOOTS));
+        setClassItem(helmet);
+        return helmet;
+    }
+
 
     public ItemStack createClassBow() {
         return ClassItemFactory.classBow();

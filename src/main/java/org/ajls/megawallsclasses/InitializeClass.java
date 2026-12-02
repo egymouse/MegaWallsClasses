@@ -345,6 +345,7 @@ public class InitializeClass {
     }
 
 
+
     public static ItemStack getClassItem(Material material) {
         return getClassItem(material, true);
     }
@@ -352,10 +353,11 @@ public class InitializeClass {
     public static ItemStack getClassItem(Material material, boolean addUnbreakingEnchant) {
         ItemStack classItem = new ItemStack(material);
 //        setDisplayName(classHelmet, "iron_sword");
-        setUnbreakable(classItem);
+
         setClassItem(classItem);
-        if (addUnbreakingEnchant) {
+        if (addUnbreakingEnchant) {  //适配超能力职业战争 没有unbreaking自然可以被破坏
             classItem.addEnchantment(Enchantment.UNBREAKING, 3);
+            setUnbreakable(classItem);
         }
 
         return classItem;

@@ -89,14 +89,11 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo itemkind implement .. 用对应代码 https://chat.deepseek.com/a/chat/s/0c233cbe-2773-4952-93b4-fba03d532cf4 加入布吉岛对应职业
     // 关闭物品栏自动保存 增加一个取消保存按钮
     // 龙伤害范围 解决了
-    // 斧头bug修复 *** 自定义物品栏默认就是64axe 解决了
     // 龙剑研究    解决了
     // 龙攻击获取能量 解决了
     // 方块太少了 ***
     // 雪人数量限制
     // 水果三叉戟 解决了
-    // 加入洞穴蜘蛛
-    // 职业物品不能扔出 解决了
     // EXFL0SIONDisable Attack Cooldoun发现不是ENTITT_ATTACK
     //todo 切换职业时造成的冷却和职业清单暂存，比如warden靠冷却回复sensor 但是如果换了其他职业冷却好了不会恢复sensor，而且我插件是给予调用来互相递进的，一个断全断
     // 萨满虚弱0.5hp 学习基岩版java版低版本高版本区别 然后加入不同职业适配不同版本机制
@@ -141,6 +138,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 洞穴蜘蛛如果超过一段时间没用毒液之击就取消
     //todo 幻变大师切换职业导致恶灵骑士的大招一直不消失
     //todo 重写原版potion,使得职业自定义效果可以随时移除而不影响原版 想一想数据结构
+    //todo 洞穴蜘蛛跳跃继续测试
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -263,6 +261,30 @@ public final class MegaWallsClasses extends JavaPlugin {
             PlayerDataManager.tick();
 
             for (Player player : Bukkit.getOnlinePlayers()) {
+                ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
+                ItemStack helmet = player.getInventory().getHelmet();
+                ItemStack chestplate = player.getInventory().getChestplate();
+                ItemStack leggings = player.getInventory().getLeggings();
+                ItemStack boots = player.getInventory().getBoots();
+                for (ClassEnum classEnum : ClassEnum.values()) {
+                    if (classEnum.classId > 2000) {
+                        boolean containsClassEnchantment = ClassEnum.hasClassEnchantment(itemStackInMainHand, classEnum)
+                                || ClassEnum.hasClassEnchantment(helmet, classEnum)
+                                || ClassEnum.hasClassEnchantment(chestplate, classEnum)
+                                || ClassEnum.hasClassEnchantment(leggings, classEnum)
+                                || ClassEnum.hasClassEnchantment(boots, classEnum);
+
+                        if (containsClassEnchantment) {
+                            //根据classEnum匹配逻辑好吧
+                        }
+                    }
+                }
+
+
+
+
+
+
                 Location location = player.getLocation().add(0, -0.1, 0);
                 Location blockLocation = location.toBlockLocation();
                 blockLocation.setYaw(0);
@@ -288,6 +310,11 @@ public final class MegaWallsClasses extends JavaPlugin {
                     }
 
                 }
+
+
+
+
+
 
             }
             Iterator<Map.Entry<Location, GhostRiderClass.GhostRiderBlockData>> it =
