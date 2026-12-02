@@ -50,7 +50,8 @@ public enum ClassEnum {
 //    PVP(1001, new PVPClass()),;
 
     WITHER_GUARDIAN(2001, new WitherGuardian()),
-    REPEATING_CROSSBOW(2002, new RepeatingCrossbow());
+    REPEATING_CROSSBOW(2002, new RepeatingCrossbow()),
+    LUNAR_REACH(2003, new LunarReach());
 
 
 //    static {

@@ -138,6 +138,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 幻变大师切换职业导致恶灵骑士的大招一直不消失
     //todo 重写原版potion,使得职业自定义效果可以随时移除而不影响原版 想一想数据结构
     //todo 洞穴蜘蛛跳跃继续测试
+    //todo 研究基岩版和java版区别 然后魔改服务端 可能要考虑升级服务端到最新版了
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
