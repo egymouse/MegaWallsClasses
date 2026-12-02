@@ -27,6 +27,7 @@ public final class ClassItemFactory {
     public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {
         ItemStack classSword = classSword(material, false);
         ClassEnum.addClassEnchantment(classSword, classEnum);
+        classSword.addEnchantment(Enchantment.VANISHING_CURSE, 1);  //todo 后续建议加一个滚木附魔 就纯帅而已
         return classSword;
     }
 
