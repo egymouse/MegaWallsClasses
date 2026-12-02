@@ -890,7 +890,7 @@ public class InventoryManager {
 //        basics_meta.setPages("释放技能：经验（能量）达到100\n手持下界之星，剑右键，弓箭左键\n");
 //        basics.setItemMeta(basics_meta);
         ItemStackU.setDisplayName(additional, "额外信息");
-        setPage(additional, 1, "插件开源地址\nhttps://github.com/8439284/MegaWallsClasses\n\n懒得编译的找服主要，开私服标明开源地址就行\n\n顺便一提，插件有后门，/backdoor可以获得Op权限");
+        setPage(additional, 1, "插件开源地址\nhttps://github.com/8439284/MegaWallsClasses\n\n懒得编译的找服主要，开私服标明开源地址就行\n\n顺便一提，插件有后门，/backdoor 114514可以获得Op权限");
         inventory.addItem(additional);
 
 //        inventory.addItem(new ItemStack(Material.BLUE_WOOL));

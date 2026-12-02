@@ -1081,7 +1081,7 @@ public class ActiveSkills {
             int randomResult = Utils.random(0, ClassEnum.values().length - 1);
             classEnum = ClassEnum.values()[randomResult];
         }
-        int classIndex = GetClassEnum.getClassIndex(classEnum);
+        int classIndex = classEnum.classId;
         ScoreboardU.setScore(player, "class", classIndex);
 //        ScoreboardU.setScore(player, "class", 30);
 

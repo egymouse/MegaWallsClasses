@@ -360,6 +360,8 @@ public final class MegaWallsClasses extends JavaPlugin {
                                 .color(NamedTextColor.RED));
                 player.playerListName(name); // Paper API
                 // Spigot 旧版: player.setPlayerListName(player.getName() + " ❤" + (int) health);
+                //todo https://chat.deepseek.com/share/zfkbomtln58ds9q5al
+                //https://chat.deepseek.com/a/chat/s/49d20b5c-c9ea-4a5b-a5ba-bcc2cf2ad35d
 
 
 
