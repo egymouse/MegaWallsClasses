@@ -1805,32 +1805,24 @@ public class MyListener implements Listener {
 
 
 
-
-
-
-
-            if (playerHealthAfter == 0) { //player.getHealth() <= event.getFinalDamage()  //player will die
-                if (!event.isCancelled()) {
-                    event.setCancelled(true);
-//                    event.setDamage(0);
-//                    Bukkit.getServer().getPluginManager().callEvent(new EntityDamageEvent(event.getEntity(), event.getCause(), event.getDamageSource(), event.getDamage()));
-//                    new EntityDamageEvent()
-                }
-
-
-                playerDeathEvent(player);
+            if ((player.getInventory().getItemInHand().getType() == Material.TOTEM_OF_UNDYING || player.getInventory().getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) && !(event.getCause() == EntityDamageEvent.DamageCause.KILL || event.getCause() == EntityDamageEvent.DamageCause.VOID) ) {
+                //走原版逻辑爆图腾 call自定义totemPopEvent
+                //有图腾 且伤害不能穿透图腾
             }
-            else if (playerHealthAfter < 0) { // player health is less than 0
-                if (!event.isCancelled()) {
-                    event.setCancelled(true);
-//                    event.setDamage(0);
-//                    Bukkit.getServer().getPluginManager().callEvent(new EntityDamageEvent(event.getEntity(), event.getCause(), event.getDamageSource(), event.getDamage()));
-//                    new EntityDamageEvent()
+            else {
+                boolean death = false;
+                if (playerHealthAfter == 0) {
+                    death = true;
+                }
+                else if (playerHealthAfter < 0) {
+                    death = true;
+                    player.sendMessage("Died with negative health" + playerHealthAfter);
                 }
 
-//                player.sendMessage(ChatColor.RED + "You are dead, but you are not dead yet, please wait for a few seconds to respawn");
-                player.sendMessage("Died with negative health" + playerHealthAfter);
-                playerDeathEvent(player);
+                if (death) {
+                    event.setCancelled(true);
+                    playerDeathEvent(player);
+                }
             }
         }
     }
