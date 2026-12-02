@@ -141,6 +141,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 重写原版potion,使得职业自定义效果可以随时移除而不影响原版 想一想数据结构
     //todo 洞穴蜘蛛跳跃继续测试
     //todo 研究基岩版和java版区别 然后魔改服务端 可能要考虑升级服务端到最新版了
+    //todo 把冷却分成每个职业独立冷却
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -266,7 +267,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                 Cooldown.removeCooldown(cooldown, 1, i);
             }
             PlayerDataManager.tick();
-
+            int currentTick = Bukkit.getCurrentTick();
             for (Player player : Bukkit.getOnlinePlayers()) {
                 ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
                 ItemStack helmet = player.getInventory().getHelmet();
@@ -283,7 +284,6 @@ public final class MegaWallsClasses extends JavaPlugin {
 
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
-                            int currentTick = Bukkit.getCurrentTick();
                             if (classEnum == ClassEnum.WITHER_GUARDIAN) {
                                 if (Bukkit.getCurrentTick() % 20 == 0) {
                                     WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
@@ -342,6 +342,11 @@ public final class MegaWallsClasses extends JavaPlugin {
                         }
                     }
 
+                }
+                else if (classEnum == ClassEnum.BOMBING_MANIAC) {
+                    if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
+                        player.getInventory().addItem(new ItemStack(Material.SNOWBALL));
+                    }
                 }
 
 
