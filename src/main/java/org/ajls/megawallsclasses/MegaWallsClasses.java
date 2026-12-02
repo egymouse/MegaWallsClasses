@@ -15,9 +15,7 @@ import org.bukkit.*;
 import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.Configuration;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Wither;
-import org.bukkit.entity.WitherSkull;
+import org.bukkit.entity.*;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -277,9 +275,24 @@ public final class MegaWallsClasses extends JavaPlugin {
 
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
+                            int currentTick = Bukkit.getCurrentTick();
                             if (classEnum == ClassEnum.WITHER_GUARDIAN) {
                                 if (Bukkit.getCurrentTick() % 20 == 0) {
                                     WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
+                                }
+                            }
+                            else if (classEnum == ClassEnum.REPEATING_CROSSBOW) {
+                                if (currentTick % 2 == 0) {
+                                    Arrow arrow =  player.launchProjectile(Arrow.class, player.getLocation().getDirection().multiply(1));
+                                    arrow.setGravity(false);
+
+
+//                                    Arrow arrow = (Arrow) world.spawnEntity(player.getEyeLocation(), EntityType.ARROW);
+//                                    arrow.setVelocity(player.getLocation().getDirection().multiply(1));
+//                                    arrow.setShooter(player);
+//                                    scheduler.runTaskLater(getPlugin(), () -> {
+//                                        arrow.setNoPhysics(true);
+//                                    }, 0);
                                 }
                             }
                         }

@@ -60,7 +60,7 @@ public class InventoryManager {
         inventory.setItem(4,documents);
         inventory.setItem(5,domcerClassNormal);
         inventory.setItem(6,domcerClassLegendary);
-        inventory.setItem(7,superpowerClass);
+        inventory.setItem(8,superpowerClass);
         return inventory;
     }
 

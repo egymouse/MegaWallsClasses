@@ -671,7 +671,7 @@ public class MyListener implements Listener {
             isClassSelection= true;
             classOffset = 200;
         }
-        else if (title.equals("DSuperpower Class Selection")) {
+        else if (title.equals("Superpower Class Selection")) {
             isClassSelection= true;
             classOffset = 2000;
         }

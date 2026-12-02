@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.InitializeClass;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -48,6 +49,8 @@ public class WitherGuardian extends AbstractCustomClass{
 
     @Override
     public ItemStack getClassSelectionItemStack() {
-        return new ItemStack(Material.WITHER_SKELETON_SKULL, 1);
+        ItemStack itemStack = new ItemStack(Material.WITHER_SKELETON_SKULL, 1);
+        ItemStackU.setDisplayName(itemStack, "凋零守卫");
+        return itemStack;
     }
 }

@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.InitializeClass;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
@@ -36,5 +37,12 @@ public class RepeatingCrossbow extends AbstractCustomClass{
         ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.DIAMOND_BOOTS);
         return boots;
 
+    }
+
+    @Override
+    public ItemStack getClassSelectionItemStack() {
+        ItemStack itemStack = new ItemStack(Material.CROSSBOW, 1);
+        ItemStackU.setDisplayName(itemStack, "诸葛连弩");
+        return itemStack;
     }
 }

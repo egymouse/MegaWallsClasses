@@ -290,7 +290,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
     public ItemStack getClassSelectionItemStack() {
         ItemStack itemStack = new ItemStack(Material.BARRIER, 1);
-        ItemStackU.setDisplayName(itemStack, "无职业");
+        ItemStackU.setDisplayName(itemStack, "无职业");  //todo 接入get class name还有职业名称缓存在内存里面
         return itemStack;
     }
 
