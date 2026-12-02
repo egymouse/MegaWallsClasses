@@ -24,6 +24,7 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.block.data.CraftBlockData;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFactory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.scheduler.BukkitScheduler;
@@ -153,8 +154,10 @@ public class PacketListener {
                             if (player != null && !dontModify) {
                                 if (isLeather) {
                                     LeatherArmorMeta meta = (LeatherArmorMeta) stack.getItemMeta();
-                                    meta.setColor(translateChatColorToColor(getPlayerTeamColor(player, false)));  //Color.fromBGR(color)
-                                    stack.setItemMeta(meta);
+                                    if (meta.getColor().equals(Bukkit.getServer().getItemFactory().getDefaultLeatherColor())) {  //其实是多余的，因为stack是判断是铁后改成的皮革，必然是默认颜色
+                                        meta.setColor(translateChatColorToColor(getPlayerTeamColor(player, false)));  //Color.fromBGR(color)
+                                        stack.setItemMeta(meta);
+                                    }
                                 }
                                 pair.setSecond(stack);
                                 list.set(i, pair);
