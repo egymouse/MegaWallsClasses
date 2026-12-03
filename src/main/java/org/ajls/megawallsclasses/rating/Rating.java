@@ -122,6 +122,12 @@ public class Rating {
             double weight = winners_weight.get(uuid);
             totalWeight += weight;
         }
+        if (totalWeight == 0.0) {
+            double average = 1.0/winners_weight.size();
+            for (UUID uuid : winners_weight.keySet()) {
+                winners_weight.put(uuid, average);  //NaN直接全部人平均
+            }
+        }
         for (UUID uuid : winners_weight.keySet()) {
             double weight = winners_weight.get(uuid);
             weight /= totalWeight;
