@@ -7,6 +7,8 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 public class ImmortalRedemptionClass extends AbstractCustomClass{
+
+    public static int TOTEM_REFRESH_CD = 100;  //original 20
     @Override
     public ItemStack createClassSword() {
         ItemStack classSword = this.superpowerClassSword(Material.IRON_SWORD);

@@ -7,6 +7,7 @@ import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.*;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
+import org.ajls.megawallsclasses.customclasses.ImmortalRedemptionClass;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
 import org.ajls.megawallsclasses.listeners.DisableOffHandListener;
 import org.ajls.megawallsclasses.listeners.InventoryListener;
@@ -309,7 +310,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                                 }
                             }
                             else if (classEnum == ClassEnum.IMMORTAL_REDEMPTION) {
-                                if (currentTick % 20 == 0) {
+                                if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
                                     player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
                                 }
                             }
