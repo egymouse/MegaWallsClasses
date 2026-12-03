@@ -50,16 +50,6 @@ public class GetClassEnum {
         return null;
     }
 
-    public static int getClassIndex(ClassEnum classEnum) {//idea smart class enum register with ints marking empty slot
-        for (int i = 1; i <= 35; i++) {
-            ClassEnum c = getClassEnum(i);
-            if (c == classEnum) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
     public static String getClassName(ClassEnum classEnum) {
         String className = classEnum.name();
         return switch (classEnum) {

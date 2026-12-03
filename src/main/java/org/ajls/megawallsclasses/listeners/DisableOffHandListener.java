@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses.listeners;
 
 import org.ajls.megawallsclasses.ClassEnum;
 import org.bukkit.ChatColor;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,6 +19,7 @@ import java.util.Iterator;
 public class DisableOffHandListener implements Listener {
 
     public static boolean disableOffHand(Player player){
+        if (player.getGameMode() == GameMode.CREATIVE){ return false; }
         if (ClassEnum.getClassEnumByPlayer(player) == ClassEnum.IMMORTAL_REDEMPTION) {
             return true;
         }
@@ -30,6 +32,8 @@ public class DisableOffHandListener implements Listener {
         event.getPlayer().sendMessage(ChatColor.RED + "swap hand items is disabled");
     }
 
+
+    //todo 研究为什么创造模式setCancelled虽然可以阻止原来物品被移动，但是鼠标上会有新的物品，好像就是两个力把原来的物品拉分裂了，一个给创造拿走，另一个还在原地
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryClick(InventoryClickEvent event) {
         if (event.getWhoClicked() instanceof Player) {
@@ -40,11 +44,13 @@ public class DisableOffHandListener implements Listener {
                     event.getSlot() == 40) {
                 event.setCancelled(true);
                 player.sendMessage(ChatColor.RED + "offhand click is disabled");
+                return;
             }
             if (event.getAction() == InventoryAction.HOTBAR_SWAP)
                 if (event.getHotbarButton() == -1) {
                     event.setCancelled(true);
                     player.sendMessage(ChatColor.RED + "offhand swap is disabled");
+                    return;
                 }
         }
     }
