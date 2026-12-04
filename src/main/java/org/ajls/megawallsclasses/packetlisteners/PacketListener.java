@@ -64,6 +64,7 @@ public class PacketListener {
                         //                        if (!nullPassiveSkillDisable.contains(player.getUniqueId())) {
                         if (player == null) return;
                         boolean tf = ClassU.isTransformationMaster(player);
+                        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
                         for (int i = 0; i < list.size(); i++) {
                             Pair pair = list.get(i);
                             stackget = (ItemStack) pair.getSecond();
@@ -120,7 +121,15 @@ public class PacketListener {
                                 } else {
                                     dontModify = true;
                                 }
-                            } else {
+                            }
+                            else if (classEnum == ClassEnum.STEALTH_ASSASSIN) {
+                                if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
+                                    //todo 搞专项匹配职业物品来显示，要不然全是空气太抽象了，比如武器就是铁剑，特殊道具就是空气，然后其他照常   还有幻变bug替换物品机制，比如特殊道具会不会吞物品以及特殊道具一直累积会怎么样，以及给石头隐藏metadata导致挖掘的无法合并
+                                    stack = new ItemStack(Material.AIR);
+                                    isLeather = false;  //移除dont modify并且加上isleather直接修好了幻变大师不隐藏手持的bug
+                                }
+                            }
+                            else {
                                 if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
                                     //todo 搞专项匹配职业物品来显示，要不然全是空气太抽象了，比如武器就是铁剑，特殊道具就是空气，然后其他照常   还有幻变bug替换物品机制，比如特殊道具会不会吞物品以及特殊道具一直累积会怎么样，以及给石头隐藏metadata导致挖掘的无法合并
                                     stack = new ItemStack(Material.AIR);

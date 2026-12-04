@@ -310,14 +310,11 @@ public final class MegaWallsClasses extends JavaPlugin {
 //                                    }, 0);
                                 }
                             }
-                            else if (classEnum == ClassEnum.IMMORTAL_REDEMPTION) {
-                                if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
-                                    player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
-                                }
-                            }
+
                         }
                     }
                 }
+
 
 
 
@@ -354,6 +351,17 @@ public final class MegaWallsClasses extends JavaPlugin {
                         player.getInventory().addItem(new ItemStack(Material.SNOWBALL));
                     }
                 }
+                else if (classEnum == ClassEnum.IMMORTAL_REDEMPTION) {
+                    if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
+                        player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                    }
+                }
+                else if (classEnum == ClassEnum.STEALTH_ASSASSIN) {
+                    if (currentTick % 40 == 0) {
+                        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
+                    }
+                }
+
 
 //                double health = player.getHealth();
 //                // 使用 Adventure Component (Paper 推荐)

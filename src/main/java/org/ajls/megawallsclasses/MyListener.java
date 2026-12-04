@@ -1134,7 +1134,7 @@ public class MyListener implements Listener {
                                     int venom = GhostRiderClass.ghostRiderVenom.get(damagerUUID);
                                     if (venom > 0) {
 //                                        GhostRiderClass.ghostRiderVenom.decrement(damagerUUID);
-                                        event.setDamage(event.getDamage()*1.43);
+                                        event.setDamage(event.getDamage()*1.43);//+3伤害如果用d刀  //todo 这些逻辑都有10s冷却 看能不能移到冷却外
                                     }
                                 }
                                 break;
@@ -1220,6 +1220,11 @@ public class MyListener implements Listener {
                         if (damager.getHealth() < 20) {
                             damager.setHealth(20);
                         }
+                    }
+
+
+                    if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.STEALTH_ASSASSIN) {
+                        event.setDamage(12.76);  //空手力量5
                     }
                 }
             }

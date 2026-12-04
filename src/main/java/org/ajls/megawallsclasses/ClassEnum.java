@@ -57,6 +57,7 @@ public enum ClassEnum {
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()),
     KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
     BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
+    STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
 
 

@@ -243,6 +243,10 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     }
 
 
+    public void initializePermanentPotionEffects(Player player) {
+    }
+
+
 
 
 
@@ -314,6 +318,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         if (!containsLore(boots, "dont_load")) {
             player.getInventory().setBoots(boots);
         }
+        initializePermanentPotionEffects(player);
     }
 
 
