@@ -275,27 +275,28 @@ public final class MegaWallsClasses extends JavaPlugin {
             PlayerDataManager.tick();
             int currentTick = Bukkit.getCurrentTick();
             for (Player player : Bukkit.getOnlinePlayers()) {
+                ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);
                 ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
                 ItemStack helmet = player.getInventory().getHelmet();
                 ItemStack chestplate = player.getInventory().getChestplate();
                 ItemStack leggings = player.getInventory().getLeggings();
                 ItemStack boots = player.getInventory().getBoots();
-                for (ClassEnum classEnum : ClassEnum.values()) {
-                    if (classEnum.classId > 2000) {
-                        boolean containsClassEnchantment = ClassEnum.hasClassEnchantment(itemStackInMainHand, classEnum)
-                                || ClassEnum.hasClassEnchantment(helmet, classEnum)
-                                || ClassEnum.hasClassEnchantment(chestplate, classEnum)
-                                || ClassEnum.hasClassEnchantment(leggings, classEnum)
-                                || ClassEnum.hasClassEnchantment(boots, classEnum);
+                for (ClassEnum classEnumEnchantment : ClassEnum.values()) {
+                    if (classEnumEnchantment.classId > 2000) {
+                        boolean containsClassEnchantment = ClassEnum.hasClassEnchantment(itemStackInMainHand, classEnumEnchantment)
+                                || ClassEnum.hasClassEnchantment(helmet, classEnumEnchantment)
+                                || ClassEnum.hasClassEnchantment(chestplate, classEnumEnchantment)
+                                || ClassEnum.hasClassEnchantment(leggings, classEnumEnchantment)
+                                || ClassEnum.hasClassEnchantment(boots, classEnumEnchantment);
 
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
-                            if (classEnum == ClassEnum.WITHER_GUARDIAN) {
+                            if (classEnumEnchantment == ClassEnum.WITHER_GUARDIAN) {
                                 if (Bukkit.getCurrentTick() % 20 == 0) {
                                     WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
                                 }
                             }
-                            else if (classEnum == ClassEnum.REPEATING_CROSSBOW) {
+                            else if (classEnumEnchantment == ClassEnum.REPEATING_CROSSBOW) {
                                 if (currentTick % 2 == 0) {
 //                                    Arrow arrow =  player.launchProjectile(Arrow.class, player.getLocation().getDirection().multiply(1));
 //                                    arrow.setGravity(false);
@@ -331,8 +332,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                 }
 
 
-                ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
-                if (classEnum == ClassEnum.SKELETON_LORD) {
+                if (classEnumPlayer == ClassEnum.SKELETON_LORD) {
                     ArrayList<Player> players = MyListener.getNearbyPlayers(player, 114514, 1);
                     if (players != null && players.size() > 0) {
                         MyListener.skeleton_lord_player.put(player.getUniqueId(), players.get(0).getUniqueId());
@@ -346,17 +346,17 @@ public final class MegaWallsClasses extends JavaPlugin {
                     }
 
                 }
-                else if (classEnum == ClassEnum.BOMBING_MANIAC) {
+                else if (classEnumPlayer == ClassEnum.BOMBING_MANIAC) {
                     if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
                         player.getInventory().addItem(new ItemStack(Material.SNOWBALL));
                     }
                 }
-                else if (classEnum == ClassEnum.IMMORTAL_REDEMPTION) {
+                else if (classEnumPlayer == ClassEnum.IMMORTAL_REDEMPTION) {
                     if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
                         player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
                     }
                 }
-                else if (classEnum == ClassEnum.STEALTH_ASSASSIN) {
+                else if (classEnumPlayer == ClassEnum.STEALTH_ASSASSIN) {
                     if (currentTick % 40 == 0) {
                         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
                     }
