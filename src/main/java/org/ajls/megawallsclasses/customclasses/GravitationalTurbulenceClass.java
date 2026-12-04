@@ -65,8 +65,8 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
 
     @Override
     public ItemStack getClassSelectionItemStack() {
-        ItemStack itemStack = new ItemStack(Material.END_CRYSTAL, 1);
-        ItemStackU.setDisplayName(itemStack, "爆炸狂魔");
+        ItemStack itemStack = new ItemStack(Material.BARRIER, 1);
+        ItemStackU.setDisplayName(itemStack, "WIP,选的人是扎啤");
         return itemStack;
     }
 

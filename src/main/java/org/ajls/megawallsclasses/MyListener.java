@@ -1215,6 +1215,12 @@ public class MyListener implements Listener {
 
 
                     }
+
+                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.BLOODSUCKING_GHOST)) {
+                        if (damager.getHealth() < 20) {
+                            damager.setHealth(20);
+                        }
+                    }
                 }
             }
             else if (event.getDamager() instanceof Arrow) {

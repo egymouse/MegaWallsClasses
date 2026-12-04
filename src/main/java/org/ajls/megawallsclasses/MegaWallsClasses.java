@@ -147,6 +147,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 把冷却分成每个职业独立冷却
     //todo 为什么setHealth不会触发客户端生命值闪烁（entityRegainHealth)而正常自然回血可以
     //todo 九天揽月修复  凋零头伤害修复
+    //todo 加入无敌帧只收到第一个能量
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //

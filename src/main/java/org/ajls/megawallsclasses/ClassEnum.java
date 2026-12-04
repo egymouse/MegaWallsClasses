@@ -55,6 +55,8 @@ public enum ClassEnum {
     IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()),
     BOMBING_MANIAC(2005, new BombingManiacClass()),
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()),
+    KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
+    BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
 
 
@@ -76,6 +78,21 @@ public enum ClassEnum {
 
     public static boolean hasClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
         return ItemStackU.containsLore(itemStack, classEnum.name());
+    }
+
+
+    public static boolean hasClassEnchantment(Player player, ClassEnum classEnum) {
+        ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
+        ItemStack helmet = player.getInventory().getHelmet();
+        ItemStack chestplate = player.getInventory().getChestplate();
+        ItemStack leggings = player.getInventory().getLeggings();
+        ItemStack boots = player.getInventory().getBoots();
+        boolean containsClassEnchantment = ClassEnum.hasClassEnchantment(itemStackInMainHand, classEnum)
+                || ClassEnum.hasClassEnchantment(helmet, classEnum)
+                || ClassEnum.hasClassEnchantment(chestplate, classEnum)
+                || ClassEnum.hasClassEnchantment(leggings, classEnum)
+                || ClassEnum.hasClassEnchantment(boots, classEnum);
+        return containsClassEnchantment;
     }
 
 
