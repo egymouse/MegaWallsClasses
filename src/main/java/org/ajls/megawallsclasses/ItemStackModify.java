@@ -102,11 +102,7 @@ public class ItemStackModify {
     }
 
     public static boolean containsLore(ItemStack itemStack, String lore) {
-        if (itemStack == null) return false;
-        ItemMeta meta = itemStack.getItemMeta();
-        List<String> loresList = meta.getLore();
-        if (loresList == null) return false;
-        return loresList.contains(lore);
+        return ItemStackU.containsLore(itemStack, lore);
     }
 
     public static ItemStack setEffect(ItemStack itemstack, PotionEffectType effectType, int duration, int amplifier) {
