@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.InitializeClass;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -33,6 +34,13 @@ public class StealthAssassinClass extends AbstractCustomClass{
         ItemStack boots = new ItemStack(Material.AIR);
         return boots;
 
+    }
+
+    @Override
+    public ItemStack getClassSelectionItemStack() {
+        ItemStack itemStack = new ItemStack(Material.CRYING_OBSIDIAN, 1);
+        ItemStackU.setDisplayName(itemStack, "潜行刺客");
+        return itemStack;
     }
 
     @Override
