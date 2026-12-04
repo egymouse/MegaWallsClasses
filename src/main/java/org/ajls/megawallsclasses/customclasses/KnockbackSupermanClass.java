@@ -49,7 +49,7 @@ public class KnockbackSupermanClass extends AbstractCustomClass {
 
     @Override
     public ItemStack getClassSelectionItemStack() {
-        ItemStack itemStack = new ItemStack(Material.STICK, 1);
+        ItemStack itemStack = new ItemStack(Material.NETHERITE_SWORD, 1);
         ItemStackU.setDisplayName(itemStack, "击退超人");
         return itemStack;
     }
