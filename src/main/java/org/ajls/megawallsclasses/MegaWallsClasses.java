@@ -149,6 +149,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 九天揽月修复  凋零头伤害修复
     //todo 加入无敌帧只收到第一个能量
     //todo 职业剑不能q扔出，但是能正常掉落，别人捡起后可以按q扔出（说白了就是普通剑，但是保留了职业剑防扔的效果，当然最好保留职业剑右键激活技能，就算别人捡起也是一样 应该可以通过新家一个pdc叫droppable(q)和deathDroppable(玩家死亡），setClassSword默认设置成false，但是掉下来后就移除pdc就行
+    //todo 特制力量 用基岩版逻辑 发给客户端包一样
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //

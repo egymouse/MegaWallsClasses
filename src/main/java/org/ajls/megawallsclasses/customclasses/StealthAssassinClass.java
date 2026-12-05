@@ -45,7 +45,7 @@ public class StealthAssassinClass extends AbstractCustomClass{
 
     @Override
     public void initializePermanentPotionEffects(Player player) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, Integer.MAX_VALUE, 2, false, false));
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, Integer.MAX_VALUE, 255, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, -1, 2, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, -1, 255, false, false));
     }
 }
