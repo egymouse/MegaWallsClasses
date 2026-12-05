@@ -74,7 +74,7 @@ public class CustomEventsOld {
                     }
                     if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
                         for (ClassEnum classEnum : ClassEnum.values()) {
-                            if (classEnum.classId > 200 && classEnum.classId < 3000) {
+                            if (classEnum.classId > 2000 && classEnum.classId < 3000) {
                                 ItemStackU.removeLore(itemStack, ClassEnum.getClassEnchantmentString(classEnum), true);
                             }
                         }
