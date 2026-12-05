@@ -10,7 +10,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
 
 public class PotionMasterClass extends AbstractCustomClass{
     @Override
@@ -58,18 +61,41 @@ public class PotionMasterClass extends AbstractCustomClass{
     }
 
 
+
+
     public static void applyPotionEffect(Player player, boolean isBeneficial) {
-        PotionEffectType.Category category = PotionEffectType.Category.BENEFICIAL;
-        if (!isBeneficial) {
-            category = PotionEffectType.Category.HARMFUL;
-        }
-        Iterator<PotionEffectType> iterator = Registry.POTION_EFFECT_TYPE.iterator();
-        while (iterator.hasNext()) {
-            PotionEffectType potionEffectType = iterator.next();
-            if (potionEffectType.getEffectCategory() == category) {
-                player.addPotionEffect(new PotionEffect(potionEffectType, 200, 2, true, true));
-                break;
+        // 1. 确定目标类别
+        PotionEffectType.Category targetCategory = isBeneficial
+                ? PotionEffectType.Category.BENEFICIAL
+                : PotionEffectType.Category.HARMFUL;
+
+        // 2. 收集所有符合类别的药水效果
+        List<PotionEffectType> validEffects = new ArrayList<>();
+
+        // 方式一：使用 Registry（较新版本）
+        for (PotionEffectType type : Registry.POTION_EFFECT_TYPE) {
+            if (type != null && type.getEffectCategory() == targetCategory) {
+                validEffects.add(type);
             }
         }
+
+        // 方式二：如果 Registry 不可用，回退到 values()（注意 values() 可能包含 null）
+        // for (PotionEffectType type : PotionEffectType.values()) {
+        //     if (type != null && type.getEffectCategory() == targetCategory) {
+        //         validEffects.add(type);
+        //     }
+        // }
+
+        // 3. 如果列表为空，直接返回（防止异常）
+        if (validEffects.isEmpty()) {
+            return;
+        }
+
+        // 4. 随机选择一个
+        Random random = new Random();
+        PotionEffectType chosenType = validEffects.get(random.nextInt(validEffects.size()));
+
+        // 5. 应用效果
+        player.addPotionEffect(new PotionEffect(chosenType, 200, 2, true, true));
     }
 }

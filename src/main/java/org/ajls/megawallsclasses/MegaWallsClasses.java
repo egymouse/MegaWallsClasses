@@ -144,10 +144,12 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 研究基岩版和java版区别 然后魔改服务端 可能要考虑升级服务端到最新版了
     //todo 把冷却分成每个职业独立冷却
     //todo 为什么setHealth不会触发客户端生命值闪烁（entityRegainHealth)而正常自然回血可以
-    //todo 九天揽月修复  凋零头伤害修复
+    //todo 九天揽月修复  凋零头伤害修复 研究基岩版爆炸伤害区别
     //todo 加入无敌帧只收到第一个能量
     //todo 职业剑不能q扔出，但是能正常掉落，别人捡起后可以按q扔出（说白了就是普通剑，但是保留了职业剑防扔的效果，当然最好保留职业剑右键激活技能，就算别人捡起也是一样 应该可以通过新家一个pdc叫droppable(q)和deathDroppable(玩家死亡），setClassSword默认设置成false，但是掉下来后就移除pdc就行
     //todo 特制力量 用基岩版逻辑 发给客户端包一样
+    //todo 三叉戟忠诚背包满时间
+    //todo 低版本服务器速度逻辑(有时候0.9 有时候0.8 而且受到travel衰减)
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
