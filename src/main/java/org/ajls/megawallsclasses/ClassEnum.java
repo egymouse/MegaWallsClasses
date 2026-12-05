@@ -61,6 +61,7 @@ public enum ClassEnum {
     BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
     STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
     SUPERMAN(2010, new SupermanClass()),
+    HIM(2011, new HimClass()),
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
