@@ -1,13 +1,12 @@
 package org.ajls.megawallsclasses;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.ajls.cactusgenerator.cosmetics.Bloody;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.*;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
 import org.ajls.megawallsclasses.customclasses.ImmortalRedemptionClass;
+import org.ajls.megawallsclasses.customclasses.PotionMasterClass;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
 import org.ajls.megawallsclasses.listeners.DisableOffHandListener;
 import org.ajls.megawallsclasses.listeners.InventoryListener;
@@ -17,7 +16,6 @@ import org.ajls.megawallsclasses.packetlisteners.PacketListener;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
-import org.bukkit.block.Block;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.entity.*;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -319,6 +317,11 @@ public final class MegaWallsClasses extends JavaPlugin {
                             else if (classEnumEnchantment == ClassEnum.IMMORTAL_REDEMPTION) {
                                 if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
                                     player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                }
+                            }
+                            else if (classEnumEnchantment == ClassEnum.POTION_MASTER) {
+                                if (currentTick % 200 == 0) {
+                                    PotionMasterClass.applyPotionEffect(player, true);
                                 }
                             }
 

@@ -1223,6 +1223,10 @@ public class MyListener implements Listener {
                             }
                         }
                     }
+                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.POTION_MASTER)) {
+                        PotionMasterClass.applyPotionEffect(damager, true);
+                        PotionMasterClass.applyPotionEffect(victim, false);
+                    }
 
 
                     if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.STEALTH_ASSASSIN) {
