@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses;
 
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.ajls.lib.advanced.HaxhMap;
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.megawallsclasses.rating.Rating;
 import org.ajls.megawallsclasses.utils.VelocityU;
@@ -13,10 +14,12 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 //import org.bukkit.material.MaterialData;
 //import org.bukkit.material.Wool;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.beans.PersistenceDelegate;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Random;
@@ -66,6 +69,9 @@ public class CustomEventsOld {
             if (itemStack != null) {
                 inventory.clear(i);
                 if (!ItemStackModify.isClassItem(itemStack)) {   //!containsLore(itemStack, "classItem")
+                    if (ItemStackModify.isNonDroppable(itemStack)) {
+                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
+                    }
                     player.getWorld().dropItemNaturally(player.getLocation(), itemStack);
                 }
             }

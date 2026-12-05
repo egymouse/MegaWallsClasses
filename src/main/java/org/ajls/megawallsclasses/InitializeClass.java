@@ -369,6 +369,12 @@ public class InitializeClass {
         return new ItemStack(material);
     }
 
+    public static ItemStack getSuperpowerClassNonDroppableItem(Material material) {
+        ItemStack classItem = new ItemStack(material);
+        ItemStackModify.setNonDroppable(classItem);
+        return classItem;
+    }
+
 
     //entity 303
     public static void entity_303_initialize_class(Player player) {

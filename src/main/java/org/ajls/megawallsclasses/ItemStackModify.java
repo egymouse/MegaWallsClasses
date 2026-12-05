@@ -91,7 +91,7 @@ public class ItemStackModify {
         return itemStack;
     }
 
-    public static ItemStack setClassItem(ItemStack itemStack) {
+    public static ItemStack setClassItem(ItemStack itemStack) {  //等价于不能丢弃，死亡不会出现
         addLore(itemStack, "classItem");
         ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.CLASS_ITEM, "classItem");
         return itemStack;
@@ -100,6 +100,23 @@ public class ItemStackModify {
     public static boolean isClassItem(ItemStack itemStack) {
         return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.CLASS_ITEM);
     }
+
+    public static ItemStack setNonDroppable(ItemStack itemStack) {
+        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE, "droppable");
+    }
+
+    public static boolean isNonDroppable(ItemStack itemStack) {
+        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
+    }
+
+//    public static ItemStack setDeathDroppable(ItemStack itemStack) {
+//        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.DEATH_DROPPABLE, "DeathDroppable");
+//
+//    }
+//
+//    public static boolean isDeathDroppable(ItemStack itemStack) {
+//        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.DEATH_DROPPABLE);
+//    }
 
     public static boolean containsLore(ItemStack itemStack, String lore) {
         return ItemStackU.containsLore(itemStack, lore);

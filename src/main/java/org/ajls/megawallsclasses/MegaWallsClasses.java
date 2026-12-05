@@ -148,6 +148,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 为什么setHealth不会触发客户端生命值闪烁（entityRegainHealth)而正常自然回血可以
     //todo 九天揽月修复  凋零头伤害修复
     //todo 加入无敌帧只收到第一个能量
+    //todo 职业剑不能q扔出，但是能正常掉落，别人捡起后可以按q扔出（说白了就是普通剑，但是保留了职业剑防扔的效果，当然最好保留职业剑右键激活技能，就算别人捡起也是一样 应该可以通过新家一个pdc叫droppable(q)和deathDroppable(玩家死亡），setClassSword默认设置成false，但是掉下来后就移除pdc就行
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -289,6 +290,9 @@ public final class MegaWallsClasses extends JavaPlugin {
                                 || ClassEnum.hasClassEnchantment(leggings, classEnumEnchantment)
                                 || ClassEnum.hasClassEnchantment(boots, classEnumEnchantment);
 
+
+                        boolean hasClassEnchantmentLenient = ClassEnum.hasClassEnchantmentLenient(player, classEnumEnchantment);
+
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
                             if (classEnumEnchantment == ClassEnum.WITHER_GUARDIAN) {
@@ -311,6 +315,10 @@ public final class MegaWallsClasses extends JavaPlugin {
 //                                    }, 0);
                                 }
                             }
+
+                        }
+
+                        if (hasClassEnchantmentLenient) {
 
                         }
                     }

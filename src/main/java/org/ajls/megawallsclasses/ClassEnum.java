@@ -5,6 +5,8 @@ import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
@@ -58,6 +60,9 @@ public enum ClassEnum {
     KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
     BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
     STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
+    SUPERMAN(2010, new SupermanClass()),
+
+
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
 
 
@@ -94,6 +99,32 @@ public enum ClassEnum {
                 || ClassEnum.hasClassEnchantment(leggings, classEnum)
                 || ClassEnum.hasClassEnchantment(boots, classEnum);
         return containsClassEnchantment;
+    }
+
+    public static boolean hasClassEnchantmentLenient(Player player, ClassEnum classEnum) {
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getSize(); i++) {
+            ItemStack itemStack = inventory.getItem(i);
+            if (ClassEnum.hasClassEnchantment(itemStack, classEnum)) {
+                return true;
+            }
+        }
+
+        if (ClassEnum.hasClassEnchantment(player.getOpenInventory().getCursor(), classEnum)) {
+            return true;
+        }
+
+        Inventory topInv = player.getOpenInventory().getTopInventory();
+        if (topInv.getType() == InventoryType.CRAFTING) {
+            for (int slot = 1; slot <= 4; slot++) {
+                ItemStack ingredient = topInv.getItem(slot);
+                if (ClassEnum.hasClassEnchantment(ingredient, classEnum)) {
+//                    Bukkit.broadcastMessage(slot + "");
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
 

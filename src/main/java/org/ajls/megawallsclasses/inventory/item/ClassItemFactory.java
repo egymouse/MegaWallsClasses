@@ -24,7 +24,19 @@ public final class ClassItemFactory {
     private ClassItemFactory() {
     }
 
-    public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {
+
+//    /**
+//     * 获取不能丢弃，死亡掉落的职业剑
+//     * @param material
+//     * @return
+//     */
+//    public static ItemStack superpowerClassItem(Material material) {
+//        ItemStack classSword = new ItemStack(material);
+//        ItemStackModify.setNonDroppable(classSword);
+//        return classSword;
+//    }
+
+    public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {  //获取拥有特殊附魔 死亡消失的剑
         ItemStack classSword = classSword(material, false);
         ClassEnum.addClassEnchantment(classSword, classEnum);
         classSword.addEnchantment(Enchantment.VANISHING_CURSE, 1);  //todo 后续建议加一个滚木附魔 就纯帅而已
