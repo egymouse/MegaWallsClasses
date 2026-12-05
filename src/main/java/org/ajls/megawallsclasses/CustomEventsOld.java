@@ -68,7 +68,7 @@ public class CustomEventsOld {
             ItemStack itemStack = inventory.getItem(i);
             if (itemStack != null) {
                 inventory.clear(i);
-                if (!ItemStackModify.isClassItem(itemStack)) {   //!containsLore(itemStack, "classItem")
+                if (!ItemStackModify.isClassItem(itemStack) || ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {   //!containsLore(itemStack, "classItem")
                     if (ItemStackModify.isNonDroppable(itemStack)) {
                         ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
                     }
