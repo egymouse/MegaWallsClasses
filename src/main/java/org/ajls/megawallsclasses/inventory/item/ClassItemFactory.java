@@ -36,6 +36,14 @@ public final class ClassItemFactory {
 //        return classSword;
 //    }
 
+    public static ItemStack superpowerClassSwordDeathRemoveClassEnchantment(Material material, ClassEnum classEnum) {
+        ItemStack classSword = classSword(material, false);
+        ClassEnum.addClassEnchantment(classSword, classEnum);
+        ItemStackU.addLore(classSword, "Death Remove Enchantment");
+        ItemStackModify.setDeathRemoveClassEnchantment(classSword);
+        return classSword;
+    }
+
     public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {  //获取拥有特殊附魔 死亡消失的剑
         ItemStack classSword = classSword(material, false);
         ClassEnum.addClassEnchantment(classSword, classEnum);

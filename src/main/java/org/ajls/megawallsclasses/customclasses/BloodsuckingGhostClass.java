@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 public class BloodsuckingGhostClass extends AbstractCustomClass {
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = this.superpowerClassSword(Material.IRON_SWORD);
+        ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.IRON_SWORD);
         return classSword;
     }
 

@@ -13,7 +13,7 @@ public class BombingManiacClass extends AbstractCustomClass{
     public static HashSet<UUID> explosiveSnowball = new HashSet<>();
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = new ItemStack(Material.DIAMOND_SWORD);
+        ItemStack classSword = InitializeClass.getSuperpowerClassNonDroppableItem(Material.DIAMOND_SWORD);
         return classSword;
     }
 

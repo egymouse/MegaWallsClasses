@@ -72,6 +72,17 @@ public class CustomEventsOld {
                     if (ItemStackModify.isNonDroppable(itemStack)) {
                         ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
                     }
+                    if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
+                        for (ClassEnum classEnum : ClassEnum.values()) {
+                            if (classEnum.classId > 200 && classEnum.classId < 3000) {
+                                ItemStackU.removeLore(itemStack, ClassEnum.getClassEnchantmentString(classEnum), true);
+                            }
+                        }
+                        ItemStackModify.unsetClassItem(itemStack);
+                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
+                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
+
+                    }
                     player.getWorld().dropItemNaturally(player.getLocation(), itemStack);
                 }
             }

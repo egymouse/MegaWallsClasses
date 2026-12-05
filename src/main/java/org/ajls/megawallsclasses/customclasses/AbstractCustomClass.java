@@ -291,6 +291,11 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         return ClassItemFactory.superpowerClassSword(material, getClassEnum());
     }
 
+    public ItemStack superpowerClassSwordDeathRemoveClassEnchantment(Material material) {
+        return ClassItemFactory.superpowerClassSwordDeathRemoveClassEnchantment(material, getClassEnum());
+    }
+
+
 
     public ItemStack getClassSelectionItemStack() {
         ItemStack itemStack = new ItemStack(Material.BARRIER, 1);

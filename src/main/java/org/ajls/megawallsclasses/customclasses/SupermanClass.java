@@ -11,6 +11,12 @@ import org.bukkit.potion.PotionEffectType;
 
 public class SupermanClass extends AbstractCustomClass{
     @Override
+    public ItemStack createClassSword() {
+        ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.IRON_SWORD);
+        return classSword;
+    }
+
+    @Override
     public ItemStack creatClassHelmet() {
         ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_HELMET);
         return helmet;

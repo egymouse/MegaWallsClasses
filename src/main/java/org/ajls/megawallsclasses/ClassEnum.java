@@ -51,10 +51,10 @@ public enum ClassEnum {
 
 //    PVP(1001, new PVPClass()),;
 
-    WITHER_GUARDIAN(2001, new WitherGuardianClass()),
-    REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),
-    LUNAR_REACH(2003, new LunarReachClass()),
-    IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()),
+    WITHER_GUARDIAN(2001, new WitherGuardianClass()),  //strict
+    REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),  //strict
+    LUNAR_REACH(2003, new LunarReachClass()),  //strict
+    IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //or
     BOMBING_MANIAC(2005, new BombingManiacClass()),
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()),
     KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
@@ -75,6 +75,10 @@ public enum ClassEnum {
     public final int classId;
     public final AbstractCustomClass customClass;
 
+
+    public static String getClassEnchantmentString(ClassEnum classEnum) {
+        return classEnum.name();
+    }
 
     public static ItemStack addClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
         ItemStackU.addLore(itemStack, classEnum.name());
@@ -125,6 +129,11 @@ public enum ClassEnum {
             }
         }
         return false;
+    }
+
+
+    public static boolean hasClassEnchantmentLenientOrIsClass(Player player, ClassEnum classEnum) {
+        return ClassEnum.hasClassEnchantmentLenient(player, classEnum) || getClassEnumByPlayer(player) == classEnum;
     }
 
 

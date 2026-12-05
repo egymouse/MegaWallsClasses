@@ -1,12 +1,7 @@
 package org.ajls.megawallsclasses;
 
-import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.ajls.lib.utils.ItemStackU;
 import org.bukkit.NamespacedKey;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeModifier;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
@@ -14,8 +9,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TranslatableComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,6 +90,12 @@ public class ItemStackModify {
         return itemStack;
     }
 
+    public static ItemStack unsetClassItem(ItemStack itemStack) {
+        ItemStackU.removeLore(itemStack, "classItem", true);
+        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.CLASS_ITEM);
+        return itemStack;
+    }
+
     public static boolean isClassItem(ItemStack itemStack) {
         return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.CLASS_ITEM);
     }
@@ -107,6 +106,14 @@ public class ItemStackModify {
 
     public static boolean isNonDroppable(ItemStack itemStack) {
         return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
+    }
+
+    public static ItemStack setDeathRemoveClassEnchantment(ItemStack itemStack) {
+        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.DEATH_REMOVE_CLASS_ENCHANTMENT, "DeathRemoveClassEnchantment");
+    }
+
+    public static boolean isDeathRemoveClassEnchantment(ItemStack itemStack) {
+        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.DEATH_REMOVE_CLASS_ENCHANTMENT);
     }
 
 //    public static ItemStack setDeathDroppable(ItemStack itemStack) {
