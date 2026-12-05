@@ -95,7 +95,12 @@ public class PotionMasterClass extends AbstractCustomClass{
         Random random = new Random();
         PotionEffectType chosenType = validEffects.get(random.nextInt(validEffects.size()));
 
+        int duration = 200;
+        if (chosenType.isInstant()) {
+            duration = 1;
+        }
+
         // 5. 应用效果
-        player.addPotionEffect(new PotionEffect(chosenType, 200, 2, true, true));
+        player.addPotionEffect(new PotionEffect(chosenType, duration, 1, true, true));
     }
 }

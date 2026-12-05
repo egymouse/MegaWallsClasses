@@ -1011,7 +1011,7 @@ public class MyListener implements Listener {
                 for (int i = 0; i < damagerLivingEntity.getPotionEffect(PotionEffectType.STRENGTH).getAmplifier(); i++) {
                     multiplier *= 2;
                 }
-                event.setDamage(event.getDamage() * multiplier);
+//                event.setDamage(event.getDamage() * multiplier);
             }
         }
     }
@@ -1226,6 +1226,9 @@ public class MyListener implements Listener {
                     else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.POTION_MASTER)) {
                         PotionMasterClass.applyPotionEffect(damager, true);
                         PotionMasterClass.applyPotionEffect(victim, false);
+                    }
+                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.IMMOBILIZATION_GENE)) {
+                        ImmobilizationGeneClass.immobilizedPlayers_timeStamp.put(victimUUID, Bukkit.getCurrentTick() + 20);
                     }
 
 
@@ -1873,6 +1876,26 @@ public class MyListener implements Listener {
 
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
+        Location from = event.getFrom();
+        Location to = event.getTo();
+        UUID uuid = event.getPlayer().getUniqueId();
+        if (from.getX() == to.getX() && from.getY() == to.getY() && from.getZ() == to.getZ()) {
+
+        }
+        else {
+            if (ImmobilizationGeneClass.immobilizedPlayers_timeStamp.containsKey(uuid)) {
+                if (ImmobilizationGeneClass.immobilizedPlayers_timeStamp.get(uuid) >= Bukkit.getCurrentTick()) {  //todo 看高cps能不能去等
+                    to.setX(from.getX());
+                    to.setY(from.getY());
+                    to.setZ(from.getZ());
+                }
+            }
+        }
+
+
+
+
+
         // 【性能优化】如果坐标没有跨方块，直接跳过，防止刷屏  //不行，万一这个方块刚刚被替换/变回去呢  //todo 但是玩家不动也不行啊
         if (event.getFrom().getBlockX() == event.getTo().getBlockX() &&
                 event.getFrom().getBlockY() == event.getTo().getBlockY() &&
@@ -2195,7 +2218,10 @@ public class MyListener implements Listener {
             }
         }
         else if (event.getEntity() instanceof EnderCrystal) {
-            event.blockList().clear();  //模拟基岩版效果 要不然就blockRegenWhenDisabled
+            for (Block block: event.blockList()) {
+                blockRegenWhenDisabled.put(block.getLocation(), block.getState());
+            }
+//            event.blockList().clear();  //模拟基岩版效果 要不然就blockRegenWhenDisabled
         }
     }
 

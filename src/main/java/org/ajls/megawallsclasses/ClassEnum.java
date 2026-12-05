@@ -63,6 +63,7 @@ public enum ClassEnum {
     SUPERMAN(2010, new SupermanClass()),
     HIM(2011, new HimClass()),
     POTION_MASTER(2012, new PotionMasterClass()),
+    IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
