@@ -23,7 +23,7 @@ public class DrownkingOldClass extends AbstractCustomClass {
 
     @Override
     public ItemStack createClassSword() {
-        return ClassEnum.DROWNKING.customClass.createClassSword();
+        return DrownkingClass.drownkingTrident();
     }
 
     @Override
@@ -75,7 +75,7 @@ public class DrownkingOldClass extends AbstractCustomClass {
 
     }
 
-    void tridentReturn(Player player, ItemStack itemStack) {
+    public static void tridentReturn(Player player, ItemStack itemStack) {
         boolean found = false;
         for (int i = 0; i < player.getInventory().getSize(); i++) {
             ItemStack playerItem = player.getInventory().getItem(i);

@@ -27,11 +27,14 @@ import static org.bukkit.Bukkit.getServer;
 
 public class DrownkingClass extends AbstractCustomClass {
 
-    @Override
-    public ItemStack createClassSword() {
+    public static ItemStack drownkingTrident() {
         ItemStack trident = ClassItemFactory.classSword(Material.TRIDENT);
         trident.addEnchantment(Enchantment.LOYALTY, 3);
         return trident;
+    }
+    @Override
+    public ItemStack createClassSword() {
+        return  drownkingTrident();
     }
 
 

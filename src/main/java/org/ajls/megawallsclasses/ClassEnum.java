@@ -23,7 +23,7 @@ public enum ClassEnum {
     ENTITY_303(7, new Entity303Class()),
     CREEPER(8, new CreeperClass()),
     UNDEAD_KNIGHT(9, new UndeadKnightClass()),
-    DROWNKING(10, new DrownkingClass()), //DrownkingOldClass()
+    DROWNKING(10, new DrownkingOldClass()), //DrownkingOldClass()
     SPIDER(11, new SpiderClass()),
     SHAMAN(12, new ShamanClass()),
     SNOWMAN(13, new SnowmanClass()),
@@ -61,7 +61,7 @@ public enum ClassEnum {
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
 
 
-//    static {
+//    static {  //todo 研究为什么不能这样
 //        for (ClassEnum ce : values()) {
 //            ce.customClass.initializeCommonItems();  //等enum全部初始化后再执行
 //        }
