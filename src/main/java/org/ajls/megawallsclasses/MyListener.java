@@ -126,6 +126,8 @@ public class MyListener implements Listener {
         String playerName = player.getName();
         if(!player.hasPlayedBefore()) {
             player.getAttribute(Attribute.GENERIC_ATTACK_SPEED).setBaseValue(25.0D);
+            // 1. 获取玩家的 MAX_ABSORPTION 属性，并将其基础值设为一个足够大的数（例如20）
+            player.getAttribute(Attribute.GENERIC_MAX_ABSORPTION).setBaseValue(2048);
             player.setMaxHealth(40);
             player.getInventory().setItem(0, new ItemStack(Material.CLOCK));
             player.setGameMode(GameMode.SURVIVAL);  //adventure

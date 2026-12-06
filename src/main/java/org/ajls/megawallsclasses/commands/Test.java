@@ -40,7 +40,8 @@ public class Test implements CommandExecutor {
         if (sender instanceof Player) {
             Player player = (Player) sender;
             player.setAbsorptionAmount(9);
-            
+            double t = player.getAbsorptionAmount();
+            Bukkit.broadcastMessage(t+"");
 
         }
 
