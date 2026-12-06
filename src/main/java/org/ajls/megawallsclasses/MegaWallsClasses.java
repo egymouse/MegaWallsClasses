@@ -5,6 +5,7 @@ import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.*;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
+import org.ajls.megawallsclasses.customclasses.ImmobilizationGeneClass;
 import org.ajls.megawallsclasses.customclasses.ImmortalRedemptionClass;
 import org.ajls.megawallsclasses.customclasses.PotionMasterClass;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
@@ -276,6 +277,11 @@ public final class MegaWallsClasses extends JavaPlugin {
                 Cooldown.removeCooldown(cooldown, 1, i);
             }
             PlayerDataManager.tick();
+            ImmobilizationGeneClass.immobilizedPlayers_timestamp.tick();
+
+
+
+
             int currentTick = Bukkit.getCurrentTick();
             for (Player player : Bukkit.getOnlinePlayers()) {
                 ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);

@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.InitializeClass;
 import org.ajls.megawallsclasses.NameSpacedKeys;
@@ -14,7 +15,7 @@ import java.util.HashSet;
 import java.util.UUID;
 
 public class ImmobilizationGeneClass extends AbstractCustomClass{
-    public static HashMap<UUID, Integer> immobilizedPlayers_timeStamp = new HashMap<>();
+    public static TimestampMap<UUID>  immobilizedPlayers_timestamp = new TimestampMap<>();
 
     @Override
     public ItemStack createClassSword() {
