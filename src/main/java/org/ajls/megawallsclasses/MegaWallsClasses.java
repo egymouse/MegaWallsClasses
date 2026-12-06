@@ -150,6 +150,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 特制力量 用基岩版逻辑 发给客户端包一样
     //todo 三叉戟忠诚背包满时间
     //todo 低版本服务器速度逻辑(有时候0.9 有时候0.8 而且受到travel衰减)
+    //todo 冷却tick包不包括20
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -335,7 +336,12 @@ public final class MegaWallsClasses extends JavaPlugin {
 
 
                         if (hasClassEnchantmentLenientOrIsClass) {
-
+                            if (classEnumEnchantment == ClassEnum.SKY_MESSENGER) {
+                                ArrayList<Player> players = MyListener.getNearbyPlayers(player, 4, 114514);
+                                for (Player otherPlayer : players) {
+                                    otherPlayer.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 2));
+                                }
+                            }
                         }
 
                     }

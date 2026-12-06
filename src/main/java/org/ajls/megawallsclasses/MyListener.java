@@ -516,6 +516,11 @@ public class MyListener implements Listener {
 //                        player.sendMessage("末影箱目前还没做");
                             event.setCancelled(true);
                         }
+                        else if (itemInHand == Material.FIREWORK_ROCKET) {
+                            if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
+
+                            }
+                        }
 
                         //&& User.isAlive(player)
 //                        && (itemInHand == Material.IRON_SWORD || itemInHand == Material.DIAMOND_SWORD))
@@ -611,6 +616,7 @@ public class MyListener implements Listener {
         Entity entity = event.getEntity();
         if (entity instanceof Player) {
             Player player = (Player) entity;
+            ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
             ClassEnum.getCustomClassByPlayer(player).onEntityShootBow(event);
             if (getScore(player, "class") == 3 && getScore(player, "energy") >= 100) {
 //                addHealth(player, 7);
@@ -641,6 +647,12 @@ public class MyListener implements Listener {
                     }
                     addEnergy(player, 0);
                 }
+            }
+
+
+            if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
+                event.setCancelled(true);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 8, true, true));
             }
         }
     }
@@ -1884,7 +1896,7 @@ public class MyListener implements Listener {
         }
         else {
             if (ImmobilizationGeneClass.immobilizedPlayers_timeStamp.containsKey(uuid)) {
-                if (ImmobilizationGeneClass.immobilizedPlayers_timeStamp.get(uuid) >= Bukkit.getCurrentTick()) {  //todo 看高cps能不能去等
+                if (ImmobilizationGeneClass.immobilizedPlayers_timeStamp.get(uuid) > Bukkit.getCurrentTick()) {  //todo 看高cps能不能去等
                     to.setX(from.getX());
                     to.setY(from.getY());
                     to.setZ(from.getZ());

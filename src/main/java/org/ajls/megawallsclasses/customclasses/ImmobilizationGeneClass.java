@@ -69,7 +69,7 @@ public class ImmobilizationGeneClass extends AbstractCustomClass{
     @Override
     public ItemStack getClassSelectionItemStack() {
         ItemStack itemStack = new ItemStack(Material.LADDER, 1);
-        ItemStackU.setDisplayName(itemStack, "定身基岩");
+        ItemStackU.setDisplayName(itemStack, "定身基因");
         return itemStack;
     }
 }
