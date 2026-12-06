@@ -90,6 +90,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
         addClassItem(() -> {
             return createCustomFirework(Color.LIME);
         });
+        //todo 这里itemKind重复了
     }
 
 

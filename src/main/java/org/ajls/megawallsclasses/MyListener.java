@@ -650,10 +650,7 @@ public class MyListener implements Listener {
             }
 
 
-            if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
-                event.setCancelled(true);
-                player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 8, true, true));
-            }
+
         }
     }
 
@@ -1972,6 +1969,15 @@ public class MyListener implements Listener {
                         }
                     }.runTaskTimer(MegaWallsClasses.getPlugin(), 2, 1);  //todo 本来period是2的 但是java版好像水晶连锁引爆距离小于基岩版 所以只能改成1了 研究一下版本有什么不同并且魔改服务端
                     //todo 还有伤害也不对等 基岩版末影水晶伤害贼高 java就低很多 为什么
+                }
+            }
+        }
+        else if (projectile instanceof Egg) {
+            if (projectileSource instanceof Player) {
+                Player player = (Player) projectileSource;
+                if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
+                    event.setCancelled(true);
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 8, true, true));
                 }
             }
         }
