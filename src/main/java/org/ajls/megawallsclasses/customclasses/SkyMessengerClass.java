@@ -56,7 +56,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_LEGGINGS);
+        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         return boots;
