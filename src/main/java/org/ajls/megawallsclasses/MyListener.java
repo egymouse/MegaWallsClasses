@@ -132,6 +132,7 @@ public class MyListener implements Listener {
             //todo 但是天空使者不用给金心了 因为不会炸到自己 后面改成特判天空使者炸到自己 给金心增加技巧性
             player.setMaxHealth(40);
             player.getInventory().setItem(0, new ItemStack(Material.CLOCK));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, -1, 0, false, false));  //Integer.MAX_VALUE
             player.setGameMode(GameMode.SURVIVAL);  //adventure
 //            Configuration configuration = plugin.getConfig();
 //            String playerName = player.getName();

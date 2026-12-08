@@ -152,6 +152,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 三叉戟忠诚背包满时间
     //todo 低版本服务器速度逻辑(有时候0.9 有时候0.8 而且受到travel衰减)
     //todo 冷却tick包不包括20
+    //todo 修复潜行刺客虚弱太大无法造成伤害
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -277,7 +278,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                 Cooldown.removeCooldown(cooldown, 1, i);
             }
             PlayerDataManager.tick();
-            ImmobilizationGeneClass.immobilizedPlayers_timestamp.tick();
+//            ImmobilizationGeneClass.immobilizedPlayers_timestamp.tick();
 
 
 
