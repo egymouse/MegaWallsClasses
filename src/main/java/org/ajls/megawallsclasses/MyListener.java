@@ -1044,132 +1044,138 @@ public class MyListener implements Listener {
                 if (PlayerU.isPlayerPlayableEnemy(victim, damager)) {
                     registerPlayerHit(victim, damager);
                     Rating.loser_winnerMap.addWeight(victim, damager, finalDamage);  //todo 计算弓箭 移到更改*0.7这类伤害之后 所有职业大招注册这个+注册攻击K头
-                    if (!attacked.contains(victim.getUniqueId())) {
-                        attacked.add(victim.getUniqueId());
-                        BukkitScheduler scheduler = getServer().getScheduler();
-                        scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
-                            attacked.remove(victim.getUniqueId());
-                            // Do something
-                        }, 10L);
-                        if (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
-                            attackEnergyAccumulate(damager);
-                            attackedEnergyAccumulate(victim);
-                        }
-                        else {
-                            Bukkit.broadcastMessage(event.getCause().name() + "不是EntityDamageEvent.DamageCause.ENTITY_ATTACK");
-                        }
+                    if (event.getCause() == EntityDamageEvent.DamageCause.CUSTOM) {
 
-                        if (getScore(damager, "class") == 15) {
-                            if (elaina_mode.containsKey(damagerUUID)) {
-                                if (elaina_mode.get(damagerUUID) == 0) {
-                                    elaina_enemy.put(damagerUUID, victimUUID);
-                                }
-                            }
-                        }
-                        if (getScore(victim, "class") == 15) {
-                            if (elaina_mode.containsKey(victimUUID)) {
-                                if (elaina_mode.get(victimUUID) == 2) {
-                                    elaina_enemy.put(victimUUID, damagerUUID);
-                                }
-                            }
-                        }
-
-
-                        if (damagerClassEnum == ClassEnum.HEROBRINE) {
-                            //懒得迁移旧逻辑了，到时候class多态直接一步到位吧
-                        }
-                        else if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
-                            WitherKnight.witherTouchIncrement(damager, victim, true);
-                            if (event.getCause() != EntityDamageEvent.DamageCause.CUSTOM) {
-                                if (!WitherKnight.wkt_bloodsuck_cooldown.containsKey(damagerUUID)) {
-                                    addHealth(damager, Math.min(finalDamage*0.12, 1));
-                                    WitherKnight.wkt_bloodsuck_cooldown.put(damagerUUID, 10);
-                                }
+                    }
+                    else {
+                        if (!attacked.contains(victim.getUniqueId())) {
+                            attacked.add(victim.getUniqueId());
+                            BukkitScheduler scheduler = getServer().getScheduler();
+                            scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
+                                attacked.remove(victim.getUniqueId());
+                                // Do something
+                            }, 10L);
+                            if (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
+                                attackEnergyAccumulate(damager);
+                                attackedEnergyAccumulate(victim);
                             }
                             else {
-                                addHealth(damager, Math.min(finalDamage*0.12, 2));  //todo wkt事实上如果被斩杀也会触发这个
+                                Bukkit.broadcastMessage(event.getCause().name() + "不是EntityDamageEvent.DamageCause.ENTITY_ATTACK");
                             }
 
-                        }
-                        switch (getScore(damager, "class")) {
-                            case 2:
-                                herobrine_passive_skill_1(damager);
-                                break;
-                            case 5:
-                                null_passive_skill_1_increase(damager);
-                                break;
-                            case 6:
-                                if (Utils.random(1, 5) == 1) {
-                                    addFoodLevel(damager, 3);  //soul eater
-                                    addHealth(damager, 2);
+                            if (getScore(damager, "class") == 15) {
+                                if (elaina_mode.containsKey(damagerUUID)) {
+                                    if (elaina_mode.get(damagerUUID) == 0) {
+                                        elaina_enemy.put(damagerUUID, victimUUID);
+                                    }
                                 }
-                                break;
-                            case 12:
-                                shaman_passive_skill_1_increase(damager, victim);
+                            }
+                            if (getScore(victim, "class") == 15) {
+                                if (elaina_mode.containsKey(victimUUID)) {
+                                    if (elaina_mode.get(victimUUID) == 2) {
+                                        elaina_enemy.put(victimUUID, damagerUUID);
+                                    }
+                                }
+                            }
+
+
+                            if (damagerClassEnum == ClassEnum.HEROBRINE) {
+                                //懒得迁移旧逻辑了，到时候class多态直接一步到位吧
+                            }
+                            else if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
+                                WitherKnight.witherTouchIncrement(damager, victim, true);
+                                if (event.getCause() != EntityDamageEvent.DamageCause.CUSTOM) {
+                                    if (!WitherKnight.wkt_bloodsuck_cooldown.containsKey(damagerUUID)) {
+                                        addHealth(damager, Math.min(finalDamage*0.12, 1));
+                                        WitherKnight.wkt_bloodsuck_cooldown.put(damagerUUID, 10);
+                                    }
+                                }
+                                else {
+                                    addHealth(damager, Math.min(finalDamage*0.12, 2));  //todo wkt事实上如果被斩杀也会触发这个
+                                }
+
+                            }
+                            switch (getScore(damager, "class")) {
+                                case 2:
+                                    herobrine_passive_skill_1(damager);
+                                    break;
+                                case 5:
+                                    null_passive_skill_1_increase(damager);
+                                    break;
+                                case 6:
+                                    if (Utils.random(1, 5) == 1) {
+                                        addFoodLevel(damager, 3);  //soul eater
+                                        addHealth(damager, 2);
+                                    }
+                                    break;
+                                case 12:
+                                    shaman_passive_skill_1_increase(damager, victim);
 //                            PassiveSkills.shaman_passive_skill_2_increase(damager, victim);
-                                break;
-                            case 15:
-                                break;
-                            case 28:
-                                skeleton_lord_passive_skill_2(damager, victim);
-                                if (skeleton_skeleton_lord.containsValue(damagerUUID)) {
-                                    event.setDamage(event.getDamage() );  //* 0.7
-                                }
-                                break;
-                            case 30:
-                                HashSet<WardenDarknessTargetTimestamp> targetTimestamps = warden_darknessTargetTimestamp.getValues(damagerUUID, true);
-                                for (WardenDarknessTargetTimestamp targetTimestamp : targetTimestamps) {
-                                    if (targetTimestamp.getTargetUUID().equals(victimUUID)) {
+                                    break;
+                                case 15:
+                                    break;
+                                case 28:
+                                    skeleton_lord_passive_skill_2(damager, victim);
+                                    if (skeleton_skeleton_lord.containsValue(damagerUUID)) {
+                                        event.setDamage(event.getDamage() );  //* 0.7
+                                    }
+                                    break;
+                                case 30:
+                                    HashSet<WardenDarknessTargetTimestamp> targetTimestamps = warden_darknessTargetTimestamp.getValues(damagerUUID, true);
+                                    for (WardenDarknessTargetTimestamp targetTimestamp : targetTimestamps) {
+                                        if (targetTimestamp.getTargetUUID().equals(victimUUID)) {
 //                                    targetTimestamp.setTargetUUID(victimUUID);
-                                        targetTimestamp.setTimestamp(targetTimestamp.getTimestamp() - 20);
-                                        break;
+                                            targetTimestamp.setTimestamp(targetTimestamp.getTimestamp() - 20);
+                                            break;
+                                        }
                                     }
-                                }
-                                break;
-                            case 31:
-                                if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
-                                    int venom = GhostRiderClass.ghostRiderVenom.get(damagerUUID);
-                                    if (venom > 0) {
+                                    break;
+                                case 31:
+                                    if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
+                                        int venom = GhostRiderClass.ghostRiderVenom.get(damagerUUID);
+                                        if (venom > 0) {
 //                                        GhostRiderClass.ghostRiderVenom.decrement(damagerUUID);
-                                        event.setDamage(event.getDamage()*1.43);//+3伤害如果用d刀  //todo 这些逻辑都有10s冷却 看能不能移到冷却外
+                                            event.setDamage(event.getDamage()*1.43);//+3伤害如果用d刀  //todo 这些逻辑都有10s冷却 看能不能移到冷却外
+                                        }
                                     }
-                                }
-                                break;
-                            case 217:
-                                if (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
-                                    //为了排除爆炸的伤害，而且因为时序问题爆炸改成0.1伤害是后执行的，导致这个先执行了
-                                    int venomCount = CaveSpiderClass.caveSpiderVenom.get(damagerUUID);
-                                    if (venomCount > 0) {
-                                        CaveSpiderClass.caveSpiderVenom.decrement(damagerUUID);
+                                    break;
+                                case 217:
+                                    if (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
+                                        //为了排除爆炸的伤害，而且因为时序问题爆炸改成0.1伤害是后执行的，导致这个先执行了
+                                        int venomCount = CaveSpiderClass.caveSpiderVenom.get(damagerUUID);
+                                        if (venomCount > 0) {
+                                            CaveSpiderClass.caveSpiderVenom.decrement(damagerUUID);
 
 //                                        Bukkit.broadcastMessage(event.getDamage() + " " + event.getFinalDamage() + event.getCause().name() + "洞穴蜘蛛爆炸");
-                                        event.setDamage(event.getDamage()*1.2);
+                                            event.setDamage(event.getDamage()*1.2);
 //                                        Bukkit.broadcastMessage(event.getDamage() + " " + event.getFinalDamage() + event.getCause().name() + "洞穴蜘蛛爆炸");
-                                        if (!Cooldown.player_passiveSkill2Cooldown.containsKey(damagerUUID)) {
-                                            Cooldown.player_passiveSkill2Cooldown.put(damagerUUID, 60);
-                                            CaveSpiderClass.caveSpiderFlyby.put(damagerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_MAX);
-                                        }
-                                        //这里要不就是冷却还在，要么就是没冷却了重新激活，所以不用冷却判断
-                                        int flybyCount = CaveSpiderClass.caveSpiderFlyby.get(damagerUUID);
-                                        if (flybyCount > 0) {
-                                            CaveSpiderClass.caveSpiderFlyby.decrement(damagerUUID);
-                                            if (flybyCount == 1) {
-                                                addEnergy(damager, 20);
-                                                damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0, true, true));
-                                                damager.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 0, true, true));
-                                                damager.sendMessage(ChatColor.BLUE + "飞掠" + ChatColor.RED + " 生命回复I 5s" + ChatColor.AQUA + " 速度I 5s" + ChatColor.GREEN + " 能量 +20");
+                                            if (!Cooldown.player_passiveSkill2Cooldown.containsKey(damagerUUID)) {
+                                                Cooldown.player_passiveSkill2Cooldown.put(damagerUUID, 60);
+                                                CaveSpiderClass.caveSpiderFlyby.put(damagerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_MAX);
+                                            }
+                                            //这里要不就是冷却还在，要么就是没冷却了重新激活，所以不用冷却判断
+                                            int flybyCount = CaveSpiderClass.caveSpiderFlyby.get(damagerUUID);
+                                            if (flybyCount > 0) {
+                                                CaveSpiderClass.caveSpiderFlyby.decrement(damagerUUID);
+                                                if (flybyCount == 1) {
+                                                    addEnergy(damager, 20);
+                                                    damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0, true, true));
+                                                    damager.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 0, true, true));
+                                                    damager.sendMessage(ChatColor.BLUE + "飞掠" + ChatColor.RED + " 生命回复I 5s" + ChatColor.AQUA + " 速度I 5s" + ChatColor.GREEN + " 能量 +20");
+                                                }
                                             }
                                         }
                                     }
-                                }
-                                break;
-                        }
-                        switch (getScore(victim, "class")) {
-                            case 12:
-                                shaman_passive_skill_2_increase(damager, victim);
-                                break;
+                                    break;
+                            }
+                            switch (getScore(victim, "class")) {
+                                case 12:
+                                    shaman_passive_skill_2_increase(damager, victim);
+                                    break;
+                            }
                         }
                     }
+
 
                     if (ClassEnum.hasClassEnchantment(damager, ClassEnum.BLOODSUCKING_GHOST)) {
                         if (ClassEnum.hasClassEnchantment(damager.getInventory().getItemInMainHand(), ClassEnum.BLOODSUCKING_GHOST)) {

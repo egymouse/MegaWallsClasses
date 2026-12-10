@@ -11,6 +11,7 @@ import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -103,6 +104,18 @@ public class WitherKnight extends AbstractCustomClass{
                 cancel();
             }
             location.add(direction);
+
+            // 使用 ParticleBuilder (Paper 推荐)
+            Particle.FLAME.builder()
+                    .location(location) // 粒子的中心位置
+                    .offset(0.5, 0.5, 0.5) // 粒子在 X, Y, Z 轴上的散布范围
+                    .count(8)              // 粒子数量
+                    .extra(0)              // 速度/额外数据，设为0则粒子不移动
+                    .receivers(32, true)   // 只发送给32格范围内的玩家（球形）
+                    .spawn(); // 生成
+
+//            location.getWorld().spawnParticle(Particle.FLAME, location, 8, 0.5, 0.5, 0.5, 0);
+
             ActiveSkills.spawnParticles(location);
             for (Player player : Bukkit.getOnlinePlayers()){
                 Location other = player.getLocation();
