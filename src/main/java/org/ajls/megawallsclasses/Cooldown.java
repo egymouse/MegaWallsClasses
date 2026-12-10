@@ -8,7 +8,7 @@ import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.CaveSpiderClass;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
 import org.ajls.megawallsclasses.customclasses.WardenClass;
-import org.ajls.megawallsclasses.customclasses.WitherKnight;
+import org.ajls.megawallsclasses.customclasses.WitherKnightClass;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -283,7 +283,7 @@ public class Cooldown {
 //                        a12 = getCooldownAmount(player, GhostRiderClass.ghostRiderVenom, GhostRiderClass.GHOST_RIDER_VENOM_MAX, -1);
                         break;
                     case 216:
-                        p21 = getCooldownAmount(player, WitherKnight.wither_touch);
+                        p21 = getCooldownAmount(player, WitherKnightClass.wither_touch);
                         break;
                     case 217:
 

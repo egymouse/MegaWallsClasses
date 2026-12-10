@@ -1,10 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.collections.HashBiSetMultimap;
-import org.ajls.lib.collections.HashSetMultimap;
 import org.ajls.lib.collections.TimestampMap;
-import org.ajls.lib.scheduler.LibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
@@ -17,15 +14,13 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Objects;
 import java.util.UUID;
 
-public class WitherKnight extends AbstractCustomClass{
+public class WitherKnightClass extends AbstractCustomClass{
 
     public static int MAX_WITHER_TOUCH = 7;
     public static HashMapInteger<UUID> wither_touch = new HashMapInteger<>(MAX_WITHER_TOUCH-1, 0, 0);
@@ -37,14 +32,20 @@ public class WitherKnight extends AbstractCustomClass{
     public static double DEATH = 11.4514;
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = ClassItemFactory.classSword(Material.IRON_SWORD);
+        ItemStack classSword = ClassItemFactory.classSword(Material.DIAMOND_SWORD);
         return classSword;
     }
 
+//    @Override
+//    public ItemStack creatClassChestplate() {
+//        ItemStack chestplate = InitializeClass.getClassItem(Material.DIAMOND_CHESTPLATE);
+//        return chestplate;
+//    }
+
     @Override
-    public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getClassItem(Material.DIAMOND_CHESTPLATE);
-        return chestplate;
+    public ItemStack creatClassHelmet() {
+        ItemStack helmet = InitializeClass.getClassItem(Material.DIAMOND_HELMET);
+        return helmet;
     }
 
 
@@ -88,7 +89,7 @@ public class WitherKnight extends AbstractCustomClass{
         wktRunnable.direction = direction;
         wktRunnable.runTaskTimer(MegaWallsClasses.getPlugin(), 0L, 1L); // 每 tick (1/20秒) 检查一次
 
-
+        EnergyAccumulate.addEnergy(player, -100);
         return true;
     }
 
@@ -120,7 +121,7 @@ public class WitherKnight extends AbstractCustomClass{
             for (Player player : Bukkit.getOnlinePlayers()){
                 Location other = player.getLocation();
                 if (GamemodeUtils.isPlayer2PlayableEnemy(wkt, player)){
-                    if (other.subtract(location).lengthSquared() <= 1) {
+                    if (other.subtract(location).lengthSquared() <= 4) {
                         MyListener.addHealth(player, wkt, -4);
                         player.damage(MyListener.KNOCKBACK_DAMAGE, wkt);
                         tryKill(wkt, player);
@@ -141,18 +142,18 @@ public class WitherKnight extends AbstractCustomClass{
         UUID victimUUID = victim.getUniqueId();
         WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
 
-        WitherKnight.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchTimestamp());
+        WitherKnightClass.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchTimestamp());
     }
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        int oldValue = WitherKnight.wither_touch.addClamp(damagerUUID, 1);
-        if (oldValue >= WitherKnight.MAX_WITHER_TOUCH -1) {
+        int oldValue = WitherKnightClass.wither_touch.addClamp(damagerUUID, 1);
+        if (oldValue >= WitherKnightClass.MAX_WITHER_TOUCH -1) {
             if (applySpeed) {
                 damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 70, 0, true, true));
             }
             applyWitherTouch(damager, victim);
-            WitherKnight.wither_touch.put(damagerUUID, 0);
+            WitherKnightClass.wither_touch.put(damagerUUID, 0);
 
 
         }

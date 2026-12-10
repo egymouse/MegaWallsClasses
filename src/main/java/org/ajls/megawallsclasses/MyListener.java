@@ -1083,11 +1083,11 @@ public class MyListener implements Listener {
                                 //懒得迁移旧逻辑了，到时候class多态直接一步到位吧
                             }
                             else if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
-                                WitherKnight.witherTouchIncrement(damager, victim, true);
+                                WitherKnightClass.witherTouchIncrement(damager, victim, true);
                                 if (event.getCause() != EntityDamageEvent.DamageCause.CUSTOM) {
-                                    if (!WitherKnight.wkt_bloodsuck_cooldown.containsKey(damagerUUID)) {
+                                    if (!WitherKnightClass.wkt_bloodsuck_cooldown.containsKey(damagerUUID)) {
                                         addHealth(damager, Math.min(finalDamage*0.12, 1));
-                                        WitherKnight.wkt_bloodsuck_cooldown.put(damagerUUID, 10);
+                                        WitherKnightClass.wkt_bloodsuck_cooldown.put(damagerUUID, 10);
                                     }
                                 }
                                 else {
@@ -1236,7 +1236,7 @@ public class MyListener implements Listener {
                             }
 
                             if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
-                                WitherKnight.witherTouchIncrement(damager, victim, true);
+                                WitherKnightClass.witherTouchIncrement(damager, victim, true);
                                 addHealth(damager, Math.min(finalDamage*0.11, 1));
                             }
 

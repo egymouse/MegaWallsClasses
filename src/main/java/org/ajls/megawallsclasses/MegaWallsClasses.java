@@ -408,7 +408,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                 for (Player other : Bukkit.getOnlinePlayers()) {  //todo timestampmap还是加一个查询victim是否存在的选项吧 然后加上player health change event
                     UUID damagerUUID = player.getUniqueId();
                     UUID victimUUID = other.getUniqueId();
-                    if (WitherKnight.witherTouchInfo_TimestampMap.containsKey(new WitherKnight.WitherTouchInfo(damagerUUID, victimUUID))) {
+                    if (WitherKnightClass.witherTouchInfo_TimestampMap.containsKey(new WitherKnightClass.WitherTouchInfo(damagerUUID, victimUUID))) {
                         if (other.getHealth() < other.getMaxHealth()*0.2) {
                             other.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, -1, 0, false, false));
                         }
