@@ -310,7 +310,7 @@ public class ActiveSkills {
         }
     }
 
-    static void spawnParticles(Location location) {
+    public static void spawnParticles(Location location) {
         Particle.DustOptions dustOptions = new Particle.DustOptions(Color.RED, 1.0F);
         getWorld("world").spawnParticle(Particle.DUST, location, 1, dustOptions);
     }

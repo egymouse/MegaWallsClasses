@@ -1079,11 +1079,17 @@ public class MyListener implements Listener {
                             //懒得迁移旧逻辑了，到时候class多态直接一步到位吧
                         }
                         else if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
-                            int oldValue = WitherKnight.wither_touch.increment(damagerUUID);
-                            if (oldValue == WitherKnight.MAX_WITHER_TOUCH -1) {
-                                damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 70, 0, true, true));
-                                WitherKnight.witherKnight_witherTouchVictim.put(damagerUUID, victimUUID);
+                            WitherKnight.witherTouchIncrement(damager, victim, true);
+                            if (event.getCause() != EntityDamageEvent.DamageCause.CUSTOM) {
+                                if (!WitherKnight.wkt_bloodsuck_cooldown.containsKey(damagerUUID)) {
+                                    addHealth(damager, Math.min(finalDamage*0.12, 1));
+                                    WitherKnight.wkt_bloodsuck_cooldown.put(damagerUUID, 10);
+                                }
                             }
+                            else {
+                                addHealth(damager, Math.min(finalDamage*0.12, 2));  //todo wkt事实上如果被斩杀也会触发这个
+                            }
+
                         }
                         switch (getScore(damager, "class")) {
                             case 2:
@@ -1198,11 +1204,10 @@ public class MyListener implements Listener {
                     if (projectileSource instanceof Player) {
                         Player damager = (Player) projectileSource;
                         UUID damagerUUID = damager.getUniqueId();
-//                        Player victim = (Player) event.getEntity();
+                        ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
                         registerPlayerHit(victim, damager);
                         if (!attacked.contains(victim.getUniqueId())) {
                             attacked.add(victim.getUniqueId());
-//                            BukkitScheduler scheduler = getServer().getScheduler();
                             scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
                                 attacked.remove(victim.getUniqueId());
                                 // Do something
@@ -1223,6 +1228,12 @@ public class MyListener implements Listener {
                                     }
                                 }
                             }
+
+                            if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
+                                WitherKnight.witherTouchIncrement(damager, victim, true);
+                                addHealth(damager, Math.min(finalDamage*0.11, 1));
+                            }
+
                             switch (getScore(damager, "class")) {
                                 case 2:
                                     herobrine_passive_skill_1(damager);
@@ -1771,6 +1782,17 @@ public class MyListener implements Listener {
 
                 if (death) {
                     event.setCancelled(true);
+                    if (event instanceof EntityDamageByEntityEvent) {
+                        EntityDamageByEntityEvent entityDamageByEntityEvent = (EntityDamageByEntityEvent) event;
+                        Entity damagerEntity = entityDamageByEntityEvent.getEntity();
+                        if (damagerEntity instanceof Player damager) {
+                            ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
+                            if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
+                                addHealth(damager, 2);
+                                FoodAndSaturation.addSaturation(damager, 3);
+                            }
+                        }
+                    }
                     playerDeathEvent(player);
                 }
             }

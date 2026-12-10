@@ -1,6 +1,5 @@
 package org.ajls.megawallsclasses.listeners.spawnprotection;
 
-import org.ajls.lib.api.PriorityEventHandler;
 import org.ajls.megawallsclasses.listeners.BaseListener;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.bukkit.entity.AreaEffectCloud;

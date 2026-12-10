@@ -132,6 +132,9 @@ public class EnergyAccumulate {
                 addEnergy(damager, 12);  //之前是10D
                 SpiderEnergy.increment(damager, 2, 1, 20);
                 break;
+            case 216:
+                addEnergy(damager, 17);
+                break;
             case 217:
                 addEnergy(damager, 8);
                 SpiderEnergy.increment(damager, 2, 4, 20);
@@ -230,6 +233,9 @@ public class EnergyAccumulate {
             case 31:
                 addEnergy(damager, 8);
                 SpiderEnergy.increment(damager, 2, 1, 20);
+                break;
+            case 216:
+                addEnergy(damager, 17);
                 break;
             case 217:
                 addEnergy(damager, 8);

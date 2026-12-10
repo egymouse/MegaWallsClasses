@@ -2,19 +2,37 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashBiSetMultimap;
+import org.ajls.lib.collections.HashSetMultimap;
+import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.scheduler.LibTask;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.InitializeClass;
-import org.bukkit.Color;
+import org.ajls.megawallsclasses.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitScheduler;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Objects;
 import java.util.UUID;
 
 public class WitherKnight extends AbstractCustomClass{
 
     public static int MAX_WITHER_TOUCH = 7;
     public static HashMapInteger<UUID> wither_touch = new HashMapInteger<>(MAX_WITHER_TOUCH, 0, 0);
-    public static HashBiSetMultimap<UUID, UUID> witherKnight_witherTouchVictim = new HashBiSetMultimap<>();
+
+    public static TimestampMap<UUID> wkt_bloodsuck_cooldown = new TimestampMap<>();
+
+    public static TimestampMap<WitherTouchInfo> witherTouchInfo_TimestampMap = new TimestampMap<>();
+//    public static HashSetMultimap<UUID, WitherTouchInfo>  witherKnight_witherTouchInfo = new HashSetMultimap<>();
+    public static double DEATH = 11.4514;
     @Override
     public ItemStack createClassSword() {
         ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.IRON_SWORD);
@@ -33,5 +51,144 @@ public class WitherKnight extends AbstractCustomClass{
         ItemStack itemStack = new ItemStack(Material.MUSIC_DISC_11, 1);
         ItemStackU.setDisplayName(itemStack, "凋灵骑士");
         return itemStack;
+    }
+
+    @Override
+    public boolean activeSkill(Player player) {
+        Location location = player.getLocation();
+        Vector direction = location.getDirection();
+        boolean addSpeed = false;
+        for (Player other : Bukkit.getOnlinePlayers()) {
+            if (GamemodeUtils.isPlayer2PlayableEnemy(player, other)) {
+                Location otherLocation = other.getLocation();
+                Vector diffLocationVector = otherLocation.subtract(location).toVector();
+                if (diffLocationVector.lengthSquared() > 25) { break;}
+                Vector diffLocationNormalizedVector = otherLocation.subtract(location).toVector().normalize();
+                double dot = direction.dot(diffLocationNormalizedVector);
+                if (dot >= 0.5) {
+                    addSpeed = true;
+                    MyListener.addHealth(other, player, -1);
+                    tryKill(player, other);
+                    applyWitherTouch(player, other);
+
+                }
+            }
+        }
+        if (addSpeed) {
+            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 80, 0, true, true));
+        }
+
+
+        WKTRunnable wktRunnable = new WKTRunnable() {
+
+        };
+        wktRunnable.wkt = player;
+        wktRunnable.location = location;
+        wktRunnable.direction = direction.multiply(0.1);
+        wktRunnable.runTaskTimer(MegaWallsClasses.getPlugin(), 0L, 1L); // 每 tick (1/20秒) 检查一次
+
+//        BukkitScheduler scheduler = Bukkit.getScheduler();
+//        scheduler.runTaskTimer(MegaWallsClasses.getPlugin())
+
+        return true;
+    }
+
+    public static class WKTRunnable extends BukkitRunnable{
+        public Player wkt;
+        public Vector direction;
+        public Location location;
+        int count = 0;
+        @Override
+        public void run() {
+            count++;
+            if (count >= 200) {
+                cancel();
+            }
+            location.add(direction);
+            ActiveSkills.spawnParticles(location);
+            for (Player player : Bukkit.getOnlinePlayers()){
+                Location other = player.getLocation();
+                if (GamemodeUtils.isPlayer2PlayableEnemy(wkt, player)){
+                    if (other.subtract(location).lengthSquared() <= 1) {
+                        MyListener.addHealth(wkt, player, -4);
+                        tryKill(wkt, player);
+                        witherTouchIncrement(wkt, player, false);
+                        cancel();
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    public static int getWitherTouchTimestamp() {
+        return Bukkit.getCurrentTick() + 6*20;
+    }
+    public static void applyWitherTouch(Player damager, Player victim) {
+        UUID damagerUUID = damager.getUniqueId();
+        UUID victimUUID = victim.getUniqueId();
+        WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
+
+        WitherKnight.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchTimestamp());
+    }
+    public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
+        UUID damagerUUID = damager.getUniqueId();
+        UUID victimUUID = victim.getUniqueId();
+        int oldValue = WitherKnight.wither_touch.increment(damagerUUID);
+        if (oldValue == WitherKnight.MAX_WITHER_TOUCH -1) {
+            if (applySpeed) {
+                damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 70, 0, true, true));
+            }
+            applyWitherTouch(damager, victim);
+
+
+        }
+    }
+
+    public static void tryKill(Player damager, Player victim) {
+        UUID damagerUUID = damager.getUniqueId();
+        UUID victimUUID = victim.getUniqueId();
+        WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
+        if (witherTouchInfo_TimestampMap.containsKey(witherTouchInfo)) {
+            if (victim.getHealth() < victim.getMaxHealth()*0.2) {
+                MyListener.addHealth(victim, damager, -114514);
+                MyListener.addHealth(damager, 2);
+                ArrayList<Player> nearbyPlayers = MyListener.getNearbyPlayers(damager, 5, 114514);
+                for (Player nearby : nearbyPlayers) {
+                    nearby.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 0));
+                }
+            }
+        }
+    }
+
+    public static class WitherTouchInfo implements Runnable{
+        public UUID wktUUID;
+        public UUID victimUUID;
+
+        public WitherTouchInfo(UUID wktUUID, UUID victimUUID) {
+            this.wktUUID = wktUUID;
+            this.victimUUID = victimUUID;
+        }
+
+        @Override
+        public boolean equals(Object info) {
+            if (info == null) return false;
+            if (!(info instanceof  WitherTouchInfo)) return false;
+            WitherTouchInfo that = (WitherTouchInfo) info;
+            return wktUUID.equals(that.wktUUID) && victimUUID.equals(that.victimUUID);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(wktUUID, victimUUID);
+        }
+
+        @Override
+        public void run() {
+            Player victim = Bukkit.getPlayer(victimUUID);
+            if (victim != null) {
+                victim.removePotionEffect(PotionEffectType.GLOWING);
+            }
+        }
     }
 }

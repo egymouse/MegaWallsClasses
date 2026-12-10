@@ -8,6 +8,7 @@ import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.CaveSpiderClass;
 import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
 import org.ajls.megawallsclasses.customclasses.WardenClass;
+import org.ajls.megawallsclasses.customclasses.WitherKnight;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -219,6 +220,9 @@ public class Cooldown {
                 p1c = ChatColor.WHITE + " 秦始黄芪北极熊";
                 a1c = "大招";
                 break;
+            case 216:
+                p2c = ChatColor.DARK_GRAY + "凋零之触";
+                break;
             case 217:
                 p1c = ChatColor.DARK_PURPLE + "毒液之击";
                 p2c = ChatColor.BLUE + " 飞掠";
@@ -227,37 +231,9 @@ public class Cooldown {
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
-        /*
-        BukkitTask task = new BukkitRunnable() {
-            @Override
-            public void run() {
-                HashSet<UUID> isHoldingTrackerCompass = org.ajls.tractorcompass.MyListener.getIsHoldingTrackerCompass();
-                if (!isHoldingTrackerCompass.contains(player.getUniqueId())) {
-                    String p11 = "";
-                    String p21 = "";
-                    String a11 = "";
-                    switch (ScoreboardsAndTeams.getScore(player, "class")) {
-                        case 5:
-                            int null_mode = PassiveSkills.null_invisibility_mode.get(uuid);
-                            ChatColor defaultColor = RED;
-                            if (null_mode == 1) {
-                                defaultColor = GREEN;
-                            }
-                            p11 = getCooldownTime(player, player_passiveSkill1Cooldown, false, defaultColor, false) + ChatColor.DARK_GRAY + "/" + ChatColor.AQUA + n5ll_invisibility.get(player.getUniqueId());
-                            break;
-                        case 9:
-                            p11 = getCooldownTime(player, player_passiveSkill1Cooldown);// passive skill 1 first word
-                    }
-                }
-                cancel();
-                p1c =
-            }
-        }.runTaskTimer(MegaWallsClasses.plugin, 0, 1);
-         */
         BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.plugin, () -> {
             HashSet<UUID> isHoldingTrackerCompass = org.ajls.trackercompass.MyListener.getIsHoldingTrackerCompass();
             if (!isHoldingTrackerCompass.contains(player.getUniqueId())) {
-//                        String p1n = (number1 > 0) ? "positive" : (number1 < 0) ? "negative" : "zero";
                 String p11 = "";
                 String p21 = "";
                 String p22 = "";
@@ -265,11 +241,6 @@ public class Cooldown {
                 String a12 = "";
                 switch (ScoreboardsAndTeams.getScore(player, "class")) {
                     case 5:
-//                        int null_mode = PassiveSkills.null_invisibility_mode.get(uuid);
-//                        ChatColor defaultColor = RED;
-//                        if (null_mode == 1) {
-//                            defaultColor = GREEN;
-//                        }
                         ChatColor defaultColor = PassiveSkills.nullInvisibilityMode.getColor(uuid);
                         boolean isDefaultColorForced = false;
                         int mode = PassiveSkills.nullInvisibilityMode.get(uuid);
@@ -310,6 +281,9 @@ public class Cooldown {
                         p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
                         a11 = getCooldownTime(player, player_activeSkillCooldown, false, ChatColor.GREEN, false) + ChatColor.DARK_GRAY+"/"+ChatColor.AQUA+ GhostRiderClass.ghostRiderVenom.get(player.getUniqueId());
 //                        a12 = getCooldownAmount(player, GhostRiderClass.ghostRiderVenom, GhostRiderClass.GHOST_RIDER_VENOM_MAX, -1);
+                        break;
+                    case 216:
+                        p21 = getCooldownAmount(player, WitherKnight.wither_touch);
                         break;
                     case 217:
 
