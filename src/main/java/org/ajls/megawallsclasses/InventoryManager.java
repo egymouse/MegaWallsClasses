@@ -69,7 +69,7 @@ public class InventoryManager {
             if (classEnum.classId > from && classEnum.classId < to) {
                 ItemStack itemStack = classEnum.customClass.getClassSelectionItemStack();
                 if (itemStack.getType() != Material.BARRIER) {
-                    inventory.setItem(classEnum.classId-from, itemStack);
+                    inventory.setItem(classEnum.classId-from -1, itemStack);
                 }
             }
         }
