@@ -7,6 +7,7 @@ import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.scheduler.LibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -26,7 +27,7 @@ import java.util.UUID;
 public class WitherKnight extends AbstractCustomClass{
 
     public static int MAX_WITHER_TOUCH = 7;
-    public static HashMapInteger<UUID> wither_touch = new HashMapInteger<>(MAX_WITHER_TOUCH, 0, 0);
+    public static HashMapInteger<UUID> wither_touch = new HashMapInteger<>(MAX_WITHER_TOUCH-1, 0, 0);
 
     public static TimestampMap<UUID> wkt_bloodsuck_cooldown = new TimestampMap<>();
 
@@ -35,7 +36,7 @@ public class WitherKnight extends AbstractCustomClass{
     public static double DEATH = 11.4514;
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.IRON_SWORD);
+        ItemStack classSword = ClassItemFactory.classSword(Material.IRON_SWORD);
         return classSword;
     }
 
@@ -61,13 +62,14 @@ public class WitherKnight extends AbstractCustomClass{
         for (Player other : Bukkit.getOnlinePlayers()) {
             if (GamemodeUtils.isPlayer2PlayableEnemy(player, other)) {
                 Location otherLocation = other.getLocation();
-                Vector diffLocationVector = otherLocation.subtract(location).toVector();
+                Vector diffLocationVector = otherLocation.clone().subtract(location).toVector();
                 if (diffLocationVector.lengthSquared() > 25) { break;}
-                Vector diffLocationNormalizedVector = otherLocation.subtract(location).toVector().normalize();
-                double dot = direction.dot(diffLocationNormalizedVector);
+                Vector diffLocationNormalizedVector = diffLocationVector.clone().setY(0).normalize();
+                double dot = direction.clone().setY(0).dot(diffLocationNormalizedVector);
                 if (dot >= 0.5) {
                     addSpeed = true;
                     MyListener.addHealth(other, player, -1);
+                    other.damage(MyListener.KNOCKBACK_DAMAGE, player);
                     tryKill(player, other);
                     applyWitherTouch(player, other);
 
@@ -79,16 +81,12 @@ public class WitherKnight extends AbstractCustomClass{
         }
 
 
-        WKTRunnable wktRunnable = new WKTRunnable() {
-
-        };
+        WKTRunnable wktRunnable = new WKTRunnable();
         wktRunnable.wkt = player;
         wktRunnable.location = location;
-        wktRunnable.direction = direction.multiply(0.1);
+        wktRunnable.direction = direction;
         wktRunnable.runTaskTimer(MegaWallsClasses.getPlugin(), 0L, 1L); // 每 tick (1/20秒) 检查一次
 
-//        BukkitScheduler scheduler = Bukkit.getScheduler();
-//        scheduler.runTaskTimer(MegaWallsClasses.getPlugin())
 
         return true;
     }
@@ -101,7 +99,7 @@ public class WitherKnight extends AbstractCustomClass{
         @Override
         public void run() {
             count++;
-            if (count >= 200) {
+            if (count >= 20) {
                 cancel();
             }
             location.add(direction);
@@ -110,7 +108,8 @@ public class WitherKnight extends AbstractCustomClass{
                 Location other = player.getLocation();
                 if (GamemodeUtils.isPlayer2PlayableEnemy(wkt, player)){
                     if (other.subtract(location).lengthSquared() <= 1) {
-                        MyListener.addHealth(wkt, player, -4);
+                        MyListener.addHealth(player, wkt, -4);
+                        player.damage(MyListener.KNOCKBACK_DAMAGE, wkt);
                         tryKill(wkt, player);
                         witherTouchIncrement(wkt, player, false);
                         cancel();
@@ -134,12 +133,13 @@ public class WitherKnight extends AbstractCustomClass{
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        int oldValue = WitherKnight.wither_touch.increment(damagerUUID);
-        if (oldValue == WitherKnight.MAX_WITHER_TOUCH -1) {
+        int oldValue = WitherKnight.wither_touch.addClamp(damagerUUID, 1);
+        if (oldValue >= WitherKnight.MAX_WITHER_TOUCH -1) {
             if (applySpeed) {
                 damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 70, 0, true, true));
             }
             applyWitherTouch(damager, victim);
+            WitherKnight.wither_touch.put(damagerUUID, 0);
 
 
         }

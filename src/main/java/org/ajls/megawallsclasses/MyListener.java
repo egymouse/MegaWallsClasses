@@ -3004,7 +3004,7 @@ public class MyListener implements Listener {
                         .withCausingEntity(damager)
                         .withDirectEntity(damager)
                         .build();
-                event = new EntityDamageByEntityEvent(victim, damager, EntityDamageEvent.DamageCause.CUSTOM, source, -health);
+                event = new EntityDamageByEntityEvent(damager, victim, EntityDamageEvent.DamageCause.CUSTOM, source, -health);
             }
             damage_context.put(event, DamageType.TRUE);
 
