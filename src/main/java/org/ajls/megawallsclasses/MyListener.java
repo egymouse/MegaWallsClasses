@@ -1033,8 +1033,7 @@ public class MyListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onPlayerDamagePlayer(EntityDamageByEntityEvent event) {  //TODO: add team check plugin to disable friendly fire
         if (event.getDamage() <= 0.1) return; //damage that causes kb effect
-        double finalDamage = org.ajls.lib.utils.EventU.getFinalDamage(event);// event.getFinalDamage();
-//        Bukkit.broadcastMessage("damage delt: " + finalDamage);
+        double finalDamage = org.ajls.lib.utils.EventU.getFinalDamage(event);
         Entity victimEntity = event.getEntity();
         Entity damagerEntity = event.getDamager();
         if (damagerEntity instanceof Player) {
@@ -1061,24 +1060,18 @@ public class MyListener implements Listener {
             Player owner = SpawnProtectionListener.getOwner(event.getDamager());
 
             Player victim = (Player) victimEntity;
+            ClassEnum victimClassEnum = ClassEnum.getClassEnumByPlayer(victim);
+            UUID victimUUID = victim.getUniqueId();
+
+
             if (PlayerU.isPlayerSameTeam(owner, victim)) {
                 event.setDamage(KNOCKBACK_DAMAGE);  //todo 如果是爆炸箭只给击退，但是还有其他情况（比如自己射自己）就直接取消攻击 最好加上箭可以穿过友军 要学习我的世界原版同一个队伍的行为(比如投掷物穿过什么的或者射出的箭爆炸只给击退（这个原版代码会写吗，毕竟不存在爆炸箭这种，但是貌似逻辑确实是这样的）
                 return;
             }
-            UUID victimUUID = victim.getUniqueId();
             if (event.getDamager() instanceof Player) {
                 Player damager = (Player) event.getDamager();
                 UUID damagerUUID = damager.getUniqueId();
-//                if (damager.hasPotionEffect(PotionEffectType.STRENGTH)) {
-//                    int multiplier = 2;
-//                    for (int i = 0; i < damager.getPotionEffect(PotionEffectType.STRENGTH).getAmplifier(); i++) {
-//                        multiplier *= 2;
-//                    }
-//                    event.setDamage(event.getDamage() * multiplier);
-//                    finalDamage = org.ajls.lib.utils.EventU.getFinalDamage(event);
-//                }
-
-//                Player victim = (Player) event.getEntity();
+                ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
                 if (PlayerU.isPlayerPlayableEnemy(victim, damager)) {
                     registerPlayerHit(victim, damager);
                     Rating.loser_winnerMap.addWeight(victim, damager, finalDamage);  //todo 计算弓箭 移到更改*0.7这类伤害之后 所有职业大招注册这个+注册攻击K头
@@ -1093,6 +1086,9 @@ public class MyListener implements Listener {
                             attackEnergyAccumulate(damager);
                             attackedEnergyAccumulate(victim);
                         }
+                        else {
+                            Bukkit.broadcastMessage(event.getCause().name() + "不是EntityDamageEvent.DamageCause.ENTITY_ATTACK");
+                        }
 
                         if (getScore(damager, "class") == 15) {
                             if (elaina_mode.containsKey(damagerUUID)) {
@@ -1106,6 +1102,18 @@ public class MyListener implements Listener {
                                 if (elaina_mode.get(victimUUID) == 2) {
                                     elaina_enemy.put(victimUUID, damagerUUID);
                                 }
+                            }
+                        }
+
+
+                        if (damagerClassEnum == ClassEnum.HEROBRINE) {
+                            //懒得迁移旧逻辑了，到时候class多态直接一步到位吧
+                        }
+                        else if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
+                            int oldValue = WitherKnight.wither_touch.increment(damagerUUID);
+                            if (oldValue == WitherKnight.MAX_WITHER_TOUCH -1) {
+                                damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 70, 0, true, true));
+                                WitherKnight.witherKnight_witherTouchVictim.put(damagerUUID, victimUUID);
                             }
                         }
                         switch (getScore(damager, "class")) {
@@ -1179,55 +1187,13 @@ public class MyListener implements Listener {
                                         }
                                     }
                                 }
-
-
                                 break;
-
                         }
                         switch (getScore(victim, "class")) {
-//                        case 2:
-//                            herobrine_passive_skill_1(damager);
-//                            break;
-//                        case 5:
-//                            null_passive_skill_1(damager);
-//                            break;
                             case 12:
-//                            PassiveSkills.shaman_passive_skill_1_increase(damager, victim);
                                 shaman_passive_skill_2_increase(damager, victim);
                                 break;
-//                        case 15:
-//                            break;
-//                        case 28:
-//                            skeleton_lord_passive_skill_2(damager, victim);
-//                            break;
                         }
-
-//                    switch (MegaWallsClasses.getScore(victim, "class")) {
-//                        case 1:
-//                            MegaWallsClasses.addScore(victim, "energy", 1);
-//                            break;
-//                        case 5:
-//                            for (Player online : Bukkit.getOnlinePlayers()) {
-////                                online.showPlayer(victim);
-//                            ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();
-//                            PacketContainer hide_armor_packet = protocolManager.createPacket(PacketType.Play.Server.ENTITY_EQUIPMENT);
-//                            hide_armor_packet.getIntegers().write(0, victim.getEntityId());
-//                            List<Pair<EnumWrappers.ItemSlot, ItemStack>> list = new ArrayList<>();
-//                                list.add(new Pair<>(EnumWrappers.ItemSlot.HEAD, victim.getInventory().getHelmet()));
-//                                list.add(new Pair<>(EnumWrappers.ItemSlot.CHEST, victim.getInventory().getChestplate()));
-//                                list.add(new Pair<>(EnumWrappers.ItemSlot.LEGS, victim.getInventory().getLeggings()));
-//                                list.add(new Pair<>(EnumWrappers.ItemSlot.FEET, victim.getInventory().getBoots()));
-//                                list.add(new Pair<>(EnumWrappers.ItemSlot.MAINHAND, victim.getInventory().getItemInMainHand()));
-//                                hide_armor_packet.getSlotStackPairLists().write(0, list);
-//                                try {
-//                                    protocolManager.sendServerPacket(online, hide_armor_packet);
-//                                } catch (InvocationTargetException e) {
-//                                    throw new RuntimeException(e);
-//                                }
-//                            }
-//                    }
-
-
                     }
 
                     if (ClassEnum.hasClassEnchantment(damager, ClassEnum.BLOODSUCKING_GHOST)) {
@@ -1325,51 +1291,13 @@ public class MyListener implements Listener {
                                     break;
                             }
                             switch (getScore(victim, "class")) {
-//                        case 2:
-//                            herobrine_passive_skill_1(damager);
-//                            break;
-//                        case 5:
-//                            null_passive_skill_1(damager);
-//                            break;
                                 case 1:
                                     zombie_passive_skill_2(victim);
                                     break;
                                 case 12:
-//                            PassiveSkills.shaman_passive_skill_1_increase(damager, victim);
                                     shaman_passive_skill_2_increase(damager, victim);
                                     break;
-//                        case 15:
-//                            break;
-//                        case 28:
-//                            skeleton_lord_passive_skill_2(damager, victim);
-//                            break;
                             }
-//                            switch (MegaWallsClasses.getScore(victim, "class")) {
-//                                case 1:
-//                                    MegaWallsClasses.addScore(victim, "energy", 1);
-//                                    break;
-//                                case 5:
-//                                    for (Player online : Bukkit.getOnlinePlayers()) {
-////                                online.showPlayer(victim);
-//                                        ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();
-//                                        PacketContainer hide_armor_packet = protocolManager.createPacket(PacketType.Play.Server.ENTITY_EQUIPMENT);
-//                                        hide_armor_packet.getIntegers().write(0, victim.getEntityId());
-//                                        List<Pair<EnumWrappers.ItemSlot, ItemStack>> list = new ArrayList<>();
-//                                        list.add(new Pair<>(EnumWrappers.ItemSlot.HEAD, victim.getInventory().getHelmet()));
-//                                        list.add(new Pair<>(EnumWrappers.ItemSlot.CHEST, victim.getInventory().getChestplate()));
-//                                        list.add(new Pair<>(EnumWrappers.ItemSlot.LEGS, victim.getInventory().getLeggings()));
-//                                        list.add(new Pair<>(EnumWrappers.ItemSlot.FEET, victim.getInventory().getBoots()));
-//                                        list.add(new Pair<>(EnumWrappers.ItemSlot.MAINHAND, victim.getInventory().getItemInMainHand()));
-//                                        hide_armor_packet.getSlotStackPairLists().write(0, list);
-//                                        try {
-//                                            protocolManager.sendServerPacket(online, hide_armor_packet);
-//                                        } catch (InvocationTargetException e) {
-//                                            throw new RuntimeException(e);
-//                                        }
-//                                    }
-//                                    break;
-//
-//                            }
 
 //                            testSkillReady(victim);
                         }
@@ -3159,14 +3087,10 @@ public class MyListener implements Listener {
         boots.addEnchantment(Enchantment.UNBREAKING, 3);
         addLore(boots, "dont_load");
         setClassItem(boots);
-//        player.getInventory().setHelmet();
-//        player.getInventory().setChestplate();
-//        player.getInventory().setLeggings();
-//        player.getInventory().setBoots();
+
         switch (getScore(player, "class")) {
             case 1:
 //                player.setDisplayName(Color.RED + "[LEG]" + Color.ORANGE + "[ZOM]" + Color.WHITE + player.getName());
-//                player.setDisplayName("test");
                 initializeClassBase(player);
                 ItemStack helmet_zombie = new ItemStack(Material.IRON_HELMET);
                 helmet_zombie.addEnchantment(Enchantment.PROTECTION, 1);
@@ -3178,30 +3102,6 @@ public class MyListener implements Listener {
                 chestplate_zombie = setUnbreakable(chestplate_zombie);
                 setClassItem(chestplate_zombie);
                 chestplate = chestplate_zombie;
-
-
-//                ItemStack sword_zombie = new ItemStack(Material.IRON_SWORD);
-//                sword_zombie.addEnchantment(Enchantment.UNBREAKING, 3);
-//                sword_zombie = setUnbreakable(sword_zombie);
-//                setClassItem(sword_zombie);
-//                ItemStack speed_potion_zombie = new ItemStack(Material.POTION);
-//                speed_potion_zombie = MegaWallsClasses.setEffect(speed_potion_zombie, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_zombie = setDisplayName(speed_potion_zombie, "15s II");
-//                setClassItem(speed_potion_zombie);
-//                ItemStack heal_potion = new ItemStack(Material.POTION);
-//                heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 20, 0);
-//                heal_potion = setDisplayName(heal_potion, "20 HP");
-//                heal_potion = setLore(heal_potion, "heal_potion");
-//                setClassItem(heal_potion);
-//                player.getInventory().setHelmet(helmet_zombie);
-//                player.getInventory().setChestplate(chestplate_zombie);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_zombie);
-
-
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_zombie);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_zombie);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//                    player.getInventory().setHelmet(new ItemStack(setUnbreakable(addEnchantment(new ItemStack(Material.IRON_HELMET), Enchantment.PROTECTION, 1))));
                 break;
             case 2:
                 initializeClassBase(player);
@@ -3211,25 +3111,6 @@ public class MyListener implements Listener {
                 helmet_herobrine = setUnbreakable(helmet_herobrine);
                 setClassItem(helmet_herobrine);
                 helmet = helmet_herobrine;
-
-//                ItemStack sword_herobrine = new ItemStack(Material.DIAMOND_SWORD);
-//                sword_herobrine.addEnchantment(Enchantment.UNBREAKING, 3);
-//                sword_herobrine = setUnbreakable(sword_herobrine);
-//                ItemStack speed_potion_herobrine = new ItemStack(Material.POTION);
-//                speed_potion_herobrine = MegaWallsClasses.setEffect(speed_potion_herobrine, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_herobrine = setDisplayName(speed_potion_herobrine, "15s II");
-//                ItemStack heal_potion_herobrine = new ItemStack(Material.POTION);
-//                heal_potion_herobrine = MegaWallsClasses.setEffect(heal_potion_herobrine, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//                heal_potion_herobrine = setDisplayName(heal_potion_herobrine, "16 HP");
-//                heal_potion_herobrine = setLore(heal_potion_herobrine, "heal_potion");
-//                player.getInventory().setHelmet(helmet_herobrine);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_herobrine);
-
-
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_herobrine);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_herobrine);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_herobrine);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion_herobrine);
                 break;
             case 3:
                 initializeClassBase(player);
@@ -3237,27 +3118,8 @@ public class MyListener implements Listener {
                 helmet_skeleton.addEnchantment(Enchantment.PROTECTION, 1);
                 helmet_skeleton.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 2);
                 helmet_skeleton = setUnbreakable(helmet_skeleton);
-
                 setClassItem(helmet_skeleton);
-
-
-//                ItemStack bow_skeleton = new ItemStack(Material.BOW);
-//                bow_skeleton.addEnchantment(Enchantment.POWER, 3);
-//                bow_skeleton = setUnbreakable(bow_skeleton);
-//                ItemStack speed_potion_skeleton = new ItemStack(Material.POTION);
-//                speed_potion_skeleton = MegaWallsClasses.setEffect(speed_potion_skeleton, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_skeleton = setDisplayName(speed_potion_skeleton, "15s II");
-//                ItemStack heal_potion_skeleton = new ItemStack(Material.POTION);
-//                heal_potion_skeleton = MegaWallsClasses.setEffect(heal_potion_skeleton, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//                heal_potion_skeleton = setDisplayName(heal_potion_skeleton, "16 HP");
-//                heal_potion_skeleton = setLore(heal_potion_skeleton, "heal_potion");
                 player.getInventory().setHelmet(helmet_skeleton);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow_skeleton);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_skeleton);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_skeleton);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_skeleton);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion_skeleton);
-//                autoEnergyAccumulation(player, 1, 20);
                 break;
             case 4:
                 initializeClassBase(player);
@@ -3266,25 +3128,7 @@ public class MyListener implements Listener {
                 boots_enderman.addEnchantment(Enchantment.FEATHER_FALLING, 4);
                 boots_enderman = setUnbreakable(boots_enderman);
                 setClassItem(boots_enderman);
-//                ItemStack sword_enderman = new ItemStack(Material.IRON_SWORD);
-//                sword_enderman.addEnchantment(Enchantment.UNBREAKING, 3);
-//                sword_enderman = setUnbreakable(sword_enderman);
-//                setClassItem(sword_enderman);
-//                ItemStack speed_potion_enderman = new ItemStack(Material.POTION);
-//                speed_potion_enderman = MegaWallsClasses.setEffect(speed_potion_enderman, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_enderman = setDisplayName(speed_potion_enderman, "15s II");
-//                setClassItem(speed_potion_enderman);
-//                ItemStack heal_potion_enderman = new ItemStack(Material.POTION);
-//                heal_potion_enderman = MegaWallsClasses.setEffect(heal_potion_enderman, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//                heal_potion_enderman = setDisplayName(heal_potion_enderman, "16 HP");
-//                heal_potion_enderman = setLore(heal_potion_enderman, "heal_potion");
-//                setClassItem(heal_potion_enderman);
                 player.getInventory().setBoots(boots_enderman);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_enderman);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_enderman);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_enderman);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_enderman);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion_enderman);
                 break;
             case 5:
                 initializeClassBase(player);
@@ -3294,22 +3138,7 @@ public class MyListener implements Listener {
                 setColor(helmet_n5ll, Color.BLACK);
                 helmet_n5ll = setUnbreakable(helmet_n5ll);
                 setClassItem(helmet_n5ll);
-//                ItemStack sword_n5ll = new ItemStack(Material.NETHERITE_SWORD);
-//                sword_n5ll.addEnchantment(Enchantment.UNBREAKING, 3);
-//                sword_n5ll = setUnbreakable(sword_n5ll);
-//                ItemStack speed_potion_n5ll = new ItemStack(Material.POTION);
-//                speed_potion_n5ll = MegaWallsClasses.setEffect(speed_potion_n5ll, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_n5ll = setDisplayName(speed_potion_n5ll, "15s II");
-//                ItemStack heal_potion_n5ll = new ItemStack(Material.POTION);
-//                heal_potion_n5ll = MegaWallsClasses.setEffect(heal_potion_n5ll, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//                heal_potion_n5ll = setDisplayName(heal_potion_n5ll, "16 HP");
-//                heal_potion_n5ll = setLore(heal_potion_n5ll, "heal_potion");
                 player.getInventory().setHelmet(helmet_n5ll);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_n5ll);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_n5ll);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_n5ll);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_n5ll);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion_n5ll);
                 break;
             case 6:
                 initializeClassBase(player);
@@ -3319,22 +3148,7 @@ public class MyListener implements Listener {
                 helmet_dreadlord.addEnchantment(Enchantment.FIRE_PROTECTION, 1);
                 helmet_dreadlord = setUnbreakable(helmet_dreadlord);
                 setClassItem(helmet_dreadlord);
-//                ItemStack sword_dreadlord = new ItemStack(Material.DIAMOND_SWORD);
-//                sword_dreadlord.addEnchantment(Enchantment.SMITE, 1);
-//                sword_dreadlord = setUnbreakable(sword_dreadlord);
-//                ItemStack speed_potion_dreadlord = new ItemStack(Material.POTION);
-//                speed_potion_dreadlord = MegaWallsClasses.setEffect(speed_potion_dreadlord, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_dreadlord = setDisplayName(speed_potion_dreadlord, "15s II");
-//                ItemStack heal_potion_dreadlord = new ItemStack(Material.POTION);
-//                heal_potion_dreadlord = MegaWallsClasses.setEffect(heal_potion_dreadlord, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//                heal_potion_dreadlord = setDisplayName(heal_potion_dreadlord, "16 HP");
-//                heal_potion_dreadlord = setLore(heal_potion_dreadlord, "heal_potion");
                 player.getInventory().setHelmet(helmet_dreadlord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_dreadlord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_dreadlord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_dreadlord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_dreadlord);
-////                player.getInventory().setItem(12, heal_potion_dreadlord);
                 break;
             case 7:
                 entity_303_initialize_class(player);
@@ -3382,30 +3196,10 @@ public class MyListener implements Listener {
                 ItemStack leggings_skeleton_lord = new ItemStack(Material.IRON_LEGGINGS);
                 leggings_skeleton_lord.addEnchantment(Enchantment.PROTECTION, 2);
                 leggings_skeleton_lord = setUnbreakable(leggings_skeleton_lord);
-                setClassItem(leggings_skeleton_lord);
-//                ItemStack sword_skeleton_lord = new ItemStack(Material.STICK);
-//                sword_skeleton_lord.addUnsafeEnchantment(Enchantment.SHARPNESS, 4); //original 3
-//                sword_skeleton_lord = setUnbreakable(sword_skeleton_lord);
-//                ItemStack speed_potion_skeleton_lord = new ItemStack(Material.POTION);
-//                speed_potion_skeleton_lord = MegaWallsClasses.setEffect(speed_potion_skeleton_lord, PotionEffectType.SPEED, 300, 1);
-//                speed_potion_skeleton_lord =setDisplayName(speed_potion_skeleton_lord, "15s II");
-//                ItemStack heal_potion_skeleton_lord = new ItemStack(Material.POTION);
-//                heal_potion_skeleton_lord = MegaWallsClasses.setEffect(heal_potion_skeleton_lord, PotionEffectType.INSTANT_HEALTH, 24, 0);
-//                heal_potion_skeleton_lord = setDisplayName(heal_potion_skeleton_lord, "24 HP");
-//                heal_potion_skeleton_lord = setLore(heal_potion_skeleton_lord, "heal_potion");
+                setClassItem(leggings_skeleton_lord);;
                 player.getInventory().setChestplate(chestplate_skeleton_lord);
                 player.getInventory().setLeggings(leggings_skeleton_lord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword_skeleton_lord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion_skeleton_lord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion_skeleton_lord);
-//                player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion_skeleton_lord);
-//                autoEnergyAccumulation(player, 1, 20);
-//                    player.getInventory().setHelmet(new ItemStack(setUnbreakable(addEnchantment(new ItemStack(Material.IRON_HELMET), Enchantment.PROTECTION, 1))));
                 break;
-//            case 29:
-//                initializeClassBase(player);
-//                transformation_master_active_skill(player);
-//                break;
             case 30:
                 boots.addEnchantment(Enchantment.FEATHER_FALLING, 1);
                 playerInventory.setBoots(boots);

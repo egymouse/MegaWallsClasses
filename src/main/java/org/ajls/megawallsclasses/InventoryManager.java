@@ -64,6 +64,16 @@ public class InventoryManager {
         return inventory;
     }
 
+    public static void injectClassSelectionItemStack(Inventory inventory, int from, int to) {
+        for (ClassEnum classEnum : ClassEnum.values()) {
+            if (classEnum.classId > from && classEnum.classId < to) {
+                ItemStack itemStack = classEnum.customClass.getClassSelectionItemStack();
+                if (itemStack.getType() != Material.BARRIER) {
+                    inventory.setItem(classEnum.classId-from, itemStack);
+                }
+            }
+        }
+    }
     public static Inventory createDomcerLegendaryClassSelectionInventory(Player player) {
         Inventory inventory = Bukkit.createInventory(player, 36, "Domcer Legendary Class Selection");
         ItemStack dragon = new ItemStack(Material.DRAGON_EGG, 1);
@@ -74,6 +84,8 @@ public class InventoryManager {
 
     public static Inventory createDomcerClassSelectionInventory(Player player) {
         Inventory inventory = Bukkit.createInventory(player, 36, "Domcer Class Selection");
+        injectClassSelectionItemStack(inventory, 200, 300);
+
         ItemStack cave_spider = new ItemStack(Material.SPIDER_EYE, 1);
         setDisplayName(cave_spider, "洞穴蜘蛛");
         inventory.setItem(16, cave_spider);
@@ -82,12 +94,7 @@ public class InventoryManager {
 
     public static Inventory createSuperpowerClassSelectionInventory(Player player) {
         Inventory inventory = Bukkit.createInventory(player, 36, "Superpower Class Selection");
-        for (ClassEnum classEnum : ClassEnum.values()) {
-            if (classEnum.classId > 2000 && classEnum.classId < 3000) {
-                ItemStack itemStack = classEnum.customClass.getClassSelectionItemStack();
-                inventory.setItem(classEnum.classId-2001, itemStack);
-            }
-        }
+        injectClassSelectionItemStack(inventory, 2000, 3000);
         return inventory;
     }
 

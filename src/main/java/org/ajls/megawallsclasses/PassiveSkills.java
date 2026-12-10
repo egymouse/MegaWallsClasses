@@ -80,99 +80,12 @@ public class PassiveSkills {
 //
 //        }
     }
-    public static void null_passive_skill_1(Player damager) {  //改进 任务开始等6.5s给3.5s隐身并且减少计数 然后任务循环10s，延迟0s，循环结束判断是否还有计数，如果为0那么任务取消
+    public static void null_passive_skill_1(Player damager) {
         damager.addPotionEffect((new PotionEffect(PotionEffectType.INVISIBILITY, 70, 0, true, true)));
         damager.addPotionEffect((new PotionEffect(PotionEffectType.SPEED, 70, 1, true, true)));
         damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.GRAY + "隐身 " + ChatColor.YELLOW + "I " + ChatColor.AQUA + "3.5s");
         damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.WHITE + "速度 " + ChatColor.YELLOW + "II " + ChatColor.AQUA + "3.5s");
         null_hide_armor(damager);
-        /*
-        if (n5ll_invisibility.containsKey(damager.getUniqueId())) {
-            int invisibility_count = n5ll_invisibility.get(damager.getUniqueId());
-            if ( invisibility_count < 3 ) {
-                n5ll_invisibility.put(damager.getUniqueId(), invisibility_count + 1);
-            }
-        }
-        else {
-            BukkitScheduler scheduler = getServer().getScheduler();
-            n5ll_invisibility.put(damager.getUniqueId(), 1);
-            BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.getPlugin(), () -> {
-                null_passive_skill_disable(damager); //隐身结束如果计数为0那么取消
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("20");
-//                }, 20L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("40");
-//                }, 40L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("60");
-//                }, 60L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("80");
-//                }, 80L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("100");
-//                }, 100L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("120");
-//                }, 120L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("140");
-//                }, 140L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("160");
-//                }, 160L);
-//                scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                    broadcastMessage("180");
-//                }, 180L);
-                if (n5ll_invisibility.get(damager.getUniqueId()) <= 0) {
-                    BukkitTask task1 = nullInvisibility_tasks.remove(damager.getUniqueId()); // remove from map if exist
-                    n5ll_invisibility.remove(damager.getUniqueId());
-                    if(task1 != null) { // task found
-                        task1.cancel();
-                    }
-                }
-                else {
-
-                    scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-                        damager.addPotionEffect((new PotionEffect(PotionEffectType.INVISIBILITY, 70, 0, true, true)));
-                        damager.addPotionEffect((new PotionEffect(PotionEffectType.SPEED, 70, 1, true, true)));
-                        damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.GRAY + "隐身 " + ChatColor.YELLOW + "I " + ChatColor.AQUA + "3.5s");
-                        damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.WHITE + "速度 " + ChatColor.YELLOW + "II " + ChatColor.AQUA + "3.5s");
-                        null_hide_armor(damager);
-                        int invisibility_count = n5ll_invisibility.get(damager.getUniqueId());
-                        n5ll_invisibility.put(damager.getUniqueId(), invisibility_count - 1);
-                    }, 130L);
-                }
-
-            }, 0L, 200);
-            nullInvisibility_tasks.put(damager.getUniqueId(), task);
-        }
-
-         */
-//        BukkitScheduler scheduler = getServer().getScheduler();
-//        n5ll_invisibility.put(damager.getUniqueId(), 1);
-//        BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.getPlugin(), () -> {
-//            damager.addPotionEffect((new PotionEffect(PotionEffectType.INVISIBILITY, 70, 0, false, false)));
-//            damager.addPotionEffect((new PotionEffect(PotionEffectType.SPEED, 70, 1, false, false)));
-//            damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.GRAY + "隐身 " + ChatColor.YELLOW + "I " + ChatColor.AQUA + "3.5s");
-//            damager.sendMessage(ChatColor.GRAY + "间隐 " + ChatColor.WHITE + "速度 " + ChatColor.YELLOW + "II " + ChatColor.AQUA + "3.5s");
-//            null_hide_armor(damager);
-//            scheduler.scheduleSyncDelayedTask(MegaWallsClasses.getPlugin(), () -> {
-//                null_passive_skill_disable(damager);
-//            }, 70L);
-//            int invisibility_count = n5ll_invisibility.get(damager.getUniqueId());
-//            n5ll_invisibility.put(damager.getUniqueId(), invisibility_count - 1);
-//            if (invisibility_count <= 1) {
-//                BukkitTask task1 = tasks.remove(damager.getUniqueId()); // remove from map if exist
-//                if(task1 != null) { // task found
-//                    task1.cancel();
-//                }
-//                n5ll_invisibility.remove(damager.getUniqueId());
-//            }
-//
-//        }, 130L, 200);
-//        tasks.put(damager.getUniqueId(), task);
     }
 
     static void test(Player player) {
@@ -273,11 +186,6 @@ public class PassiveSkills {
                 list.add(new Pair<>(EnumWrappers.ItemSlot.OFFHAND, player.getInventory().getItemInOffHand()));
                 hide_armor_packet.getSlotStackPairLists().write(0, list);
                 protocolManager.sendServerPacket(online, hide_armor_packet);
-//                try {
-//                    protocolManager.sendServerPacket(online, hide_armor_packet);
-//                } catch (InvocationTargetException e) {
-//                    throw new RuntimeException(e);
-//                }
             }
         }
     }
@@ -320,24 +228,24 @@ public class PassiveSkills {
         damager.sendMessage("对面5秒虚弱，冲啊！！！");
     }
 
-    public static int shaman_passive_skill_2_increase(Player damager, Player player) {
-        int amount = HashMapUtils.hashMapIncrease(player.getUniqueId(), shaman_wolfpack);
+    public static int shaman_passive_skill_2_increase(Player damager, Player victim) {
+        int amount = HashMapUtils.hashMapIncrease(victim.getUniqueId(), shaman_wolfpack);
         if (amount == 6) {
-            shaman_wolfpack.remove(player.getUniqueId());
-            shaman_passive_skill_2(damager, player);
+            shaman_wolfpack.remove(victim.getUniqueId());
+            shaman_passive_skill_2(damager, victim);
         }
         return amount;
     }
 
-    static void shaman_passive_skill_2(Player damager, Player player) {
-        World world = player.getWorld();
-        Location location = player.getLocation();
+    static void shaman_passive_skill_2(Player damager, Player victim) {
+        World world = victim.getWorld();
+        Location location = victim.getLocation();
         Wolf wolf = world.spawn(location, Wolf.class);
-        wolf.setOwner(player);
+        wolf.setOwner(victim);
         wolf.setMaxHealth(14);
         wolf.setHealth(14);
         wolf.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, false, false));
-        wolf.setCustomName(ScoreboardU.getPlayerTeamColor(player, true) + player.getName() + "'s Wolf");
+        wolf.setCustomName(ScoreboardU.getPlayerTeamColor(victim, true) + victim.getName() + "'s Wolf");
         BukkitScheduler scheduler = Bukkit.getScheduler();
         scheduler.runTaskLater(MegaWallsClasses.getPlugin(), () -> {
             wolf.remove();

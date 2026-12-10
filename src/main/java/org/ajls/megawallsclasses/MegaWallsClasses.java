@@ -153,6 +153,8 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 低版本服务器速度逻辑(有时候0.9 有时候0.8 而且受到travel衰减)
     //todo 冷却tick包不包括20
     //todo 修复潜行刺客虚弱太大无法造成伤害
+    //todo 秒切导致药吞剑
+    //todo 鼹鼠太扎啤了 给铁剑
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
