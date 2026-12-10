@@ -3,11 +3,15 @@ package org.ajls.megawallsclasses.customclasses;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.*;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.entity.TridentLoyaltyReturnEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
@@ -19,7 +23,7 @@ import static org.ajls.megawallsclasses.EnergyAccumulate.addEnergy;
 import static org.ajls.megawallsclasses.ScoreboardsAndTeams.getScore;
 import static org.bukkit.Bukkit.broadcastMessage;
 
-public class DrownkingOldClass extends AbstractCustomClass {
+public class DrownkingOldClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createClassSword() {

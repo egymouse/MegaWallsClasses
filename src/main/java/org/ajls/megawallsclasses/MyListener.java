@@ -351,27 +351,18 @@ public class MyListener implements Listener {
                     }, 1L);
                 }
             }
-//            if (material == Material.TRIDENT) {
-//                if (ClassU.getClass(player) == 10) {
-//                    event.setCancelled(true);
-//                    int slotIndex = drownking_tridentThrownSlot.get(playerUUID);
-//                    if (slotIndex == -1) {
-//                        ItemStack replacedItem = player.getInventory().getItemInOffHand();
-//                        player.getInventory().setItemInOffHand(itemStack);
-////                        player.getInventory().addItem(replacedItem);
-//                        if (replacedItem != null) {
-//                            player.getInventory().addItem(replacedItem);
-//                        }
-//                    }
-//                    else {
-//                        ItemStack replacedItem = player.getInventory().getItem(slotIndex);
-//                        player.getInventory().setItem(slotIndex, itemStack);
-//                        if (replacedItem != null) {
-//                            player.getInventory().addItem(replacedItem);
-//                        }
-//                    }
-//                }
-//            }
+        }
+    }
+
+    @EventHandler
+    public void onTridentLoyaltyReturn(TridentLoyaltyReturnEvent event) {
+        Player player = event.getPlayer();
+        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
+        if (classEnum == ClassEnum.DROWNKING) {
+            if (event.canPickup()) return;
+            ItemStack itemStack = event.getItem();
+            event.getTrident().remove();
+            DrownkingOldClass.tridentReturn(player, itemStack);
         }
     }
 
@@ -386,28 +377,6 @@ public class MyListener implements Listener {
         UUID playerUUID = player.getUniqueId();
         if (material == Material.TRIDENT) {
             ClassEnum.getCustomClassByPlayer(player).onPlayerPickupArrow(event);
-//            if (ClassU.getClass(player) == 10) {
-//                event.setCancelled(true);
-//////                item.remove();
-//                abstractArrow.remove();
-////                int slotIndex = drownking_tridentThrownSlot.remove(playerUUID);
-////                if (slotIndex == -1) {
-////                    ItemStack replacedItem = player.getInventory().getItemInOffHand();
-////                    player.getInventory().setItemInOffHand(itemStack);
-//////                        player.getInventory().addItem(replacedItem);
-////                    if (replacedItem != null) {
-////                        player.getInventory().addItem(replacedItem);
-////                    }
-////                }
-////                else {
-////                    ItemStack replacedItem = player.getInventory().getItem(slotIndex);
-////                    player.getInventory().setItem(slotIndex, itemStack);
-////                    if (replacedItem != null) {
-////                        player.getInventory().addItem(replacedItem);
-////                    }
-////                }
-//
-//            }
         }
     }
 
