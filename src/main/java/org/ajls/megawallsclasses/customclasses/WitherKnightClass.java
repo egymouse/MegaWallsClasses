@@ -156,15 +156,15 @@ public class WitherKnightClass extends AbstractCustomClass{
         }
     }
 
-    public static int getWitherTouchTimestamp() {
-        return Bukkit.getCurrentTick() + 6*20;
+    public static int getWitherTouchOffset() {
+        return 6*20;
     }
     public static void applyWitherTouch(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
         WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
 
-        WitherKnightClass.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchTimestamp());
+        WitherKnightClass.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchOffset());
     }
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
         UUID damagerUUID = damager.getUniqueId();
