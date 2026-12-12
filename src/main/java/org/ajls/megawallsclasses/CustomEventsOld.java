@@ -56,6 +56,7 @@ public class CustomEventsOld {
         World world = player.getWorld();
 
         registerPlayerDeath(player);
+        KillsManager.resetKills(player);
         Rating.loser_winnerMap.settle(player);
 
         player.setGameMode(GameMode.SPECTATOR);

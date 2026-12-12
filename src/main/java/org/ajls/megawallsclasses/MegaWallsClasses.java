@@ -26,10 +26,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
-import org.bukkit.scoreboard.Objective;
-import org.bukkit.scoreboard.Scoreboard;
-import org.bukkit.scoreboard.ScoreboardManager;
-import org.bukkit.scoreboard.Team;
+import org.bukkit.scoreboard.*;
 
 import javax.sound.midi.InvalidMidiDataException;
 import java.io.IOException;
@@ -152,6 +149,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 修复潜行刺客虚弱太大无法造成伤害
     //todo 秒切导致药吞剑
     //todo 鼹鼠太扎啤了 给铁剑
+    //todo 加入fk
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -247,12 +245,21 @@ public final class MegaWallsClasses extends JavaPlugin {
         setFriendlyFire("red_team", false);
         setTeamColor("blue_team", ChatColor.BLUE);
         setTeamColor("red_team", ChatColor.RED);
-        if (getScoreboard("class") == null) {
-            createScoreboard("class");
+        ScoreboardU.createScoreboard("class");
+        ScoreboardU.createScoreboard("energy");
+        if (ScoreboardU.getObjective("showhealth") == null) {
+            ScoreboardU.createScoreboard("showhealth");
+            ScoreboardU.setDisplaySlot("showhealth", DisplaySlot.BELOW_NAME);
+            ScoreboardU.setDisplayName("showhealth", ChatColor.RED + "❤");
         }
-        if (getScoreboard("energy") == null) {
-            createScoreboard("energy");
+        if (ScoreboardU.getObjective("showhealthtab") == null) {
+            ScoreboardU.createScoreboard("showhealthtab", "health");
+            ScoreboardU.setDisplaySlot("showhealthtab", DisplaySlot.PLAYER_LIST);
+            ScoreboardU.setDisplayName("showhealthtab", ChatColor.RED + "❤");
         }
+        Objective killsObjective = ScoreboardU.createScoreboard("kills");
+        killsObjective.setDisplaySlot(DisplaySlot.SIDEBAR);
+
         ScoreboardU.createScoreboard("tf"); //transformation master  //todo 搞好tf自定义物品的替换，别吞其他物品，或者依靠物品metadata区分，导致物品无法合并 (直接别补发补给性物品，比如方块和食物和弓箭）
 //        PassiveSkills.elaina_icicleSpinTask();
 
@@ -474,11 +481,6 @@ public final class MegaWallsClasses extends JavaPlugin {
         }
     }
 
-    public static void createScoreboard(String name) {
-        ScoreboardManager manager = Bukkit.getScoreboardManager();
-        Scoreboard board = manager.getMainScoreboard();
-        Objective objective = board.registerNewObjective(name, "dummy");
-    }
 
     public static Objective getScoreboard(String name){
         //get the scoreboard of this name

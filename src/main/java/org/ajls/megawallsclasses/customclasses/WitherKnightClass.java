@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -45,6 +46,9 @@ public class WitherKnightClass extends AbstractCustomClass{
     @Override
     public ItemStack creatClassHelmet() {
         ItemStack helmet = InitializeClass.getClassItem(Material.DIAMOND_HELMET);
+        helmet.addEnchantment(Enchantment.PROTECTION, 1);
+        helmet.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 1);
+        helmet.addEnchantment(Enchantment.AQUA_AFFINITY, 1);
         return helmet;
     }
 
@@ -116,6 +120,24 @@ public class WitherKnightClass extends AbstractCustomClass{
                     .spawn(); // 生成
 
 //            location.getWorld().spawnParticle(Particle.FLAME, location, 8, 0.5, 0.5, 0.5, 0);
+
+//            world.spawnParticle(
+//                    Particle.LARGE_SMOKE, // 或 Particle.SMOKE
+//                    smokeLoc,
+//                    5,          // count
+//                    0.3, 0.1, 0.3, // offsetX, offsetY, offsetZ
+//                    0.02        // extra (速度)
+//            );
+//            // 在火焰方块上方 1 格的位置，生成一团缓慢上升的黑烟
+//            Location smokeLoc = fireBlockLocation.clone().add(0.5, 1.0, 0.5);
+//
+//            Particle.LARGE_SMOKE.builder() // 如果版本较旧，可能需要换成 Particle.SMOKE
+//                    .location(smokeLoc)
+//                    .offset(0.3, 0.1, 0.3)    // 稍微散布，看起来更自然
+//                    .count(5)                 // 一次生成 5 个粒子
+//                    .extra(0.02)              // 给一点点上升速度
+//                    .receivers(32)
+//                    .spawn();
 
             ActiveSkills.spawnParticles(location);
             for (Player player : Bukkit.getOnlinePlayers()){

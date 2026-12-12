@@ -195,7 +195,7 @@ public class KillsManager {
         }
     }
 
-    static void addKill(Player player) {
+    public static void addKill(Player player) {
         UUID playerUUID = player.getUniqueId();
         if (player_kills.containsKey(playerUUID)) {
             player_kills.put(playerUUID, player_kills.get(playerUUID) + 1);
@@ -205,6 +205,14 @@ public class KillsManager {
             player_kills.put(playerUUID, 1);
 //            updateFinalKills(player);
         }
+
+
+        ScoreboardU.setScore(player, "kills", player_kills.get(playerUUID));
+    }
+
+    public static void resetKills(Player player) {
+        player_kills.remove(player.getUniqueId());
+        ScoreboardU.resetScore(player, "kills");
     }
 
     static void addAssist(UUID playerUUID) {
