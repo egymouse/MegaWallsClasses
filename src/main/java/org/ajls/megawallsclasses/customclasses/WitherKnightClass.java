@@ -89,7 +89,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
         WKTRunnable wktRunnable = new WKTRunnable();
         wktRunnable.wkt = player;
-        wktRunnable.location = location;
+        wktRunnable.location = player.getEyeLocation();
         wktRunnable.direction = direction;
         wktRunnable.runTaskTimer(MegaWallsClasses.getPlugin(), 0L, 1L); // 每 tick (1/20秒) 检查一次
 
