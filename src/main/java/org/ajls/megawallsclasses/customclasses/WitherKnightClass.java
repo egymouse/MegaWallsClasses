@@ -5,10 +5,7 @@ import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Particle;
+import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -85,6 +82,8 @@ public class WitherKnightClass extends AbstractCustomClass{
         if (addSpeed) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 80, 0, true, true));
         }
+        slash(player.getLocation(), 0);
+        player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_PLACE, 1f, 0.5f);
 
 
         WKTRunnable wktRunnable = new WKTRunnable();
@@ -111,11 +110,12 @@ public class WitherKnightClass extends AbstractCustomClass{
             location.add(direction);
 
             // 使用 ParticleBuilder (Paper 推荐)
-            Particle.FLAME.builder()
+            //FLAME
+            Particle.LARGE_SMOKE.builder()
                     .location(location) // 粒子的中心位置
                     .offset(0.5, 0.5, 0.5) // 粒子在 X, Y, Z 轴上的散布范围
                     .count(8)              // 粒子数量
-                    .extra(0)              // 速度/额外数据，设为0则粒子不移动
+                    .extra(0.1)              // 速度/额外数据，设为0则粒子不移动
                     .receivers(32, true)   // 只发送给32格范围内的玩家（球形）
                     .spawn(); // 生成
 
@@ -154,6 +154,49 @@ public class WitherKnightClass extends AbstractCustomClass{
                 }
             }
         }
+    }
+
+
+    public static void slash(Location location, int horizontalCount) {
+
+        int totalSlashHorizontalCount = 10;
+        if (horizontalCount >= totalSlashHorizontalCount) return;
+
+        int totalSlashDepthCount = 10;
+        double totalAngle = Math.PI*2/3;
+        double halfAngle = totalAngle/2;
+        double stepAngle = totalAngle/totalSlashHorizontalCount;
+        double halfStepAngle = stepAngle/2;
+        double startAngle = -halfAngle + halfStepAngle;
+        double currentAngle = startAngle + horizontalCount * stepAngle;
+        double depthDistance = 5.0 / totalSlashDepthCount;
+        Location particleLocation = location.clone();
+        Vector directionNormalizedVector = particleLocation.getDirection().setY(0).normalize();
+        double lookAngle = Math.atan2(directionNormalizedVector.getZ(), directionNormalizedVector.getX());
+        double particleAngle = lookAngle + currentAngle;
+        Vector depthStepNormalizedVector = new Vector(Math.cos(particleAngle), 0, Math.sin(particleAngle));
+        Vector depthStepVector = depthStepNormalizedVector.multiply(depthDistance);
+        Vector halfDepthStepVector = depthStepVector.multiply(0.5);
+        particleLocation.add(halfDepthStepVector);
+//        double yaw = location.getYaw();
+//        double particleYaw = yaw + currentAngle;
+//        particleLocation.setYaw((float) particleYaw);
+//        particleLocation.setPitch(0);
+        for (int i = 0; i < totalSlashDepthCount; i++) {
+            particleLocation.add(depthStepVector.clone().multiply(i));
+//            ActiveSkills.spawnParticles(particleLocation);
+            Particle.WHITE_SMOKE.builder()
+                    .location(particleLocation)
+                    .count(20)          // 粒子数量
+                    .offset(0.5, 0, 0.5) // 散布范围
+                    .extra(0.01)        // 粒子初速度
+                    .receivers(32, true) // 只发给 32 格范围内的玩家（球形范围）
+                    .spawn();
+        }
+
+        Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
+            slash(location, horizontalCount+1);
+        },1);
     }
 
     public static int getWitherTouchOffset() {
