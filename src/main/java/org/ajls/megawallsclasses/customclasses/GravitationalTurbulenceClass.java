@@ -1,7 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -36,27 +35,27 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.CREEPER_HEAD);
+        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.CREEPER_HEAD);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_CHESTPLATE);
         chestplate.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_LEGGINGS);
         leggings.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return boots;
 

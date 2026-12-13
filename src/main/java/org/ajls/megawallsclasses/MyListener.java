@@ -1700,8 +1700,8 @@ public class MyListener implements Listener {
             if (( getScore(player, "class") == 11 || tfSpider.contains(player.getUniqueId()) ) && event.getCause() == EntityDamageEvent.DamageCause.FALL) {
                 World world = player.getWorld();
                 Location location = player.getLocation();
-                if (event.getFinalDamage() >= 4) {
-                    spider_damage.put(player.getUniqueId(), event.getFinalDamage());
+                if (damage >= 4) {
+                    spider_damage.put(player.getUniqueId(), damage);
                     world.createExplosion(location, 3f, false, true, player);
                 }
                 else {
@@ -3169,9 +3169,9 @@ public class MyListener implements Listener {
                 snowman_initialize_class(player);
                 break;
             case 14:
-                helmet = getClassItem(Material.GOLDEN_HELMET);
+                helmet = ClassItemFactory.classItem(Material.GOLDEN_HELMET);
                 helmet.addEnchantment(Enchantment.PROTECTION, 2);
-                leggings = getClassItem(Material.DIAMOND_LEGGINGS);
+                leggings = ClassItemFactory.classItem(Material.DIAMOND_LEGGINGS);
                 leggings.addEnchantment(Enchantment.PROTECTION, 2);
                 break;
             case 15:
@@ -3200,7 +3200,7 @@ public class MyListener implements Listener {
             case 30:
                 boots.addEnchantment(Enchantment.FEATHER_FALLING, 1);
                 playerInventory.setBoots(boots);
-                chestplate = getClassItem(Material.NETHERITE_CHESTPLATE);
+                chestplate = ClassItemFactory.classItem(Material.NETHERITE_CHESTPLATE);
                 chestplate.addEnchantment(Enchantment.PROTECTION, 1);
                 InitializeClass.warden_initialize_class(player);
                 break;
@@ -3208,23 +3208,23 @@ public class MyListener implements Listener {
 //                chestplate = getClassItem(Material.IRON_CHESTPLATE);
 //                chestplate.addEnchantment(Enchantment.PROTECTION, 1);
                 helmet = ClassItemFactory.ghostRiderPumpkin();
-                leggings = getClassItem(Material.NETHERITE_LEGGINGS);
+                leggings = ClassItemFactory.classItem(Material.NETHERITE_LEGGINGS);
                 leggings.addEnchantment(Enchantment.PROTECTION, 3);
-                boots = getClassItem(Material.NETHERITE_BOOTS);
+                boots = ClassItemFactory.classItem(Material.NETHERITE_BOOTS);
                 boots.addEnchantment(Enchantment.SOUL_SPEED, 3);
                 boots.addEnchantment(Enchantment.FIRE_PROTECTION, 1);
                 break;
             case 217:
-                boots = getClassItem(Material.DIAMOND_BOOTS);
+                boots = ClassItemFactory.classItem(Material.DIAMOND_BOOTS);
                 boots.addEnchantment(Enchantment.FEATHER_FALLING, 2);
                 boots.addEnchantment(Enchantment.PROTECTION, 2);
                 CaveSpiderClass.caveSpiderFlyby.put(playerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_MAX);
                 break;
             case 311:
-                helmet = getClassItem(Material.DIAMOND_HELMET);
+                helmet = ClassItemFactory.classItem(Material.DIAMOND_HELMET);
                 helmet.addEnchantment(Enchantment.PROTECTION, 1);
 //                helmet.addEnchantment(Enchantment.FIRE_PROTECTION, 2);  //然后就是龙的火焰保护帽子
-                boots = getClassItem(Material.GOLDEN_BOOTS);
+                boots = ClassItemFactory.classItem(Material.GOLDEN_BOOTS);
                 boots.addEnchantment(Enchantment.PROTECTION, 3);
                 boots.addEnchantment(Enchantment.FIRE_PROTECTION, 2);
                 boots.addEnchantment(Enchantment.FEATHER_FALLING, 2);

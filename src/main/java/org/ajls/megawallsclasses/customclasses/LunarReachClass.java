@@ -1,7 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.InitializeClass;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -69,28 +69,28 @@ public class LunarReachClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.LEATHER_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_HELMET);
         ItemStackU.setLeatherArmorColor(helmet, Color.ORANGE);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getSuperpowerClassDefaultItem(Material.LEATHER_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_CHESTPLATE);
         ItemStackU.setLeatherArmorColor(chestplate, Color.ORANGE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = InitializeClass.getSuperpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
         ItemStackU.setLeatherArmorColor(leggings, Color.ORANGE);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_BOOTS);
         ItemStackU.setLeatherArmorColor(boots, Color.ORANGE);
         return boots;
 

@@ -2,7 +2,6 @@ package org.ajls.megawallsclasses;
 
 import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.references.Time;
-import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.container.WardenDarknessTargetTimestamp;
 import org.ajls.megawallsclasses.customclasses.WardenClass;
 import org.ajls.megawallsclasses.inventory.apply.InventoryApplier;
@@ -345,34 +344,6 @@ public class InitializeClass {
     }
 
 
-
-    public static ItemStack getClassItem(Material material) {
-        return getClassItem(material, true);
-    }
-    //重点在于获取装备
-    public static ItemStack getClassItem(Material material, boolean addUnbreakingEnchant) {
-        ItemStack classItem = new ItemStack(material);
-        setClassItem(classItem);
-        if (addUnbreakingEnchant) {  //适配超能力职业战争 没有unbreaking自然可以被破坏
-            classItem.addEnchantment(Enchantment.UNBREAKING, 3);
-            setUnbreakable(classItem);
-        }
-        return classItem;
-    }
-
-
-    public static ItemStack getSuperpowerClassDefaultItem(Material material) {
-        //方便以后统一修改 目前就是原版物品
-        return new ItemStack(material);
-    }
-
-    public static ItemStack getSuperpowerClassNonDroppableItem(Material material) {
-        ItemStack classItem = new ItemStack(material);
-        ItemStackModify.setNonDroppable(classItem);
-        return classItem;
-    }
-
-
     //entity 303
     public static void entity_303_initialize_class(Player player) {
         initializeClassBase(player);
@@ -382,25 +353,7 @@ public class InitializeClass {
         leggings.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 1);
         leggings = setUnbreakable(leggings);
         setClassItem(leggings);
-//        ItemStack bow = new ItemStack(Material.BOW);
-//        bow.addEnchantment(Enchantment.FLAME, 1);
-//        bow.addEnchantment(Enchantment.POWER, 1);
-//        bow = setUnbreakable(bow);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        ItemStack heal_potion = new ItemStack(Material.POTION);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 20, 0);
-//        heal_potion = setDisplayName(heal_potion, "20 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
         player.getInventory().setLeggings(leggings);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        autoEnergyAccumulation(player, 1, 20);
     }
 
     //creeper
@@ -417,29 +370,8 @@ public class InitializeClass {
         chestplate.addUnsafeEnchantment(Enchantment.PROTECTION, 4);
         chestplate = setUnbreakable(chestplate);
         setClassItem(chestplate);
-//        ItemStack sword = new ItemStack(Material.IRON_SWORD);
-//        sword.addEnchantment(Enchantment.UNBREAKING, 3);
-//        sword = setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//        heal_potion = setDisplayName(heal_potion, "16 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
-//        setClassItem(heal_potion);
         player.getInventory().setHelmet(helmet);
         player.getInventory().setChestplate(chestplate);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-//        autoEnergyAccumulation(player, 7, 20);
     }
 
     //undead_knight
@@ -454,30 +386,8 @@ public class InitializeClass {
         chestplate.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 2);
         chestplate = setUnbreakable(chestplate);
         setClassItem(chestplate);
-//        ItemStack sword = new ItemStack(Material.STONE_SWORD);
-//        sword.addEnchantment(Enchantment.SHARPNESS, 2);
-//        sword = setUnbreakable(sword);
-//        ItemStack bow = new ItemStack(Material.BOW);
-//        bow.addEnchantment(Enchantment.POWER, 2);
-//        bow = setUnbreakable(bow);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        ItemStack heal_potion = new ItemStack(Material.POTION);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 14, 0);
-//        heal_potion = setDisplayName(heal_potion, "14 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
         player.getInventory().setHelmet(helmet);
         player.getInventory().setChestplate(chestplate);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-//        autoEnergyAccumulation(player, 1, 20);
     }
 
     //drownking
@@ -493,34 +403,8 @@ public class InitializeClass {
         boots.addEnchantment(Enchantment.DEPTH_STRIDER, 3);
         boots = setUnbreakable(boots);
         setClassItem(boots);
-//        ItemStack sword = new ItemStack(Material.TRIDENT);
-//        sword.addEnchantment(Enchantment.LOYALTY, 3);
-//        sword = setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack bow = new ItemStack(Material.BOW);
-//        bow.addEnchantment(Enchantment.UNBREAKING, 3);
-//        bow = setUnbreakable(bow);
-//        setClassItem(bow);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 14, 0);
-//        heal_potion = setDisplayName(heal_potion, "14 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
-//        setClassItem(heal_potion);
         player.getInventory().setLeggings(leggings);
         player.getInventory().setBoots(boots);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-
     }
 
     //spider
@@ -531,90 +415,18 @@ public class InitializeClass {
 //        boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         boots = setUnbreakable(boots);
         setClassItem(boots);
-//        ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
-//        sword.addEnchantment(Enchantment.UNBREAKING, 3);
-//        sword = setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//        heal_potion = setDisplayName(heal_potion, "16 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
-//        setClassItem(heal_potion);
         player.getInventory().setBoots(boots);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
     }
 
     //shaman
     public static void shaman_initialize_class(Player player) {
         initializeClassBase(player);
-//        ItemStack helmet = new ItemStack(Material.CHAINMAIL_HELMET);
-//        helmet.addEnchantment(Enchantment.PROTECTION, 2);
-//        setUnbreakable(helmet);
-//        setClassItem(helmet);
         ItemStack boots = new ItemStack(Material.DIAMOND_BOOTS);
         boots.addEnchantment(Enchantment.PROTECTION, 2);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 2);
         setUnbreakable(boots);
         setClassItem(boots);
-//        ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
-//        sword.addEnchantment(Enchantment.UNBREAKING, 3);
-////        sword.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
-////        ItemStackModify.setAttributeAttackDamage(sword, 5); //original 4
-//        setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack bow = new ItemStack(Material.BOW);
-//        bow.addEnchantment(Enchantment.UNBREAKING, 3);
-////        bow.addEnchantment(Enchantment.INFINITY, 1);
-//        setUnbreakable(bow);
-//        setClassItem(bow);
-//        ItemStack speed_potion = new ItemStack(Material.POTION, 2);
-////        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-//
-////        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        setDisplayName(speed_potion, "15s II");
-//        setLore(speed_potion, "speed_potion");
-//        ItemStackModify.setMaxStackSize(speed_potion, 2);
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION, 2);
-//        ItemStackModify.setBasePotionTye(heal_potion, PotionType.HEALING);
-//        MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//        setDisplayName(heal_potion, "16 HP");
-//        setLore(heal_potion, "heal_potion");
-//        ItemStackModify.setMaxStackSize(heal_potion, 2);
-//        setClassItem(heal_potion);
-//        player.getInventory().setHelmet(helmet);
         player.getInventory().setBoots(boots);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-////        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-////        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-
-//        player.getInventory().addItem(new ItemStack(Material.GOLDEN_CARROT, 5));
-//        player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, Integer.MAX_VALUE, 0, true, true));
-//        player.getInventory().addItem(new ItemStack(Material.IRON_SWORD, 1));
-//        player.getInventory().addItem(elaina_potion());
-////        player.getInventory().addItem(elaina_potion());
-////        player.getInventory().addItem(elaina_potion());
-//        UUID playerUUID = player.getUniqueId();
-//        PassiveSkills.elaina_mode.put(playerUUID, 0);
-//        PassiveSkills.elainaShootTask.put(playerUUID, PassiveSkills.elaina_passive_skill_1_task(player));
-//        PassiveSkills.elainaIcicleSpinTask.put(playerUUID, PassiveSkills.elaina_icicleSpinTask(player));
-//        PassiveSkills.elainaIcicleAccumulateTask.put(playerUUID, PassiveSkills.elaina_accumulate_icicle_task(player));
     }
 
     //snowman
@@ -625,39 +437,7 @@ public class InitializeClass {
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 1);
         boots = setUnbreakable(boots);
         setClassItem(boots);
-//        ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
-//        sword.addEnchantment(Enchantment.UNBREAKING, 3);
-//        sword = setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack speed_potion = new ItemStack(Material.POTION);
-////        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        speed_potion = MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 300, 1);
-////        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        speed_potion = setDisplayName(speed_potion, "15s II");
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION, 2);
-//        ItemStackModify.setBasePotionTye(heal_potion, PotionType.HEALING);
-//        heal_potion = MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//        heal_potion = setDisplayName(heal_potion, "16 HP");
-//        heal_potion = setLore(heal_potion, "heal_potion");
-//        ItemStackModify.setMaxStackSize(heal_potion, 2);
-//        setClassItem(heal_potion);
         player.getInventory().setBoots(boots);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-//        Order.setPlayerItem(player, "diamond_shovel", new ItemStack(Material.DIAMOND_SHOVEL));
-//        Order.setPlayerItem(player, "snow_block_1", new ItemStack(Material.DIAMOND_SHOVEL));
-//        Order.setPlayerItem(player, "diamond_shovel", new ItemStack(Material.DIAMOND_SHOVEL));
-//        Order.setPlayerItem(player, "diamond_shovel", new ItemStack(Material.DIAMOND_SHOVEL));
-//        player.getInventory().addItem(new ItemStack(Material.DIAMOND_SHOVEL));
-//        player.getInventory().addItem(new ItemStack(Material.SNOW_BLOCK, 64));
-//        player.getInventory().addItem(new ItemStack(Material.SNOW_BLOCK, 64));
-//        player.getInventory().addItem(new ItemStack(Material.PUMPKIN, 64));
     }
 
     //elaina
@@ -672,49 +452,9 @@ public class InitializeClass {
 //        chestplate.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 2);
         setUnbreakable(chestplate);
         setClassItem(chestplate);
-//        ItemStack sword = new ItemStack(Material.STICK);
-//        sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, 2);
-//        sword.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
-//        ItemStackModify.setAttributeAttackDamage(sword, 5); //original 4
-//        setUnbreakable(sword);
-//        setClassItem(sword);
-//        ItemStack bow = new ItemStack(Material.BOW);
-//        bow.addEnchantment(Enchantment.POWER, 2);
-//        bow.addEnchantment(Enchantment.INFINITY, 1);
-//        setUnbreakable(bow);
-//        setClassItem(bow);
-//        ItemStack speed_potion = new ItemStack(Material.POTION, 2);
-//        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        MegaWallsClasses.setEffect(speed_potion, PotionEffectType.SPEED, 240, 2);
-//
-////        ItemStackModify.setBasePotionTye(speed_potion, PotionType.SWIFTNESS);
-//        setDisplayName(speed_potion, "12s III");
-//        setLore(speed_potion, "speed_potion");
-//        ItemStackModify.setMaxStackSize(speed_potion, 2);
-//        setClassItem(speed_potion);
-//        ItemStack heal_potion = new ItemStack(Material.POTION, 2);
-//        ItemStackModify.setBasePotionTye(heal_potion, PotionType.HEALING);
-//        MegaWallsClasses.setEffect(heal_potion, PotionEffectType.INSTANT_HEALTH, 16, 0);
-//        setDisplayName(heal_potion, "16 HP");
-//        setLore(heal_potion, "heal_potion");
-//        ItemStackModify.setMaxStackSize(heal_potion, 2);
-//        setClassItem(heal_potion);
         player.getInventory().setHelmet(helmet);
         player.getInventory().setChestplate(chestplate);
-//        Configuration configuration = plugin.getConfig();
-//        String playerName = player.getName();
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".iron_sword"), sword);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".bow"), bow);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_1"), speed_potion);
-////        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".speed_potion_2"), speed_potion);
-//        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_1"), heal_potion);
-////        player.getInventory().setItem(configuration.getInt("custom_inventory_order." + playerName + ".heal_potion_2"), heal_potion);
-//        player.getInventory().addItem(new ItemStack(Material.GOLDEN_CARROT, 5));
         player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, Integer.MAX_VALUE, 0, true, true));
-//        player.getInventory().addItem(new ItemStack(Material.IRON_SWORD, 1));
-//        player.getInventory().addItem(elaina_potion());
-////        player.getInventory().addItem(elaina_potion());
-////        player.getInventory().addItem(elaina_potion());
         UUID playerUUID = player.getUniqueId();
         PassiveSkills.elaina_mode.put(playerUUID, 0);
         PassiveSkills.elainaShootTask.put(playerUUID, PassiveSkills.elaina_passive_skill_1_task(player));
@@ -726,9 +466,6 @@ public class InitializeClass {
         ItemStack elaina_potion = new ItemStack(Material.SPLASH_POTION, 3);
         ItemStackModify.setEffect(elaina_potion, PotionEffectType.REGENERATION, 80, 2);
         setDisplayName(elaina_potion, ChatColor.LIGHT_PURPLE + "4s 6HP(III)");  //"4s III"
-//        ChatColor.valueOf()
-//        setDisplayName(elaina_potion, "elaina_potion_1");
-//        InventoryManager.setLoadDisplayName(elaina_potion, "4s III");
         setLore(elaina_potion, "elaina_potion");
         ItemStackModify.setMaxStackSize(elaina_potion, 3);
         return elaina_potion;

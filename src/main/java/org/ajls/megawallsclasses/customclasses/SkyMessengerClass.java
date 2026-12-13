@@ -1,9 +1,8 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.InitializeClass;
 import org.ajls.megawallsclasses.NameSpacedKeys;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Material;
@@ -11,13 +10,8 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.FireworkMeta;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.UUID;
 
 public class SkyMessengerClass extends AbstractCustomClass{
     //execute @a[scores={job=5}] ~ ~ ~ effect @a[r=4,rm=1] levitation 2 2
@@ -34,7 +28,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.GOLDEN_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.GOLDEN_HELMET);
         helmet.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         helmet.addEnchantment(Enchantment.UNBREAKING, 3);
         return helmet;
@@ -42,21 +36,21 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getSuperpowerClassDefaultItem(Material.ELYTRA);
+        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.ELYTRA);
         chestplate.addEnchantment(Enchantment.UNBREAKING, 3);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_LEGGINGS);
         leggings.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         return boots;

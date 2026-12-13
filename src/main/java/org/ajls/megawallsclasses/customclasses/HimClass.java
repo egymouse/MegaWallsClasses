@@ -1,9 +1,8 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.InitializeClass;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 public class HimClass extends AbstractCustomClass{
@@ -15,25 +14,25 @@ public class HimClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getSuperpowerClassDefaultItem(Material.NETHERITE_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = InitializeClass.getSuperpowerClassDefaultItem(Material.NETHERITE_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = InitializeClass.getSuperpowerClassDefaultItem(Material.NETHERITE_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = InitializeClass.getSuperpowerClassDefaultItem(Material.NETHERITE_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_BOOTS);
         return boots;
 
     }

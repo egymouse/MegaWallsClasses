@@ -572,7 +572,7 @@ public class ActiveSkills {
         Location location = player.getLocation();
         location.setPitch(pitch);
         Vector vector = location.getDirection();
-        player.setVelocity(vector.multiply(1.75));
+        player.setVelocity(vector.multiply(1.75).setY(1.2));
         player.sendMessage(ChatColor.RED + "spider主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
         ScoreboardsAndTeams.setScore(player, "energy", 0);
         player.setLevel(0);
@@ -1110,7 +1110,7 @@ public class ActiveSkills {
         ArrayList<Player> players = Cylinder.getNearbyCylindricalPlayers(player, 15, 2, 114514, 0);
         if (!players.isEmpty()) {
             for (Player hitPlayer: players) {
-                MyListener.addHealth(hitPlayer, -6);  //don't use playerU addHealth as it will not trigger the custom death handler
+                MyListener.addHealth(hitPlayer, player, -6);  //don't use playerU addHealth as it will not trigger the custom death handler
                 hitPlayer.damage(0.00000000001, player);
 //                world.spawnParticle(Particle.SONIC_BOOM, hitPlayer.getLocation(), 1);
             }

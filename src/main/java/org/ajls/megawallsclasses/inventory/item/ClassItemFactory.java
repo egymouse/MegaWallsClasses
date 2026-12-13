@@ -24,31 +24,19 @@ public final class ClassItemFactory {
     private ClassItemFactory() {
     }
 
-
-//    /**
-//     * 获取不能丢弃，死亡掉落的职业剑
-//     * @param material
-//     * @return
-//     */
-//    public static ItemStack superpowerClassItem(Material material) {
-//        ItemStack classSword = new ItemStack(material);
-//        ItemStackModify.setNonDroppable(classSword);
-//        return classSword;
-//    }
-
-    public static ItemStack superpowerClassSwordDeathRemoveClassEnchantment(Material material, ClassEnum classEnum) {
-        ItemStack classSword = classSword(material, false);
-        ClassEnum.addClassEnchantment(classSword, classEnum);
-        ItemStackU.addLore(classSword, "Death Remove Enchantment");
-        ItemStackModify.setDeathRemoveClassEnchantment(classSword);
-        return classSword;
+    public static ItemStack classItem(Material material) {
+        return classItem(material, true);
     }
 
-    public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {  //获取拥有特殊附魔 死亡消失的剑
-        ItemStack classSword = classSword(material, false);
-        ClassEnum.addClassEnchantment(classSword, classEnum);
-        classSword.addEnchantment(Enchantment.VANISHING_CURSE, 1);  //todo 后续建议加一个滚木附魔 就纯帅而已
-        return classSword;
+    //重点在于获取装备
+    public static ItemStack classItem(Material material, boolean addUnbreakingEnchant) {
+        ItemStack classItem = new ItemStack(material);
+        setClassItem(classItem);
+        if (addUnbreakingEnchant) {  //适配超能力职业战争 没有unbreaking自然可以被破坏
+            classItem.addEnchantment(Enchantment.UNBREAKING, 3);
+            setUnbreakable(classItem);
+        }
+        return classItem;
     }
 
     public static ItemStack classSword(Material material) {
@@ -78,6 +66,34 @@ public final class ClassItemFactory {
         return item;
 
     }
+
+    public static ItemStack superpowerClassDefaultItem(Material material) {
+        //方便以后统一修改 目前就是原版物品
+        return new ItemStack(material);
+    }
+
+    public static ItemStack superpowerClassNonDroppableItem(Material material) {
+        ItemStack classItem = new ItemStack(material);
+        ItemStackModify.setNonDroppable(classItem);
+        return classItem;
+    }
+
+    public static ItemStack superpowerClassSwordDeathRemoveClassEnchantment(Material material, ClassEnum classEnum) {
+        ItemStack classSword = classSword(material, false);
+        ClassEnum.addClassEnchantment(classSword, classEnum);
+        ItemStackU.addLore(classSword, "Death Remove Enchantment");
+        ItemStackModify.setDeathRemoveClassEnchantment(classSword);
+        return classSword;
+    }
+
+    public static ItemStack superpowerClassSword(Material material, ClassEnum classEnum) {  //获取拥有特殊附魔 死亡消失的剑
+        ItemStack classSword = classSword(material, false);
+        ClassEnum.addClassEnchantment(classSword, classEnum);
+        classSword.addEnchantment(Enchantment.VANISHING_CURSE, 1);  //todo 后续建议加一个滚木附魔 就纯帅而已
+        return classSword;
+    }
+
+
 
 
 
@@ -178,13 +194,13 @@ public final class ClassItemFactory {
     }
 
     public static ItemStack ghostRiderPumpkin() {
-        ItemStack helmet = InitializeClass.getClassItem(Material.JACK_O_LANTERN, false);
+        ItemStack helmet = classItem(Material.JACK_O_LANTERN, false);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
     }
 
     public static ItemStack ghostRiderLantern() {
-        ItemStack helmet = InitializeClass.getClassItem(Material.JACK_O_LANTERN, false);
+        ItemStack helmet = classItem(Material.JACK_O_LANTERN, false);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
     }

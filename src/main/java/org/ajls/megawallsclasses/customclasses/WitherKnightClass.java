@@ -1,5 +1,10 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import com.comphenix.protocol.events.PacketContainer;
+import com.comphenix.protocol.wrappers.WrappedDataWatcher;
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
@@ -42,7 +47,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = InitializeClass.getClassItem(Material.DIAMOND_HELMET);
+        ItemStack helmet = ClassItemFactory.classItem(Material.DIAMOND_HELMET);
         helmet.addEnchantment(Enchantment.PROTECTION, 1);
         helmet.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 1);
         helmet.addEnchantment(Enchantment.AQUA_AFFINITY, 1);
@@ -154,6 +159,56 @@ public class WitherKnightClass extends AbstractCustomClass{
                 }
             }
         }
+    }
+
+    private static final ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();
+
+    /**
+     * 让 target 玩家在 viewer 的客户端上显示为发光状态。
+     * @param viewer 接收数据包的玩家（即“看到”发光的人）
+     * @param target 被设置为发光的玩家
+     * @param glowing true 为添加发光，false 为取消发光
+     */
+    public static void setGlowing(Player viewer, Player target, boolean glowing) {
+        // 1. 创建 ENTITY_METADATA 数据包
+        PacketContainer packet = protocolManager.createPacket(PacketType.Play.Server.ENTITY_METADATA);
+        // 2. 写入目标实体的 ID (在数据包中索引为 0 的整数)
+        packet.getIntegers().write(0, target.getEntityId());
+
+        // 3. 创建数据监视器 (DataWatcher) 并设置实体
+        WrappedDataWatcher watcher = new WrappedDataWatcher();
+        watcher.setEntity(target);
+
+        // 4. 获取 Byte 类型的序列化器
+        WrappedDataWatcher.Serializer serializer = WrappedDataWatcher.Registry.get(Byte.class);
+
+        // 5. 读取或计算当前的标志位
+        byte currentFlags = 0;
+        // 如果监视器中已存在索引 0 的对象，则读取其当前值，以保留其他状态（潜行、着火等）
+        if (watcher.hasIndex(0)) {
+            Object value = watcher.getObject(0);
+            if (value instanceof Byte) {
+                currentFlags = (Byte) value;
+            }
+        }
+
+        // 6. 根据参数添加或移除 0x40 (Glowing) 位
+        if (glowing) {
+            // 使用按位或 (OR) 操作添加发光位
+            currentFlags |= 0x40; // 等同于 (byte) (currentFlags | 0x40)
+        } else {
+            // 使用按位与 (AND) 配合取反 (~) 操作移除发光位
+            currentFlags &= ~0x40; // 等同于 (byte) (currentFlags & ~0x40)
+        }
+
+        // 7. 将新的标志位写入监视器索引 0
+        watcher.setObject(0, serializer, currentFlags);
+
+        // 8. 将监视器的对象集合写入数据包
+        packet.getWatchableCollectionModifier().write(0, watcher.getWatchableObjects());
+
+        // 9. 将伪造的数据包发送给指定的 viewer
+        protocolManager.sendServerPacket(viewer, packet);
     }
 
 

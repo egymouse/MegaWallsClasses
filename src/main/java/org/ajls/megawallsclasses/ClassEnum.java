@@ -48,6 +48,9 @@ public enum ClassEnum {
     CAVE_SPIDER(217, new CaveSpiderClass()),
 
 
+
+
+    ANGEL(306, new AngelClass()),
     DRAGON(311, new DragonClass()),  //todo 改成每个玩家一个职业instance 存储在Playerdata里面
 
 
