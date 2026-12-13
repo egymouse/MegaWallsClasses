@@ -572,7 +572,7 @@ public class ActiveSkills {
         Location location = player.getLocation();
         location.setPitch(pitch);
         Vector vector = location.getDirection();
-        player.setVelocity(vector.multiply(1.75).setY(1.2));
+        player.setVelocity(vector.multiply(2).setY(1.2));  //1.75
         player.sendMessage(ChatColor.RED + "spider主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
         ScoreboardsAndTeams.setScore(player, "energy", 0);
         player.setLevel(0);

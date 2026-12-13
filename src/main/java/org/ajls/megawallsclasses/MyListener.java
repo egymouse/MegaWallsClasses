@@ -1555,7 +1555,7 @@ public class MyListener implements Listener {
                         if (spiderDamage > 8) {
                             spiderDamage = 8;
                         }
-                        addHealth(victim, -(spiderDamage * 2));
+                        addHealth(victim, damager, -(spiderDamage * 2));
                         victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 1, true, true));
                     }
                     else if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.CAVE_SPIDER) {
@@ -1705,7 +1705,7 @@ public class MyListener implements Listener {
                     world.createExplosion(location, 3f, false, true, player);
                 }
                 else {
-                    player.sendMessage(event.getFinalDamage() + " less than 4 no explosion");
+                    player.sendMessage(damage + " less than 4 no explosion");
                 }
             }
             else if (ClassEnum.getClassEnumByPlayer(player) ==  ClassEnum.CAVE_SPIDER) {
