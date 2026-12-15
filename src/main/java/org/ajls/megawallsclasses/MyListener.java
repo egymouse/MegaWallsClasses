@@ -3,6 +3,8 @@ package org.ajls.megawallsclasses;
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashManyToOneMap;
+import org.ajls.lib.queue.KeyedRunnableIntHeapNode;
+import org.ajls.lib.queue.KeyedRunnableIntHeapNodeRunnable;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
@@ -1784,6 +1786,30 @@ public class MyListener implements Listener {
                 else if (playerHealthAfter < 0) {
                     death = true;
                     player.sendMessage("Died with negative health" + playerHealthAfter);
+                }
+
+
+                if (death) {
+                    if (AngelClass.divineInterventionActivated.containsKey(playerUUID)) {
+                        death = false;
+                        event.setCancelled(true);
+                    }
+                    else {
+                        if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
+                            AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
+                            AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedRunnableIntHeapNodeRunnable<UUID>() {
+                                @Override
+                                public void run(KeyedRunnableIntHeapNode<UUID> node) {
+                                    player.setInvisible(false);
+                                    playerDeathEvent(player);
+                                }
+                            });
+                            death = false;
+                            event.setCancelled(true);
+                            player.setInvisible(true);
+                        }
+                    }
+
                 }
 
                 if (death) {

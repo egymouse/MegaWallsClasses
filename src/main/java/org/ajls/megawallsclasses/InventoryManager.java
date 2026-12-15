@@ -76,6 +76,8 @@ public class InventoryManager {
     }
     public static Inventory createDomcerLegendaryClassSelectionInventory(Player player) {
         Inventory inventory = Bukkit.createInventory(player, 36, "Domcer Legendary Class Selection");
+        injectClassSelectionItemStack(inventory, 300,400);
+
         ItemStack dragon = new ItemStack(Material.DRAGON_EGG, 1);
         setDisplayName(dragon, "龙");
         inventory.setItem(10, dragon);

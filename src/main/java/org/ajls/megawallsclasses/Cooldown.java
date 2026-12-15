@@ -227,6 +227,9 @@ public class Cooldown {
                 p1c = ChatColor.DARK_PURPLE + "毒液之击";
                 p2c = ChatColor.BLUE + " 飞掠";
                 break;
+            case 306:
+                p2c = ChatColor.WHITE + "惩戒";
+                break;
         }
         String finalP1c = p1c;
         String finalP2c = p2c;
@@ -293,6 +296,9 @@ public class Cooldown {
                         if (true || player_passiveSkill2Cooldown.containsKey(player.getUniqueId())) {
                             p21 += ChatColor.DARK_GRAY+"/"+ChatColor.AQUA+ CaveSpiderClass.caveSpiderFlyby.get(player.getUniqueId());
                         }
+                        break;
+                    case 306:
+
                         break;
                 }
 

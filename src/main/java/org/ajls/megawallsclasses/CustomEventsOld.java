@@ -3,6 +3,7 @@ package org.ajls.megawallsclasses;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.customclasses.AngelClass;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.megawallsclasses.rating.Rating;
 import org.ajls.megawallsclasses.utils.VelocityU;
@@ -20,10 +21,7 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.beans.PersistenceDelegate;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 
 import static org.ajls.megawallsclasses.GameManager.*;
 import static org.ajls.megawallsclasses.ItemStackModify.containsLore;
@@ -58,6 +56,20 @@ public class CustomEventsOld {
         registerPlayerDeath(player);
         KillsManager.resetKills(player);
         Rating.loser_winnerMap.settle(player);
+        ArrayList<UUID> damagerUUIDs = KillsManager.player_damagers.get(playerUUID);
+        if (damagerUUIDs != null) {
+            for (UUID damagerUUID : damagerUUIDs) {
+                if (AngelClass.divineInterventionActivated.containsKey(damagerUUID)) {
+                    AngelClass.divineInterventionActivated.remove(damagerUUID);
+                    Player damager = Bukkit.getPlayer(damagerUUID);
+                    if (damager != null) {
+                        damager.setHealth(12);
+                        damager.setInvulnerable(false);
+                    }
+                }
+            }
+        }
+
 
         player.setGameMode(GameMode.SPECTATOR);
         player.setHealth(player.getMaxHealth());
