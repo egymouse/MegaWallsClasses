@@ -6,7 +6,10 @@ import com.comphenix.protocol.ProtocolManager;
 import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.wrappers.WrappedDataWatcher;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.lib.collections.NestedMap;
 import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.scheduler.LibScheduler;
+import org.ajls.lib.scheduler.LibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
@@ -30,7 +33,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
     public static TimestampMap<UUID> wkt_bloodsuck_cooldown = new TimestampMap<>();
 
-    public static TimestampMap<WitherTouchInfo> witherTouchInfo_TimestampMap = new TimestampMap<>();
+    public static NestedMap<UUID, UUID, WitherTouchInfoNode> witherTouchVictim_wkt_timestampMap = new NestedMap<>();
 //    public static HashSetMultimap<UUID, WitherTouchInfo>  witherKnight_witherTouchInfo = new HashSetMultimap<>();
     public static double DEATH = 11.4514;
     @Override
@@ -254,15 +257,15 @@ public class WitherKnightClass extends AbstractCustomClass{
         },1);
     }
 
-    public static int getWitherTouchOffset() {
-        return 6*20;
+    public static int getWitherTouchTimestamp() {
+        return Bukkit.getCurrentTick() + 6*20;
     }
     public static void applyWitherTouch(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
-
-        WitherKnightClass.witherTouchInfo_TimestampMap.put(witherTouchInfo, getWitherTouchOffset());
+        WitherTouchInfoNode witherTouchInfoNode = new WitherTouchInfoNode(victimUUID, damagerUUID, getWitherTouchTimestamp());
+        WitherKnightClass.witherTouchVictim_wkt_timestampMap.put(victimUUID, damagerUUID, witherTouchInfoNode);
+        LibScheduler.registerTask(witherTouchInfoNode);
     }
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
         UUID damagerUUID = damager.getUniqueId();
@@ -282,8 +285,7 @@ public class WitherKnightClass extends AbstractCustomClass{
     public static void tryKill(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        WitherTouchInfo witherTouchInfo = new WitherTouchInfo(damagerUUID, victimUUID);
-        if (witherTouchInfo_TimestampMap.containsKey(witherTouchInfo)) {
+        if (witherTouchVictim_wkt_timestampMap.containsKey(victimUUID, damagerUUID)) {
             if (victim.getHealth() < victim.getMaxHealth()*0.2) {
                 MyListener.addHealth(victim, damager, -114514);
                 MyListener.addHealth(damager, 2);
@@ -295,33 +297,43 @@ public class WitherKnightClass extends AbstractCustomClass{
         }
     }
 
-    public static class WitherTouchInfo implements Runnable{
+    public static class WitherTouchInfoNode implements LibTask {
         public UUID wktUUID;
         public UUID victimUUID;
+        public int timestamp;
 
-        public WitherTouchInfo(UUID wktUUID, UUID victimUUID) {
+        public WitherTouchInfoNode(UUID victimUUID, UUID wktUUID, int timestamp) {
             this.wktUUID = wktUUID;
             this.victimUUID = victimUUID;
+            this.timestamp = timestamp;
         }
 
         @Override
         public boolean equals(Object info) {
             if (info == null) return false;
-            if (!(info instanceof  WitherTouchInfo)) return false;
-            WitherTouchInfo that = (WitherTouchInfo) info;
-            return wktUUID.equals(that.wktUUID) && victimUUID.equals(that.victimUUID);
+            if (!(info instanceof  WitherTouchInfoNode)) return false;
+            WitherTouchInfoNode that = (WitherTouchInfoNode) info;
+            return wktUUID.equals(that.wktUUID) && victimUUID.equals(that.victimUUID) && timestamp == that.timestamp;
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(wktUUID, victimUUID);
+            return Objects.hash(wktUUID, victimUUID, timestamp);
+        }
+
+        @Override
+        public int getTimestamp() {
+            return timestamp;
         }
 
         @Override
         public void run() {
-            Player victim = Bukkit.getPlayer(victimUUID);
-            if (victim != null) {
-                victim.removePotionEffect(PotionEffectType.GLOWING);
+            witherTouchVictim_wkt_timestampMap.remove(victimUUID, wktUUID);
+            if (!witherTouchVictim_wkt_timestampMap.containsKey(victimUUID)) {
+                Player victim = Bukkit.getPlayer(victimUUID);
+                if (victim != null) {
+                    victim.removePotionEffect(PotionEffectType.GLOWING);
+                }
             }
         }
     }

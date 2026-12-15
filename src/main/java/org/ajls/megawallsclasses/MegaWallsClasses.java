@@ -274,6 +274,7 @@ public final class MegaWallsClasses extends JavaPlugin {
         BukkitScheduler scheduler = plugin.getServer().getScheduler();
 //        Cooldown.registerCooldowns();
         scheduler.runTaskTimer(plugin, () -> {
+            int currentTick = Bukkit.getCurrentTick();
 //            time++;
             PassiveSkills.baseDegree++;
             if (PassiveSkills.baseDegree >= 360) {
@@ -287,10 +288,18 @@ public final class MegaWallsClasses extends JavaPlugin {
 //            ImmobilizationGeneClass.immobilizedPlayers_timestamp.tick();
 
 
+//            WitherKnightClass.witherTouchVictim_wkt_timestampMap.forEachEntry( (UUID victimUUID, Map.Entry<UUID, WitherKnightClass.WitherTouchInfoNode> entry) -> {
+//                UUID wktUUID = entry.getKey();
+//                if (entry.getValue().getTimestamp() <= currentTick) {
+//                    entry.getValue().run();
+//                }
+//            });  //todo 乱写的 cocurrent modification exception很正常
+//
 
 
-            int currentTick = Bukkit.getCurrentTick();
+
             for (Player player : Bukkit.getOnlinePlayers()) {
+                UUID playerUUID = player.getUniqueId();
                 ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);
                 ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
                 ItemStack helmet = player.getInventory().getHelmet();
@@ -412,19 +421,15 @@ public final class MegaWallsClasses extends JavaPlugin {
 //                //todo https://chat.deepseek.com/share/zfkbomtln58ds9q5al
 //                //https://chat.deepseek.com/a/chat/s/49d20b5c-c9ea-4a5b-a5ba-bcc2cf2ad35d
 
-                for (Player other : Bukkit.getOnlinePlayers()) {  //todo timestampmap还是加一个查询victim是否存在的选项吧 然后加上player health change event
-                    UUID damagerUUID = player.getUniqueId();
-                    UUID victimUUID = other.getUniqueId();
-                    if (WitherKnightClass.witherTouchInfo_TimestampMap.containsKey(new WitherKnightClass.WitherTouchInfo(damagerUUID, victimUUID))) {
-                        if (other.getHealth() < other.getMaxHealth()*0.2) {
-                            other.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, -1, 0, false, false));
-                        }
-                        else {
-                            other.removePotionEffect(PotionEffectType.GLOWING);
-                        }
 
+                ////todo加上player health change event
+                if (WitherKnightClass.witherTouchVictim_wkt_timestampMap.containsKey(playerUUID)) {
+                    if (player.getHealth() < player.getMaxHealth()*0.2) {
+                        player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, -1, 0, false, false));
                     }
-
+                    else {
+                        player.removePotionEffect(PotionEffectType.GLOWING);
+                    }
                 }
 
 
