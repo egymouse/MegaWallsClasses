@@ -1690,6 +1690,7 @@ public class MyListener implements Listener {
         if (entity instanceof Player) {
             Player player = (Player) entity;
             UUID playerUUID = player.getUniqueId();
+            ClassEnum playerClassEnum = ClassEnum.getClassEnumByPlayer(player);
 //            double playerHealthBefore = player.getHealth();
 //            double playerHealthAfter = playerHealthBefore - event.getFinalDamage();
             double playerHealthBefore = player.getHealth();
@@ -1788,28 +1789,29 @@ public class MyListener implements Listener {
                     player.sendMessage("Died with negative health" + playerHealthAfter);
                 }
 
-
-                if (death) {
-                    if (AngelClass.divineInterventionActivated.containsKey(playerUUID)) {
-                        death = false;
-                        event.setCancelled(true);
-                    }
-                    else {
-                        if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
-                            AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
-                            AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedRunnableIntHeapNodeRunnable<UUID>() {
-                                @Override
-                                public void run(KeyedRunnableIntHeapNode<UUID> node) {
-                                    player.setInvisible(false);
-                                    playerDeathEvent(player);
-                                }
-                            });
+                if (playerClassEnum == ClassEnum.ANGEL) {
+                    if (death) {
+                        if (AngelClass.divineInterventionActivated.containsKey(playerUUID)) {
                             death = false;
                             event.setCancelled(true);
-                            player.setInvisible(true);
                         }
-                    }
+                        else {
+                            if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
+                                AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
+                                AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedRunnableIntHeapNodeRunnable<UUID>() {
+                                    @Override
+                                    public void run(KeyedRunnableIntHeapNode<UUID> node) {
+                                        player.setInvisible(false);
+                                        playerDeathEvent(player);
+                                    }
+                                });
+                                death = false;
+                                event.setCancelled(true);
+                                player.setInvisible(true);
+                            }
+                        }
 
+                    }
                 }
 
                 if (death) {
