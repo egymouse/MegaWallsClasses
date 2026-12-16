@@ -72,7 +72,14 @@ public enum ClassEnum {
     SKY_MESSENGER(2014, new SkyMessengerClass()),
 
 
-    TRANSFORMATION_MASTER(2036, new TransformationMasterClass());
+    TRANSFORMATION_MASTER(2036, new TransformationMasterClass()),
+
+
+
+    PHOTOGRAPHER(3001, new PhotographerClass()),
+
+
+    TF(3077, new TransfigurationMasterClass());
 
 
 //    static {  //todo 研究为什么不能这样

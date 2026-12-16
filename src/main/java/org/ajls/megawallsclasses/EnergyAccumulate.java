@@ -60,6 +60,7 @@ public class EnergyAccumulate {
 
     //attack others
     public static void attackEnergyAccumulate(Player damager) {
+        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(damager);
         switch (ScoreboardsAndTeams.getScore(damager, "class")) {
             case 1:
                 addEnergy(damager, 12);
@@ -144,6 +145,10 @@ public class EnergyAccumulate {
                 SpiderEnergy.increment(damager, 2, 1, 20);
                 break;
         }
+
+        if (classEnum == ClassEnum.PHOTOGRAPHER) {
+            addEnergy(damager, 10);
+        }
         testSkillReady(damager); //todo 代码设计太屎山了 全部改成addEnergy什么的，最好直接interface 直接用最爽了，implement的override好还是直接对Enum使用hashmap好呢？
     }
 
@@ -159,6 +164,7 @@ public class EnergyAccumulate {
     // shoot others
     public static void shootEnergyAccumulate(Player damager) {
         UUID damagerUUID = damager.getUniqueId();
+        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(damager);
         switch (ScoreboardsAndTeams.getScore(damager, "class")) {
             case 1:
                 MegaWallsClasses.addScore(damager, "energy", 15);
@@ -246,6 +252,11 @@ public class EnergyAccumulate {
                 SpiderEnergy.increment(damager, 2, 1, 20);
                 break;
         }
+
+        if (classEnum == ClassEnum.PHOTOGRAPHER) {
+            addEnergy(damager, 10);
+        }
+
         testSkillReady(damager);
     }
 

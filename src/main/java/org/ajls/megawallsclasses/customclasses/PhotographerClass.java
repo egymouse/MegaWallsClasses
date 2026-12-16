@@ -1,0 +1,105 @@
+package org.ajls.megawallsclasses.customclasses;
+
+import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.EnergyAccumulate;
+import org.ajls.megawallsclasses.MegaWallsClasses;
+import org.ajls.megawallsclasses.MyListener;
+import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.bukkit.Bukkit;
+import org.bukkit.Color;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Husk;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Skeleton;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitScheduler;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
+
+public class PhotographerClass extends AbstractCustomClass{
+
+    public static HashMap<UUID, UUID> husk_player = new HashMap<>();
+
+//    @Override
+//    public ItemStack creatClassHelmet() {
+//        ItemStack helmet = ClassItemFactory.classItem(Material.GOLDEN_HELMET);
+//        helmet.addEnchantment(Enchantment.PROTECTION, 2);
+//        return helmet;
+//    }
+
+    @Override
+    public ItemStack createClassSword() {
+        ItemStack classSword = ClassItemFactory.classSword(Material.IRON_SWORD);
+        classSword.addEnchantment(Enchantment.SHARPNESS, 1);
+        return classSword;
+    }
+
+
+    @Override
+    public ItemStack creatClassChestplate() {
+        ItemStack chestplate = ClassItemFactory.classItem(Material.LEATHER_CHESTPLATE);
+        ItemStackU.setLeatherArmorColor(chestplate, Color.BLUE);
+        chestplate.addEnchantment(Enchantment.PROTECTION, 2);
+        return chestplate;
+    }
+
+
+    @Override
+    public ItemStack creatClassLeggings() {
+        ItemStack leggings = ClassItemFactory.classItem(Material.LEATHER_LEGGINGS);
+        ItemStackU.setLeatherArmorColor(leggings, Color.BLUE);
+        leggings.addEnchantment(Enchantment.PROTECTION, 2);
+        return leggings;
+    }
+
+    @Override
+    public ItemStack creatClassBoots() {
+        ItemStack boots = ClassItemFactory.classItem(Material.LEATHER_BOOTS);
+        ItemStackU.setLeatherArmorColor(boots, Color.BLUE);
+        boots.addEnchantment(Enchantment.PROTECTION, 2);
+        return boots;
+
+    }
+
+    @Override
+    public boolean activeSkill(Player player) {
+        ArrayList<Player> enemies = MyListener.getNearbyPlayers(player, 5, 1);
+        if (enemies.size() != 0) {
+            Player enemy = enemies.get(0);
+            Skeleton husk = (Skeleton) enemy.getWorld().spawn(enemy.getLocation(), Skeleton.class);
+            husk.setAggressive(false);
+            husk.setAI(false);
+            husk.setMaxHealth(enemy.getMaxHealth());
+            husk.setHealth(enemy.getHealth());
+            Bukkit.broadcastMessage(husk.getHealth() + "");
+            husk.setGravity(false);
+            husk.setCustomName(enemy.getDisplayName());
+            husk.setCustomNameVisible(true);
+            husk.getEquipment().setHelmet(enemy.getEquipment().getHelmet());
+            husk.getEquipment().setChestplate(enemy.getEquipment().getChestplate());
+            husk.getEquipment().setLeggings(enemy.getEquipment().getLeggings());
+            husk.getEquipment().setBoots(enemy.getEquipment().getBoots());
+            husk_player.put(husk.getUniqueId(), player.getUniqueId());
+            EnergyAccumulate.addEnergy(player, -100);
+
+            Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
+                double huskHealth = husk.getHealth();
+                Bukkit.broadcastMessage(huskHealth + "");
+                if (huskHealth < enemy.getHealth()) {
+                    enemy.setHealth((huskHealth + enemy.getHealth()) /2);
+                }
+                husk.remove();
+            }, 100);
+            return true;
+        }
+        return false;
+
+    }
+
+
+}

@@ -2514,6 +2514,13 @@ public class MyListener implements Listener {
                 task.cancel();
             }
         }
+        else if (PhotographerClass.husk_player.containsKey(entity.getUniqueId())) {
+            UUID enemyUUID = PhotographerClass.husk_player.get(entity.getUniqueId());
+            Player enemy = Bukkit.getPlayer(enemyUUID);
+            if (enemy != null) {
+                playerDeathEvent(enemy);
+            }
+        }
         else if (wither_team.containsKey(entityUUID)) {
             String teamName = wither_team.remove(entityUUID);
             witherDeadTeams.add(teamName);
@@ -2759,6 +2766,9 @@ public class MyListener implements Listener {
                         addEnergy(warden, 3);  //1 //5
 
 //                        player.sendMessage("The sculk sensor has detected you!");
+                        if (!player.hasPotionEffect(PotionEffectType.GLOWING)) {
+                            player.sendMessage(ChatColor.RED + "!!行踪暴露!!");
+                        }
                         player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 60, 0, false, false));
                     }
                 }
