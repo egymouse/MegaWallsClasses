@@ -10,13 +10,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Husk;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Skeleton;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitScheduler;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,7 +22,7 @@ import java.util.UUID;
 
 public class PhotographerClass extends AbstractCustomClass{
 
-    public static HashMap<UUID, UUID> husk_player = new HashMap<>();
+    public static HashMap<UUID, PhotographInfo> husk_photo = new HashMap<>();
 
 //    @Override
 //    public ItemStack creatClassHelmet() {
@@ -87,7 +85,7 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.getEquipment().setBoots(enemy.getEquipment().getBoots());
             husk.getEquipment().setItemInMainHand(enemy.getEquipment().getItemInMainHand());
             husk.getEquipment().setItemInOffHand(enemy.getEquipment().getItemInOffHand());
-            husk_player.put(husk.getUniqueId(), enemy.getUniqueId());
+            husk_photo.put(husk.getUniqueId(), new PhotographInfo(enemy.getUniqueId(), player.getUniqueId()));
             EnergyAccumulate.addEnergy(player, -100);
             PassiveSkills.null_hide_armor(player);
             player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 0, false, false));
@@ -101,6 +99,7 @@ public class PhotographerClass extends AbstractCustomClass{
                     MyListener.addHealth(enemy, player, (huskHealth - enemy.getHealth()) /2);
                 }
                 husk.remove();
+                husk_photo.remove(husk.getUniqueId());
 
                 PassiveSkills.refreshEquipmentPacket(player);
             }, 100);
@@ -108,6 +107,32 @@ public class PhotographerClass extends AbstractCustomClass{
         }
         return false;
 
+    }
+
+
+    public static class PhotographInfo {
+        public UUID getVictimUUID() {
+            return victimUUID;
+        }
+
+        public void setVictimUUID(UUID victimUUID) {
+            this.victimUUID = victimUUID;
+        }
+
+        public UUID getJosephUUID() {
+            return josephUUID;
+        }
+
+        public void setJosephUUID(UUID josephUUID) {
+            this.josephUUID = josephUUID;
+        }
+
+        UUID josephUUID;
+        UUID victimUUID;
+        PhotographInfo(UUID victim, UUID joseph) {
+            this.josephUUID = joseph;
+            this.victimUUID = victim;
+        }
     }
 
 

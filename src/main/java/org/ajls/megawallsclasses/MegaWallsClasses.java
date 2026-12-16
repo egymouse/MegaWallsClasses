@@ -150,6 +150,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 秒切导致药吞剑
     //todo 鼹鼠太扎啤了 给铁剑
     //todo 加入fk
+    //todo 凋零骑士卡崩
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //

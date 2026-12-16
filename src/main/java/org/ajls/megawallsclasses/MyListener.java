@@ -2514,12 +2514,20 @@ public class MyListener implements Listener {
                 task.cancel();
             }
         }
-        else if (PhotographerClass.husk_player.containsKey(entity.getUniqueId())) {
-            UUID enemyUUID = PhotographerClass.husk_player.get(entity.getUniqueId());
+        else if (PhotographerClass.husk_photo.containsKey(entity.getUniqueId())) {
+            PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(entity.getUniqueId());
+            UUID enemyUUID = photographInfo.getVictimUUID();
+            UUID josephUUID = photographInfo.getJosephUUID();
             Player enemy = Bukkit.getPlayer(enemyUUID);
             if (enemy != null) {
                 enemy.teleport(entity.getLocation());
-                playerDeathEvent(enemy);  //todo 算玩家的击杀和伤害
+                addHealth(enemy, Bukkit.getPlayer(josephUUID), -114514);
+            }
+            Player joseph = Bukkit.getPlayer(josephUUID);
+            Cooldown.player_activeSkillCooldown.remove(josephUUID);
+
+            if (joseph != null) {
+
             }
         }
         else if (wither_team.containsKey(entityUUID)) {
