@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class PlayerDropItemListener implements Listener {
     @EventHandler
-    public void onPlayerDropItem(PlayerDropItemEvent event) {
+    public void onPlayerDropItem(PlayerDropItemEvent event) { //todo 如果扔盔甲栏，或者空手扔背包东西会出现神秘bug(好像是关掉背包按q扔掉一样)
         Item item = event.getItemDrop();
         ItemStack itemStack = item.getItemStack();
         Player player = event.getPlayer();

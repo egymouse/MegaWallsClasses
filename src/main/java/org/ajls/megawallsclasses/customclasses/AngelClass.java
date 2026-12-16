@@ -5,13 +5,17 @@ import org.ajls.lib.advanced.hashMap.HaxhMapTimes;
 import org.ajls.lib.collections.HashBiSetMultimap;
 import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
+import java.util.HashMap;
 import java.util.UUID;
 
 public class AngelClass extends AbstractCustomClass{
@@ -20,6 +24,8 @@ public class AngelClass extends AbstractCustomClass{
 //    public static TimestampMap<UUID> divineInterventionReady = new TimestampMap<>();
     public static TimestampMap<UUID> divineInterventionActivated = new TimestampMap<>();
     public static TimestampMap<UUID> divineInterventionCooldown = new TimestampMap<>();
+
+    public static HashMap<UUID, DisciplineInfo> disciplineInfoHashMap = new HashMap<UUID, DisciplineInfo>();
     //todo lib加一个victim, damager, times的map（map嵌套map)
 
 
@@ -40,6 +46,15 @@ public class AngelClass extends AbstractCustomClass{
     }
 
     @Override
+    public void initializePermanentPotionEffects(Player player) {
+        if (!Cooldown.player_passiveSkill1Cooldown.containsKey(player.getUniqueId())) {
+            Cooldown.player_passiveSkill1Cooldown.put(player.getUniqueId(), 60*20);
+        }
+
+        divineInterventionCooldown.remove(player.getUniqueId());
+    }
+
+    @Override
     public ItemStack getClassSelectionItemStack() {
         ItemStack itemStack = new ItemStack(Material.LIGHT_WEIGHTED_PRESSURE_PLATE, 1);
         ItemStackU.setDisplayName(itemStack, "天使");
@@ -52,7 +67,63 @@ public class AngelClass extends AbstractCustomClass{
     }
 
 
-    public static void addDiscipline(Player angel, Player enemy) {
+    public static void tryAddDiscipline(Player angel, Player enemy) {
+        if (Cooldown.player_passiveSkill2Cooldown.containsKey(angel.getUniqueId())) {return;}
+        UUID angelUUID = angel.getUniqueId();
+        UUID enemyUUID = enemy.getUniqueId();
+        DisciplineInfo disciplineInfo;
+         if (disciplineInfoHashMap.containsKey(angelUUID)) {
+            disciplineInfo = disciplineInfoHashMap.get(angelUUID);
+            if (disciplineInfo.getDamagerUUID() != enemyUUID) {
+                disciplineInfo.setDamagerUUID(enemyUUID);
+                disciplineInfo.setTimes(1);
+            }
+            else {
+                int times = disciplineInfo.getTimes();
+                if (times >= 3) {
+                    disciplineInfoHashMap.remove(angelUUID);
+                    Cooldown.player_passiveSkill2Cooldown.put(angelUUID, 10*20);
+                    angel.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 4*20, 0, true, true));
+                    angel.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 4*20, 1, true, true));
+                    angel.sendMessage("惩戒");
+                }
+                else {
+                    disciplineInfo.setTimes(times+1);
+                }
+            }
+        }
+        else {
+            disciplineInfo = new DisciplineInfo(enemyUUID, 1);
+            disciplineInfoHashMap.put(angelUUID, disciplineInfo);
+        }
+    }
+
+
+    public static class DisciplineInfo {
+        public int getTimes() {
+            return times;
+        }
+
+        public void setTimes(int times) {
+            this.times = times;
+        }
+
+        public UUID getDamagerUUID() {
+            return damagerUUID;
+        }
+
+        public void setDamagerUUID(UUID damagerUUID) {
+            this.damagerUUID = damagerUUID;
+        }
+
+        UUID damagerUUID;
+        int times;
+        DisciplineInfo(UUID damagerUUID, int times) {
+            this.damagerUUID = damagerUUID;
+            this.times = times;
+        }
+
+
 
     }
 }

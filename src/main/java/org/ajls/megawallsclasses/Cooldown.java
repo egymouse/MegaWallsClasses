@@ -4,11 +4,9 @@ import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.customclasses.CaveSpiderClass;
-import org.ajls.megawallsclasses.customclasses.GhostRiderClass;
-import org.ajls.megawallsclasses.customclasses.WardenClass;
-import org.ajls.megawallsclasses.customclasses.WitherKnightClass;
+import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -91,6 +89,11 @@ public class Cooldown {
 //                                    PassiveSkills.null_passive_skill_1(player);
 //                                }
                                 break;
+                        }
+                        if (classEnum == ClassEnum.ANGEL) {
+                            MyListener.addHealth(player, 4);
+                            player.sendMessage(ChatColor.YELLOW + "光环治疗4hp");
+                            Cooldown.player_passiveSkill1Cooldown.put(uuid, 60*20);
                         }
                     }
                     else if (index == 1) { //passive 2
@@ -228,7 +231,9 @@ public class Cooldown {
                 p2c = ChatColor.BLUE + " 飞掠";
                 break;
             case 306:
-                p2c = ChatColor.WHITE + "惩戒";
+                a1c = ChatColor.GOLD + "神圣干预";
+                p1c = ChatColor.YELLOW + " 光环";
+                p2c = ChatColor.WHITE + " 惩戒";
                 break;
         }
         String finalP1c = p1c;
@@ -298,6 +303,11 @@ public class Cooldown {
                         }
                         break;
                     case 306:
+//                        a11 = getAngelDisciplineAmount(player);
+                        a11 = getCooldownTime(player, AngelClass.divineInterventionCooldown, true, ChatColor.RED, false, false);
+                        p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
+                        p21 = getAngelDisciplineAmount(player);
+                        p22 = getCooldownTime(player, player_passiveSkill2Cooldown);
 
                         break;
                 }
@@ -326,10 +336,7 @@ public class Cooldown {
     }
 
 
-    //todo 改更customize一点，比如传入default color 和lowtimcolor，如果都传一样的就是Forced
-    //forced就是是否要覆盖和lowtimcolor的黄色
-    public static String getCooldownTime(Player player, HashMap<UUID, Integer> player_cooldown, boolean tick_or_cross, ChatColor defaultColor, boolean isActive, boolean isDefaultColorForced) {
-        UUID uuid = player.getUniqueId();
+    public static String getCooldownTime(Player player, int cooldown, boolean tick_or_cross, ChatColor defaultColor, boolean isActive, boolean isDefaultColorForced) {
         String p1n;
         if (isActive) {
             tick_or_cross = EnergyAccumulate.isFullEnergy(player);
@@ -341,8 +348,7 @@ public class Cooldown {
             p1n = ChatColor.RED + " ✘";
         }
 //        String
-        if (player_cooldown.containsKey(uuid)) {
-            int cooldown = player_cooldown.get(uuid);
+        if (cooldown != 0) {
             double cooldownShow = ((double) cooldown / 20);
             if (cooldownShow >= 1) {
                 cooldownShow = (int) Math.ceil(cooldownShow);
@@ -359,6 +365,17 @@ public class Cooldown {
             }
         }
         return p1n;
+
+    }
+    //todo 改更customize一点，比如传入default color 和lowtimcolor，如果都传一样的就是Forced
+    //forced就是是否要覆盖和lowtimcolor的黄色
+    public static String getCooldownTime(Player player, HashMap<UUID, Integer> player_cooldown, boolean tick_or_cross, ChatColor defaultColor, boolean isActive, boolean isDefaultColorForced) {
+        UUID uuid = player.getUniqueId();
+        int cooldown = 0;
+        if (player_cooldown.containsKey(uuid)) {
+            cooldown = player_cooldown.get(uuid);
+        }
+        return getCooldownTime(player, cooldown, tick_or_cross, defaultColor, isActive, isDefaultColorForced);
     }
 
     public static String getCooldownTime(Player player, HashMap<UUID, Integer> player_cooldown) {
@@ -369,27 +386,54 @@ public class Cooldown {
         return getCooldownTime(player, player_cooldown, tick_or_cross, defaultColor, isActive, false);
     }
 
-//    public static String getCooldownTime(Player player, HashMap<UUID, Integer> player_cooldown) {
-//        return getCooldownTime(player, player_cooldown, true, RED);
-//    }
+
+    public static String getCooldownTime(Player player, TimestampMap<UUID> timestampMap, boolean tick_or_cross, ChatColor defaultColor, boolean isActive, boolean isDefaultColorForced) {
+        int cooldown = 0;
+        UUID uuid = player.getUniqueId();
+        if (timestampMap.containsKey(uuid)) {
+            cooldown = timestampMap.getTimestamp(uuid) - Bukkit.getCurrentTick();
+        }
+        return getCooldownTime(player, cooldown, tick_or_cross, defaultColor, isActive, isDefaultColorForced);
+    }
+
+
+    public static String getCooldownAmount(int cooldown, int cap, int ready) {
+        String p1n = ChatColor.GREEN + " ✔";
+        if (cooldown != ready) {
+            p1n = " " + ChatColor.GRAY + String.valueOf(cooldown) + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + cap;
+        }
+        return p1n;
+    }
 
     public static String getCooldownAmount(Player player, HashMap<UUID, Integer> player_cooldown, int cap, int ready) {
         UUID uuid = player.getUniqueId();
-        String p1n = ChatColor.GREEN + " ✔";
+
         int amount = 0;
         if (player_cooldown.containsKey(uuid)) {
             amount = player_cooldown.get(uuid);
         }
-        if (amount != ready) {
-            p1n = " " + ChatColor.GRAY + String.valueOf(amount) + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + cap;
-        }
-        return p1n;
+        return getCooldownAmount(amount, cap, ready);
     }
     public static String getCooldownAmount(Player player, HashMap<UUID, Integer> player_cooldown, int cap) {
         return getCooldownAmount(player, player_cooldown, cap, cap-1);
     }
 
+
     public static String getCooldownAmount(Player player, HashMapInteger<UUID> player_cooldown) {
         return getCooldownAmount(player, player_cooldown, player_cooldown.getUpperBound() + 1);
     }
+
+    public static String getAngelDisciplineAmount(Player player) {
+        UUID playerUUID = player.getUniqueId();
+        if (!AngelClass.disciplineInfoHashMap.containsKey(playerUUID)) {
+            return getCooldownAmount(0, 4, 3);
+        }
+        else {
+            return getCooldownAmount(AngelClass.disciplineInfoHashMap.get(playerUUID).getTimes(), 4, 3);
+        }
+
+    }
+
+
+
 }

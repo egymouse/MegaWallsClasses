@@ -53,22 +53,28 @@ public class CustomEventsOld {
         Location bodyLocation = eyeLocation.clone().add(location).multiply(0.5);
         World world = player.getWorld();
 
-        registerPlayerDeath(player);
-        KillsManager.resetKills(player);
-        Rating.loser_winnerMap.settle(player);
+
         ArrayList<UUID> damagerUUIDs = KillsManager.player_damagers.get(playerUUID);
         if (damagerUUIDs != null) {
             for (UUID damagerUUID : damagerUUIDs) {
+                Player damager = Bukkit.getPlayer(damagerUUID);
                 if (AngelClass.divineInterventionActivated.containsKey(damagerUUID)) {
                     AngelClass.divineInterventionActivated.remove(damagerUUID);
-                    Player damager = Bukkit.getPlayer(damagerUUID);
+
                     if (damager != null) {
                         damager.setHealth(12);
                         damager.setInvulnerable(false);
+                        damager.sendMessage(ChatColor.GOLD + "回光返照");
                     }
                 }
             }
         }
+
+
+        registerPlayerDeath(player);
+        KillsManager.resetKills(player);
+        Rating.loser_winnerMap.settle(player);
+
 
 
         player.setGameMode(GameMode.SPECTATOR);

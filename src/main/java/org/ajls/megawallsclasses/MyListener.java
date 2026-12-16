@@ -112,7 +112,7 @@ public class MyListener implements Listener {
     ArrayList<UUID> attacked = new ArrayList<>(); // player attacked by others and invincible
     HashMap<UUID, Location> player_deathLocation = new HashMap<>();
     public static HashMap<UUID, BukkitTask> player_activeSkillReady = new HashMap<>();
-
+    public static HashSet<UUID> firstPlayedSinceServerStart = new HashSet<>();
     public static final double KNOCKBACK_DAMAGE = 0;
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) throws InvalidMidiDataException, IOException {  //todo 溺尸王扣血 有鱿鱼药怎么算
@@ -133,7 +133,7 @@ public class MyListener implements Listener {
             //todo 这样不行 本来伤害吸收就靠药水效果来决定最大值的
             //todo 但是天空使者不用给金心了 因为不会炸到自己 后面改成特判天空使者炸到自己 给金心增加技巧性
             player.setMaxHealth(40);
-            player.getInventory().setItem(0, new ItemStack(Material.CLOCK));
+            player.getInventory().addItem(new ItemStack(Material.CLOCK));
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, -1, 0, false, false));  //Integer.MAX_VALUE
             player.setGameMode(GameMode.SURVIVAL);  //adventure
 //            Configuration configuration = plugin.getConfig();
@@ -181,6 +181,9 @@ public class MyListener implements Listener {
         Objective objective = scoreboardManager.getMainScoreboard().getObjective("class");
         if (!objective.getScore(playerName).isScoreSet()) {
             setScore(player, "class", 1);
+        }
+        if (firstPlayedSinceServerStart.add(uuid)) {
+            ClassEnum.getClassEnumByPlayer(player).customClass.initializePermanentPotionEffects(player);
         }
         if (!player_finalKills.containsKey(player.getUniqueId())) {
             player_finalKills.put(player.getUniqueId(), 0);
@@ -1175,6 +1178,10 @@ public class MyListener implements Listener {
                                     shaman_passive_skill_2_increase(damager, victim);
                                     break;
                             }
+
+                            if (victimClassEnum == ClassEnum.ANGEL) {
+                                AngelClass.tryAddDiscipline(victim, damager);
+                            }
                         }
                     }
 
@@ -1797,17 +1804,18 @@ public class MyListener implements Listener {
                         }
                         else {
                             if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
+                                player.sendMessage(ChatColor.RED + "搏命挣扎");
                                 AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
                                 AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedRunnableIntHeapNodeRunnable<UUID>() {
                                     @Override
                                     public void run(KeyedRunnableIntHeapNode<UUID> node) {
-                                        player.setInvisible(false);
+                                        player.setInvulnerable(false);
                                         playerDeathEvent(player);
                                     }
                                 });
                                 death = false;
                                 event.setCancelled(true);
-                                player.setInvisible(true);
+                                player.setInvulnerable(true);
                             }
                         }
 
