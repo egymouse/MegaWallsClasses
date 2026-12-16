@@ -2518,7 +2518,8 @@ public class MyListener implements Listener {
             UUID enemyUUID = PhotographerClass.husk_player.get(entity.getUniqueId());
             Player enemy = Bukkit.getPlayer(enemyUUID);
             if (enemy != null) {
-                playerDeathEvent(enemy);
+                enemy.teleport(entity.getLocation());
+                playerDeathEvent(enemy);  //todo 算玩家的击杀和伤害
             }
         }
         else if (wither_team.containsKey(entityUUID)) {

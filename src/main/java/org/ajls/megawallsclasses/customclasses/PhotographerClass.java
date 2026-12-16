@@ -4,6 +4,7 @@ import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.EnergyAccumulate;
 import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.MyListener;
+import org.ajls.megawallsclasses.PassiveSkills;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -76,7 +77,7 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.setAI(false);
             husk.setMaxHealth(enemy.getMaxHealth());
             husk.setHealth(enemy.getHealth());
-            Bukkit.broadcastMessage(husk.getHealth() + "");
+//            Bukkit.broadcastMessage(husk.getHealth() + "");
             husk.setGravity(false);
             husk.setCustomName(enemy.getDisplayName());
             husk.setCustomNameVisible(true);
@@ -84,16 +85,24 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.getEquipment().setChestplate(enemy.getEquipment().getChestplate());
             husk.getEquipment().setLeggings(enemy.getEquipment().getLeggings());
             husk.getEquipment().setBoots(enemy.getEquipment().getBoots());
-            husk_player.put(husk.getUniqueId(), player.getUniqueId());
+            husk.getEquipment().setItemInMainHand(enemy.getEquipment().getItemInMainHand());
+            husk.getEquipment().setItemInOffHand(enemy.getEquipment().getItemInOffHand());
+            husk_player.put(husk.getUniqueId(), enemy.getUniqueId());
             EnergyAccumulate.addEnergy(player, -100);
+            PassiveSkills.null_hide_armor(player);
+            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 0, false, false));
 
             Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
                 double huskHealth = husk.getHealth();
-                Bukkit.broadcastMessage(huskHealth + "");
+//                Bukkit.broadcastMessage(huskHealth + "");
                 if (huskHealth < enemy.getHealth()) {
-                    enemy.setHealth((huskHealth + enemy.getHealth()) /2);
+//                    enemy.setHealth((huskHealth + enemy.getHealth()) /2);
+                    enemy.damage(MyListener.KNOCKBACK_DAMAGE, player);
+                    MyListener.addHealth(enemy, player, (huskHealth - enemy.getHealth()) /2);
                 }
                 husk.remove();
+
+                PassiveSkills.refreshEquipmentPacket(player);
             }, 100);
             return true;
         }

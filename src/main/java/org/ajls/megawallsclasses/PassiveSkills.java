@@ -108,7 +108,7 @@ public class PassiveSkills {
         //todo 解决玩家头顶自定义名称的问题
     }
 
-    static void null_hide_armor(Player damager) {
+    public static void null_hide_armor(Player damager) {
         nullInvisibilityPlayers.add(damager.getUniqueId());
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online != damager) {
