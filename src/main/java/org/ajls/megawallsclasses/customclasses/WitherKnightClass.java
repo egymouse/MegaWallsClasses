@@ -32,7 +32,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
     public static TimestampMap<UUID> wkt_bloodsuck_cooldown = new TimestampMap<>();
 
-    public static NestedMap<UUID, UUID, WitherTouchInfoNode> witherTouchVictim_wkt_timestampMap = new NestedMap<>();
+    public static NestedMap<UUID, UUID, WitherTouchMergedLibTask> witherTouchVictim_wkt_task = new NestedMap<>();
 //    public static HashSetMultimap<UUID, WitherTouchInfo>  witherKnight_witherTouchInfo = new HashSetMultimap<>();
     public static double DEATH = 11.4514;
     @Override
@@ -257,8 +257,8 @@ public class WitherKnightClass extends AbstractCustomClass{
     public static void applyWitherTouch(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        WitherTouchInfoNode witherTouchInfoNode = new WitherTouchInfoNode(victimUUID, damagerUUID, getWitherTouchTimestamp());
-        WitherKnightClass.witherTouchVictim_wkt_timestampMap.put(victimUUID, damagerUUID, witherTouchInfoNode);
+        WitherTouchMergedLibTask witherTouchInfoNode = new WitherTouchMergedLibTask(victimUUID, damagerUUID, getWitherTouchTimestamp());
+        WitherKnightClass.witherTouchVictim_wkt_task.put(victimUUID, damagerUUID, witherTouchInfoNode);
         LibScheduler.registerTask(witherTouchInfoNode);
     }
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
@@ -279,7 +279,7 @@ public class WitherKnightClass extends AbstractCustomClass{
     public static void tryKill(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        if (witherTouchVictim_wkt_timestampMap.containsKey(victimUUID, damagerUUID)) {
+        if (witherTouchVictim_wkt_task.containsKey(victimUUID, damagerUUID)) {
             if (victim.getHealth() < victim.getMaxHealth()*0.2) {
                 MyListener.addHealth(victim, damager, -114514);
                 MyListener.addHealth(damager, 2);
@@ -291,11 +291,11 @@ public class WitherKnightClass extends AbstractCustomClass{
         }
     }
 
-    public static class WitherTouchInfoNode extends MergedLibTask {
+    public static class WitherTouchMergedLibTask extends MergedLibTask {
         public UUID wktUUID;
         public UUID victimUUID;
 
-        public WitherTouchInfoNode(UUID victimUUID, UUID wktUUID, int timestamp) {
+        public WitherTouchMergedLibTask(UUID victimUUID, UUID wktUUID, int timestamp) {
             this.wktUUID = wktUUID;
             this.victimUUID = victimUUID;
             this.setInt(timestamp);
@@ -305,8 +305,8 @@ public class WitherKnightClass extends AbstractCustomClass{
         @Override
         public void run() {
             LibScheduler.unregisterTask(this);
-            witherTouchVictim_wkt_timestampMap.remove(victimUUID, wktUUID);
-            if (!witherTouchVictim_wkt_timestampMap.containsKey(victimUUID)) {
+            witherTouchVictim_wkt_task.remove(victimUUID, wktUUID);
+            if (!witherTouchVictim_wkt_task.containsKey(victimUUID)) {
                 Player victim = Bukkit.getPlayer(victimUUID);
                 if (victim != null) {
                     victim.removePotionEffect(PotionEffectType.GLOWING);

@@ -424,7 +424,7 @@ public final class MegaWallsClasses extends JavaPlugin {
 
 
                 ////todo加上player health change event
-                if (WitherKnightClass.witherTouchVictim_wkt_timestampMap.containsKey(playerUUID)) {
+                if (WitherKnightClass.witherTouchVictim_wkt_task.containsKey(playerUUID)) {
                     if (player.getHealth() < player.getMaxHealth()*0.2) {
                         player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, -1, 0, false, false));
                     }
