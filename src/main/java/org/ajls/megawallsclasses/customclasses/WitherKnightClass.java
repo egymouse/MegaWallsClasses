@@ -9,7 +9,7 @@ import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.NestedMap;
 import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.scheduler.LibScheduler;
-import org.ajls.lib.scheduler.LibTask;
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
@@ -23,7 +23,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.UUID;
 
 public class WitherKnightClass extends AbstractCustomClass{
@@ -42,11 +41,6 @@ public class WitherKnightClass extends AbstractCustomClass{
         return classSword;
     }
 
-//    @Override
-//    public ItemStack creatClassChestplate() {
-//        ItemStack chestplate = InitializeClass.getClassItem(Material.DIAMOND_CHESTPLATE);
-//        return chestplate;
-//    }
 
     @Override
     public ItemStack creatClassHelmet() {
@@ -297,37 +291,20 @@ public class WitherKnightClass extends AbstractCustomClass{
         }
     }
 
-    public static class WitherTouchInfoNode implements LibTask {
+    public static class WitherTouchInfoNode extends MergedLibTask {
         public UUID wktUUID;
         public UUID victimUUID;
-        public int timestamp;
 
         public WitherTouchInfoNode(UUID victimUUID, UUID wktUUID, int timestamp) {
             this.wktUUID = wktUUID;
             this.victimUUID = victimUUID;
-            this.timestamp = timestamp;
+            this.setInt(timestamp);
         }
 
-        @Override
-        public boolean equals(Object info) {
-            if (info == null) return false;
-            if (!(info instanceof  WitherTouchInfoNode)) return false;
-            WitherTouchInfoNode that = (WitherTouchInfoNode) info;
-            return wktUUID.equals(that.wktUUID) && victimUUID.equals(that.victimUUID) && timestamp == that.timestamp;
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(wktUUID, victimUUID, timestamp);
-        }
-
-        @Override
-        public int getTimestamp() {
-            return timestamp;
-        }
 
         @Override
         public void run() {
+            LibScheduler.unregisterTask(this);
             witherTouchVictim_wkt_timestampMap.remove(victimUUID, wktUUID);
             if (!witherTouchVictim_wkt_timestampMap.containsKey(victimUUID)) {
                 Player victim = Bukkit.getPlayer(victimUUID);

@@ -5,6 +5,7 @@ import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashManyToOneMap;
 import org.ajls.lib.queue.KeyedRunnableIntHeapNode;
 import org.ajls.lib.queue.KeyedRunnableIntHeapNodeRunnable;
+import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
@@ -1806,9 +1807,9 @@ public class MyListener implements Listener {
                             if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
                                 player.sendMessage(ChatColor.RED + "搏命挣扎");
                                 AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
-                                AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedRunnableIntHeapNodeRunnable<UUID>() {
+                                AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedMergedLibTask<>() {
                                     @Override
-                                    public void run(KeyedRunnableIntHeapNode<UUID> node) {
+                                    public void run() {
                                         player.setInvulnerable(false);
                                         playerDeathEvent(player);
                                     }
