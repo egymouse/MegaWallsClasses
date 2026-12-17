@@ -58,13 +58,21 @@ public class ActiveSkills {
         nearby = herobrineGetNearbyPlayers(player, 5, 1);
 //                player.sendMessage("test");
         if (!nearby.isEmpty()) {
+            boolean strength = player.hasPotionEffect(PotionEffectType.STRENGTH);
             for (int i = 0; i < nearby.size(); i++) {
                 Player player1 = nearby.get(i);
                 if (!player1.equals(player)) {
 //                    player1.damage(0.0000000000000000000000000000000000000000000007006492321625, player);
                     player1.damage(-1, player);
-                    addHealth(player1, -5);
-                    player1.sendMessage(ChatColor.RED + "!天谴! " + ChatColor.RED + "HP " + ChatColor.YELLOW + "-5");
+                    if (!strength) {
+                        addHealth(player1, -5);
+                        player1.sendMessage(ChatColor.RED + "!天谴! " + ChatColor.RED + "HP " + ChatColor.YELLOW + "-5");
+                    }
+                    else {
+                        addHealth(player1, -0);
+                        player1.sendMessage(ChatColor.DARK_RED + "!挽留天谴! " + ChatColor.RED + "HP " + ChatColor.YELLOW + "-10");
+                    }
+
 //                        player1.playSound(player1, Sound.ENTITY_ZOMBIE_HURT, 1, 1);
                     player1.getWorld().strikeLightningEffect(player1.getLocation());
                 }
