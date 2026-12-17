@@ -1328,35 +1328,6 @@ public class MyListener implements Listener {
                     addHealth(victim, -6);
                     attackedEnergyAccumulate(victim);
                     victim.sendMessage(ChatColor.RED + "!爆炸箭! " + ChatColor.RED + "HP " + ChatColor.YELLOW + "-6");
-
-//                        switch (MegaWallsClasses.getScore(victim, "class")) {
-//                            case 1:
-//                                MegaWallsClasses.addScore(victim, "energy", 1);
-//                                break;
-//                            case 5:
-//                                for (Player online : Bukkit.getOnlinePlayers()) {
-////                                online.showPlayer(victim);
-//                                    ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();
-//                                    PacketContainer hide_armor_packet = protocolManager.createPacket(PacketType.Play.Server.ENTITY_EQUIPMENT);
-//                                    hide_armor_packet.getIntegers().write(0, victim.getEntityId());
-//                                    List<Pair<EnumWrappers.ItemSlot, ItemStack>> list = new ArrayList<>();
-//                                    list.add(new Pair<>(EnumWrappers.ItemSlot.HEAD, victim.getInventory().getHelmet()));
-//                                    list.add(new Pair<>(EnumWrappers.ItemSlot.CHEST, victim.getInventory().getChestplate()));
-//                                    list.add(new Pair<>(EnumWrappers.ItemSlot.LEGS, victim.getInventory().getLeggings()));
-//                                    list.add(new Pair<>(EnumWrappers.ItemSlot.FEET, victim.getInventory().getBoots()));
-//                                    list.add(new Pair<>(EnumWrappers.ItemSlot.MAINHAND, victim.getInventory().getItemInMainHand()));
-//                                    hide_armor_packet.getSlotStackPairLists().write(0, list);
-//                                    try {
-//                                        protocolManager.sendServerPacket(online, hide_armor_packet);
-//                                    } catch (InvocationTargetException e) {
-//                                        throw new RuntimeException(e);
-//                                    }
-//                                }
-//                                break;
-
-//                        }
-//                        testSkillReady(victim);
-//                    }
                 }
             }
             else if (event.getDamager() instanceof Skeleton) {
@@ -1412,12 +1383,6 @@ public class MyListener implements Listener {
 
                     shootEnergyAccumulate(damager); //todo a 30 energy bonus if hit a victim and with the 20 by energy accumulate, the total is 50，但是我没在event看到什么attackEnergyAccumulate的代码 ，好吧发现了就在这里这一行
                 }
-//                if (trident_drownking.containsKey(tridentUUID)) {
-////                    UUID damagerUUID = trident_drownking.get(tridentUUID);
-//                    Player damager = (Player) trident.getShooter(); //getPlayer(victimUUID);
-//
-//
-//                }
 
             }
             else if (damagerEntity instanceof EnderCrystal) {
@@ -1473,6 +1438,8 @@ public class MyListener implements Listener {
     }
 
 
+    public static HashSet<EntityDamageEvent.DamageCause> damageCauses;
+
     @EventHandler
     /*
     dread lord wither skull
@@ -1480,9 +1447,16 @@ public class MyListener implements Listener {
      */
     //todo 为什么不检查cancelled和0.1的kb伤害?迟早把这个移到上面的那里，最好是听ai的建议预处理然后交给职业自己操作
     public void onEntityDamagedByEntity(EntityDamageByEntityEvent event) {
+        EntityDamageEvent.DamageCause damageCause = event.getCause();
+        if (damageCauses.add(damageCause)) {
+            Bukkit.broadcastMessage(damageCause.toString() + " type:" +
+                    event.getDamageSource().getDamageType() + " dir:" +
+                    event.getDamageSource().getDirectEntity() + " causer" +
+                    event.getDamageSource().getCausingEntity());
+        }
 //        Bukkit.broadcastMessage("damage");
         Entity entity = event.getEntity();
-        Entity damager_entity = event.getDamager();
+        Entity damagerEntity = event.getDamager();
         if (entity instanceof Player) {
             Player victim = (Player) entity;
             UUID playerUUID = victim.getUniqueId();
@@ -1548,9 +1522,9 @@ public class MyListener implements Listener {
                     }
                 }
             }
-            else if (damager_entity instanceof Player) {
+            else if (damagerEntity instanceof Player) {
                 if (event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_EXPLOSION)) {
-                    Player damager = (Player) damager_entity;   // 303
+                    Player damager = (Player) damagerEntity;   // 303
                     if (getScore(damager, "class") == 7) {
                         event.setCancelled(true);
                     }
@@ -1575,8 +1549,8 @@ public class MyListener implements Listener {
                     }
                 }
             }
-            else if (damager_entity instanceof Marker) {
-                Marker marker = (Marker) damager_entity;
+            else if (damagerEntity instanceof Marker) {
+                Marker marker = (Marker) damagerEntity;
                 if (marker_player.containsKey(marker.getUniqueId())) {
                     UUID uuid = marker_player.get(marker.getUniqueId());
                     attackedEnergyAccumulate(victim);
@@ -1589,22 +1563,7 @@ public class MyListener implements Listener {
                     }
                 }
             }
-//            if (nullInvisibilityPlayers.contains(playerUUID)) {  //getScore(victim, "class") == 5
-//                null_passive_skill_disable(victim, 3);
-//            }
-//            if (getScore(victim, "class") == 15) {
-//                elaina_passive_skill_2_disable(victim);
-//            }
-//            else if (getClassEnum(victim) == ClassEnum.ZOMBIE) {
-//                zombie_passive_skill_1(victim);
-//            }
         }
-//        if (entity instanceof WitherSkull) {
-//            WitherSkull witherSkull = (WitherSkull) event.getEntity();
-//            if (dread_lord_witherSkulls.contains(witherSkull.getUniqueId())) {
-//                event.setCancelled(true);
-//            }
-//        }
     }
     
     @EventHandler
@@ -3403,10 +3362,4 @@ public class MyListener implements Listener {
         return arrayLists;
     }
 
-//    public static ItemStack addEnchantment(ItemStack itemStack, Enchantment enchantment, int level) {
-//        ItemMeta meta = itemStack.getItemMeta();
-//        meta.addEnchant(enchantment, level, true);
-//        itemStack.setItemMeta(meta);
-//        return itemStack;
-//    }
 }
