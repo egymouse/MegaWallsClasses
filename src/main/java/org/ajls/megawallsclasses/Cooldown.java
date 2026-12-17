@@ -12,8 +12,10 @@ import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Skeleton;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
@@ -165,7 +167,7 @@ public class Cooldown {
                     }
                     else if (index == 0) {  //主动
                         boolean isTF = ClassU.isTransformationMaster(player);
-                        if (classEnum == ClassEnum.GHOST_RIDER || isTF) {
+                        if (classEnum == ClassEnum.GHOST_RIDER || isTF) {  //todo 增加tf适配吧 要不然这样好麻烦的
                             GhostRiderClass.ghostRiderVenom.put(uuid, 0);
                             player.removePotionEffect(PotionEffectType.RESISTANCE);
                             if (!GhostRiderClass.ghostRiderHorse_player.containsValue(uuid)) {
@@ -176,6 +178,32 @@ public class Cooldown {
                                 //这里在启动融合的时候就已经取消了，所以没必要再取消
                                 GhostRiderClass.switchHorse(player, false);
                             }
+                        }
+
+                        if (classEnum == ClassEnum.PHOTOGRAPHER) {
+                            UUID huskUUID = PhotographerClass.joseph_husk.remove(uuid);
+                            if (huskUUID != null) {
+                                Skeleton husk = (Skeleton) Bukkit.getEntity(huskUUID);
+                                if (husk != null) {
+                                    PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(husk.getUniqueId());
+
+                                    UUID enemyUUID = photographInfo.getVictimUUID();
+                                    Player enemy = Bukkit.getPlayer(enemyUUID);
+                                    if (enemy != null) {
+                                        double huskHealth = husk.getHealth();
+                                        if (huskHealth < enemy.getHealth()) {
+                                            enemy.damage(MyListener.KNOCKBACK_DAMAGE, player);
+                                            MyListener.addHealth(enemy, player, (huskHealth - enemy.getHealth()) /2);
+                                        }
+                                    }
+                                    husk.remove();
+                                }
+                            }
+                            ItemStackU.setLeatherArmorColor(player.getInventory().getChestplate(), Color.GRAY);
+                            ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.GRAY);
+                            ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.GRAY);
+
+//                PassiveSkills.refreshEquipmentPacket(player);
                         }
                     }
                     else if (index == 3) {
@@ -191,6 +219,7 @@ public class Cooldown {
     public static void displayCooldown(Player player) {
         BukkitScheduler scheduler = Bukkit.getScheduler();
         UUID uuid = player.getUniqueId();
+        ClassEnum staticClassEnum = ClassEnum.getClassEnumByPlayer(player);
         String p1c = "";//passive skill 1 class prefix
         String p2c = "";
         String a1c = "";//active skill 1 class prefix
@@ -245,6 +274,10 @@ public class Cooldown {
                 g1c = ChatColor.RED + " 慷慨";
                 break;
         }
+
+        if (staticClassEnum == ClassEnum.PHOTOGRAPHER) {
+            a1c = ChatColor.WHITE + "相中世界";
+        }
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
@@ -259,6 +292,7 @@ public class Cooldown {
                 String a11 = "";
                 String a12 = "";
                 String g11 = "";
+                ClassEnum playerClassEnum = ClassEnum.getClassEnumByPlayer(player);
                 switch (ScoreboardsAndTeams.getScore(player, "class")) {
                     case 5:
                         ChatColor defaultColor = PassiveSkills.nullInvisibilityMode.getColor(uuid);
@@ -348,6 +382,10 @@ public class Cooldown {
                         g11 = getCooldownAmount(player, AngelClass.generous);
 
                         break;
+                }
+
+                if (playerClassEnum == ClassEnum.PHOTOGRAPHER) {
+                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true, false);
                 }
 
                 //todo 用list来存储这些吧，这样也好分辨什么时候需要空格，未设置的c就跳过，相邻两个自动加空格

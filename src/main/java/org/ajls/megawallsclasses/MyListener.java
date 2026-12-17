@@ -2483,6 +2483,7 @@ public class MyListener implements Listener {
             PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(entity.getUniqueId());
             UUID enemyUUID = photographInfo.getVictimUUID();
             UUID josephUUID = photographInfo.getJosephUUID();
+            PhotographerClass.joseph_husk.remove(josephUUID);
             Player enemy = Bukkit.getPlayer(enemyUUID);
             if (enemy != null) {
                 enemy.teleport(entity.getLocation());

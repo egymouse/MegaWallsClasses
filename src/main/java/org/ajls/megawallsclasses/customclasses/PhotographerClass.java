@@ -1,10 +1,8 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.EnergyAccumulate;
-import org.ajls.megawallsclasses.MegaWallsClasses;
-import org.ajls.megawallsclasses.MyListener;
-import org.ajls.megawallsclasses.PassiveSkills;
+import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -22,6 +20,7 @@ import java.util.UUID;
 
 public class PhotographerClass extends AbstractCustomClass{
 
+    public static HashMap<UUID, UUID> joseph_husk = new HashMap<>();
     public static HashMap<UUID, PhotographInfo> husk_photo = new HashMap<>();
 
 //    @Override
@@ -96,22 +95,18 @@ public class PhotographerClass extends AbstractCustomClass{
             ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.BLUE);
             ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.BLUE);
 
+            joseph_husk.put(player.getUniqueId(), husk.getUniqueId());
+
+            if (Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId())) {
+                Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 200);
+            }
+            else {
+                Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), Cooldown.player_activeSkillCooldown.get(player.getUniqueId()) + 200);
+            }
+
+
             Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
-                double huskHealth = husk.getHealth();
-//                Bukkit.broadcastMessage(huskHealth + "");
-                if (huskHealth < enemy.getHealth()) {
-//                    enemy.setHealth((huskHealth + enemy.getHealth()) /2);
-                    enemy.damage(MyListener.KNOCKBACK_DAMAGE, player);
-                    MyListener.addHealth(enemy, player, (huskHealth - enemy.getHealth()) /2);
-                }
-                husk.remove();
-                husk_photo.remove(husk.getUniqueId());
 
-                ItemStackU.setLeatherArmorColor(player.getInventory().getChestplate(), Color.GRAY);
-                ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.GRAY);
-                ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.GRAY);
-
-//                PassiveSkills.refreshEquipmentPacket(player);
             }, 200);  //100
 
             //todo 续大招的逻辑，还有相中世界的骷髅加上防止友军伤害
@@ -124,7 +119,7 @@ public class PhotographerClass extends AbstractCustomClass{
     }
 
 
-    public static class PhotographInfo {
+    public static class PhotographInfo extends MergedLibTask {
         public UUID getVictimUUID() {
             return victimUUID;
         }
@@ -146,6 +141,11 @@ public class PhotographerClass extends AbstractCustomClass{
         PhotographInfo(UUID victim, UUID joseph) {
             this.josephUUID = joseph;
             this.victimUUID = victim;
+        }
+
+        @Override
+        public void run() {
+
         }
     }
 
