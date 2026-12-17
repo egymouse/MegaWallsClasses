@@ -1,6 +1,7 @@
 package org.ajls.megawallsclasses;
 
 import org.ajls.lib.utils.ScoreboardU;
+import org.ajls.megawallsclasses.customclasses.AngelClass;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -114,27 +115,56 @@ public class KillsManager {
         }
         if (damagers.size() > 0) {
             UUID damagerUUId = damagers.getLast(); // the last alive player to attack him
-            Player damager = getPlayer(damagerUUId);
+            Player killer = getPlayer(damagerUUId);
             //strength
-            switch (ClassU.getClassEnum(damager)) {
+            switch (ClassU.getClassEnum(killer)) {
                 case HEROBRINE -> {
-                    damager.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 120, 0, true, true));
+                    killer.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 120, 0, true, true));
                 }
                 case DREAD_LORD -> {
-                    damager.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 140, 0, true, true));
-                    damager.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 120, 0, true, true));
+                    killer.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 140, 0, true, true));
+                    killer.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 120, 0, true, true));
+                }
+                case WITHER_KNIGHT -> {
+                    MyListener.addHealth(killer, 2);
+                    FoodAndSaturation.addSaturation(killer, 3);
                 }
 
             }
             //strength end
             if (witherDeadTeams.contains(teamName)) {
-                addFinalKill(damager);
+                addFinalKill(killer);
             }
             else {
-                addKill(damager);
+                addKill(killer);
             }
             HashSet<UUID> damagersSet = new HashSet<>(damagers);
-            damagersSet.remove(damagerUUId);  //damager don't count as assist
+
+            for (UUID damagerUUID : damagersSet) {
+                Player damager = Bukkit.getPlayer(damagerUUID);
+                ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
+                if (AngelClass.divineInterventionActivated.containsKey(damagerUUID)) {
+                    AngelClass.divineInterventionActivated.remove(damagerUUID);
+
+                    if (damager != null) {
+                        damager.setHealth(12);
+                        damager.setInvulnerable(false);
+                        damager.sendMessage(ChatColor.GOLD + "回光返照");
+                        damager.sendTitle(ChatColor.GOLD + "回光返照", "");
+                        damager.removePotionEffect(PotionEffectType.GLOWING);
+                    }
+                }
+                if (damagerClassEnum == ClassEnum.ANGEL) {
+                    int oldValue = AngelClass.generous.pageUp(damagerUUID);
+//                    Bukkit.broadcastMessage(oldValue + "之前杀人次数");
+                    if (oldValue >= 1) {
+                        AngelClass.generous(damager);
+                    }
+                }
+            }
+
+
+            damagersSet.remove(damagerUUId);  //killer don't count as assist
             if (damagersSet.size() > 0) {
                 if (witherDeadTeams.contains(teamName)) {
                     for (UUID uuid : damagersSet) {
@@ -152,10 +182,10 @@ public class KillsManager {
 //                nullDamagers.add(null);
 //            }
             if (witherDeadTeams.contains(teamName)) {
-                Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(damager) + damager.getDisplayName() + ChatColor.RED + " FINAL KILL!");
+                Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(killer) + killer.getDisplayName() + ChatColor.RED + " FINAL KILL!");
             }
             else {
-                Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(damager) + damager.getDisplayName());
+                Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(killer) + killer.getDisplayName());
             }
         }
         else {

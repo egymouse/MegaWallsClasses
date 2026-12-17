@@ -55,32 +55,6 @@ public class CustomEventsOld {
         World world = player.getWorld();
 
 
-        ArrayList<UUID> damagerUUIDs = KillsManager.player_damagers.get(playerUUID);
-        if (damagerUUIDs != null) {
-            damagerUUIDs = new ArrayList<>(new HashSet<>(damagerUUIDs));
-            for (UUID damagerUUID : damagerUUIDs) {
-                Player damager = Bukkit.getPlayer(damagerUUID);
-                ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
-                if (AngelClass.divineInterventionActivated.containsKey(damagerUUID)) {
-                    AngelClass.divineInterventionActivated.remove(damagerUUID);
-
-                    if (damager != null) {
-                        damager.setHealth(12);
-                        damager.setInvulnerable(false);
-                        damager.sendMessage(ChatColor.GOLD + "回光返照");
-                        damager.sendTitle(ChatColor.GOLD + "回光返照", "");
-                        damager.removePotionEffect(PotionEffectType.GLOWING);
-                    }
-                }
-                if (damagerClassEnum == ClassEnum.ANGEL) {
-                    int oldValue = AngelClass.generous.pageUp(damagerUUID);
-//                    Bukkit.broadcastMessage(oldValue + "之前杀人次数");
-                    if (oldValue >= 1) {
-                        AngelClass.generous(damager);
-                    }
-                }
-            }
-        }
 
 
         registerPlayerDeath(player);
