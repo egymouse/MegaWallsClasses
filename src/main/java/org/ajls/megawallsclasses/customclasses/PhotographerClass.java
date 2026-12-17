@@ -97,17 +97,13 @@ public class PhotographerClass extends AbstractCustomClass{
 
             joseph_husk.put(player.getUniqueId(), husk.getUniqueId());
 
-            if (Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId())) {
+            if (!Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId())) {
                 Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 200);
             }
             else {
                 Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), Cooldown.player_activeSkillCooldown.get(player.getUniqueId()) + 200);
             }
 
-
-            Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
-
-            }, 200);  //100
 
             //todo 续大招的逻辑，还有相中世界的骷髅加上防止友军伤害
             //todo 约瑟夫重复放大招是续航而不是创建两个镜像，同时骷髅显示血量
