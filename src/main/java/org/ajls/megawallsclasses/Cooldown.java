@@ -1,6 +1,5 @@
 package org.ajls.megawallsclasses;
 
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.ajls.lib.advanced.BukkitTaskMap;
@@ -9,7 +8,6 @@ import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
@@ -188,6 +186,7 @@ public class Cooldown {
                                     PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(husk.getUniqueId());
 
                                     UUID enemyUUID = photographInfo.getVictimUUID();
+                                    PhotographerClass.husk_enemy.remove(huskUUID);
                                     Player enemy = Bukkit.getPlayer(enemyUUID);
                                     if (enemy != null) {
                                         double huskHealth = husk.getHealth();

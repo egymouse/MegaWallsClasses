@@ -3,8 +3,6 @@ package org.ajls.megawallsclasses;
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashManyToOneMap;
-import org.ajls.lib.queue.KeyedRunnableIntHeapNode;
-import org.ajls.lib.queue.KeyedRunnableIntHeapNodeRunnable;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
@@ -2480,8 +2478,10 @@ public class MyListener implements Listener {
             }
         }
         else if (PhotographerClass.husk_photo.containsKey(entity.getUniqueId())) {
+
             PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(entity.getUniqueId());
             UUID enemyUUID = photographInfo.getVictimUUID();
+            PhotographerClass.husk_enemy.remove(entityUUID);
             UUID josephUUID = photographInfo.getJosephUUID();
             PhotographerClass.joseph_husk.remove(josephUUID);
             Player enemy = Bukkit.getPlayer(enemyUUID);

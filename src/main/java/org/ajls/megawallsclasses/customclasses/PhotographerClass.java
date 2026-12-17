@@ -1,18 +1,16 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.collections.HashManyToOneMap;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Skeleton;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,6 +20,7 @@ public class PhotographerClass extends AbstractCustomClass{
 
     public static HashMap<UUID, UUID> joseph_husk = new HashMap<>();
     public static HashMap<UUID, PhotographInfo> husk_photo = new HashMap<>();
+    public static HashManyToOneMap<UUID, UUID> husk_enemy = new HashManyToOneMap<>();
 
 //    @Override
 //    public ItemStack creatClassHelmet() {
@@ -96,6 +95,7 @@ public class PhotographerClass extends AbstractCustomClass{
             ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.BLUE);
 
             joseph_husk.put(player.getUniqueId(), husk.getUniqueId());
+            husk_enemy.put(husk.getUniqueId(), enemy.getUniqueId());
 
             if (!Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId())) {
                 Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 200);

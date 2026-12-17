@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses;
 
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.customclasses.AngelClass;
+import org.ajls.megawallsclasses.customclasses.PhotographerClass;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -15,11 +16,8 @@ import java.util.*;
 
 import static org.ajls.megawallsclasses.GameManager.witherDeadTeams;
 import static org.ajls.megawallsclasses.GamemodeUtils.isPlayerPlayable;
-import static org.ajls.megawallsclasses.GamemodeUtils.isPlayerUnplayable;
 import static org.ajls.megawallsclasses.MegaWallsClasses.plugin;
 import static org.ajls.megawallsclasses.ScoreboardsAndTeams.*;
-import static org.ajls.megawallsclasses.SidebarManager.updateFinalAssists;
-import static org.ajls.megawallsclasses.SidebarManager.updateFinalKills;
 import static org.bukkit.Bukkit.getPlayer;
 import static org.bukkit.Bukkit.getScheduler;
 
@@ -82,6 +80,19 @@ public class KillsManager {
     public static void registerPlayerDeath(Player player) {
         UUID playerUUID = player.getUniqueId();
         String teamName = ScoreboardU.getPlayerTeamName(player, true);
+
+        HashSet<UUID> josephUUIDS = PhotographerClass.husk_enemy.removeByValue(playerUUID);
+        for (UUID josephUUID : josephUUIDS) {
+            Cooldown.player_activeSkillCooldown.remove(josephUUID);
+            UUID huskUUID = PhotographerClass.joseph_husk.remove(josephUUID);
+            PhotographerClass.husk_photo.remove(huskUUID);
+            Player joseph = Bukkit.getPlayer(josephUUID);
+            if (joseph != null) {
+
+            }
+        }
+
+
         if (!finalDeathPlayers.contains(playerUUID) && witherDeadTeams.contains(teamName)) {
             finalDeathPlayers.add(playerUUID);
             Inventory enderChest = player.getEnderChest();
