@@ -42,7 +42,7 @@ public class PhotographerClass extends AbstractCustomClass{
     @Override
     public ItemStack creatClassChestplate() {
         ItemStack chestplate = ClassItemFactory.classItem(Material.LEATHER_CHESTPLATE);
-        ItemStackU.setLeatherArmorColor(chestplate, Color.BLUE);
+        ItemStackU.setLeatherArmorColor(chestplate, Color.GRAY);
         chestplate.addEnchantment(Enchantment.PROTECTION, 2);
         return chestplate;
     }
@@ -51,7 +51,7 @@ public class PhotographerClass extends AbstractCustomClass{
     @Override
     public ItemStack creatClassLeggings() {
         ItemStack leggings = ClassItemFactory.classItem(Material.LEATHER_LEGGINGS);
-        ItemStackU.setLeatherArmorColor(leggings, Color.BLUE);
+        ItemStackU.setLeatherArmorColor(leggings, Color.GRAY);
         leggings.addEnchantment(Enchantment.PROTECTION, 2);
         return leggings;
     }
@@ -59,7 +59,7 @@ public class PhotographerClass extends AbstractCustomClass{
     @Override
     public ItemStack creatClassBoots() {
         ItemStack boots = ClassItemFactory.classItem(Material.LEATHER_BOOTS);
-        ItemStackU.setLeatherArmorColor(boots, Color.BLUE);
+        ItemStackU.setLeatherArmorColor(boots, Color.GRAY);
         boots.addEnchantment(Enchantment.PROTECTION, 2);
         return boots;
 
@@ -87,8 +87,14 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.getEquipment().setItemInOffHand(enemy.getEquipment().getItemInOffHand());
             husk_photo.put(husk.getUniqueId(), new PhotographInfo(enemy.getUniqueId(), player.getUniqueId()));
             EnergyAccumulate.addEnergy(player, -100);
+//            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0, true, true));
 //            PassiveSkills.null_hide_armor(player);
 //            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 0, false, false));
+
+
+            ItemStackU.setLeatherArmorColor(player.getInventory().getChestplate(), Color.BLUE);
+            ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.BLUE);
+            ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.BLUE);
 
             Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
                 double huskHealth = husk.getHealth();
@@ -101,7 +107,11 @@ public class PhotographerClass extends AbstractCustomClass{
                 husk.remove();
                 husk_photo.remove(husk.getUniqueId());
 
-                PassiveSkills.refreshEquipmentPacket(player);
+                ItemStackU.setLeatherArmorColor(player.getInventory().getChestplate(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.GRAY);
+
+//                PassiveSkills.refreshEquipmentPacket(player);
             }, 200);  //100
             return true;
         }

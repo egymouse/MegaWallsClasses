@@ -35,7 +35,7 @@ public class InventoryManager {
     static ArrayList<Integer> health;
 
     public static Inventory createLobbyMenuInventory(Player player) {
-        Inventory inventory = Bukkit.createInventory(player, 9, "MW Menu");  //MW Tool Kit"
+        Inventory inventory = Bukkit.createInventory(player, 18, "MW Menu");  //MW Tool Kit"
         ItemStack class_selection = new ItemStack(Material.IRON_SWORD, 1);
         setDisplayName(class_selection,"选择你的职业");
         ItemStack reorder_inventory = new ItemStack(Material.CHEST, 1);
@@ -52,6 +52,9 @@ public class InventoryManager {
         setDisplayName(domcerClassLegendary, "d服传奇职业");
         ItemStack superpowerClass = new ItemStack(Material.TRIDENT, 1);
         setDisplayName(superpowerClass, "超能力职业战争职业");
+
+        ItemStack wardenClass = new ItemStack(Material.SPAWNER, 1);
+        setDisplayName(wardenClass, "监管者");
 
         inventory.setItem(0,class_selection);
         inventory.setItem(1,reorder_inventory);
