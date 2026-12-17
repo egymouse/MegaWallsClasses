@@ -2493,7 +2493,9 @@ public class MyListener implements Listener {
             Cooldown.player_activeSkillCooldown.remove(josephUUID);
 
             if (joseph != null) {
-
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getChestplate(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getLeggings(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getBoots(), Color.GRAY);
             }
         }
         else if (wither_team.containsKey(entityUUID)) {

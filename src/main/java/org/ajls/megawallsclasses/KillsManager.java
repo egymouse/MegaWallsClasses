@@ -1,11 +1,14 @@
 package org.ajls.megawallsclasses;
 
+import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.customclasses.AngelClass;
 import org.ajls.megawallsclasses.customclasses.PhotographerClass;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Color;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Skeleton;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -81,15 +84,26 @@ public class KillsManager {
         UUID playerUUID = player.getUniqueId();
         String teamName = ScoreboardU.getPlayerTeamName(player, true);
 
-        HashSet<UUID> josephUUIDS = PhotographerClass.husk_enemy.removeByValue(playerUUID);
-        for (UUID josephUUID : josephUUIDS) {
+        HashSet<UUID> huskUUIDs = PhotographerClass.husk_enemy.removeByValue(playerUUID);
+        for (UUID huskUUID : huskUUIDs) {
+
+            PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(huskUUID);
+            UUID josephUUID = photographInfo.getJosephUUID();
+
             Cooldown.player_activeSkillCooldown.remove(josephUUID);
-            UUID huskUUID = PhotographerClass.joseph_husk.remove(josephUUID);
-            PhotographerClass.husk_photo.remove(huskUUID);
+            PhotographerClass.joseph_husk.remove(josephUUID);
+
+            Skeleton skeleton = (Skeleton) Bukkit.getEntity(huskUUID);
+            if (skeleton != null) {
+                skeleton.remove();
+            }
             Player joseph = Bukkit.getPlayer(josephUUID);
             if (joseph != null) {
-
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getChestplate(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getLeggings(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getBoots(), Color.GRAY);
             }
+
         }
 
 

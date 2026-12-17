@@ -83,7 +83,7 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.getEquipment().setBoots(enemy.getEquipment().getBoots());
             husk.getEquipment().setItemInMainHand(enemy.getEquipment().getItemInMainHand());
             husk.getEquipment().setItemInOffHand(enemy.getEquipment().getItemInOffHand());
-            husk_photo.put(husk.getUniqueId(), new PhotographInfo(enemy.getUniqueId(), player.getUniqueId()));
+
             EnergyAccumulate.addEnergy(player, -100);
 //            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0, true, true));
 //            PassiveSkills.null_hide_armor(player);
@@ -94,6 +94,7 @@ public class PhotographerClass extends AbstractCustomClass{
             ItemStackU.setLeatherArmorColor(player.getInventory().getLeggings(), Color.BLUE);
             ItemStackU.setLeatherArmorColor(player.getInventory().getBoots(), Color.BLUE);
 
+            husk_photo.put(husk.getUniqueId(), new PhotographInfo(enemy.getUniqueId(), player.getUniqueId()));
             joseph_husk.put(player.getUniqueId(), husk.getUniqueId());
             husk_enemy.put(husk.getUniqueId(), enemy.getUniqueId());
 
