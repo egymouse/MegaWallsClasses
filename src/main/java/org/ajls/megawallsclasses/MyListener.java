@@ -2500,6 +2500,25 @@ public class MyListener implements Listener {
             }
         }
         else if (PhotographerClass.husk_photo.containsKey(entity.getUniqueId())) {
+            PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(entity.getUniqueId());
+            UUID enemyUUID = photographInfo.getVictimUUID();
+            UUID josephUUID = photographInfo.getJosephUUID();
+            Player enemy = Bukkit.getPlayer(enemyUUID);
+            if (enemy != null) {
+                enemy.teleport(entity.getLocation());
+                addHealth(enemy, Bukkit.getPlayer(josephUUID), -enemy.getHealth()/2);
+            }
+
+            Player joseph = Bukkit.getPlayer(josephUUID);
+            Cooldown.player_activeSkillCooldown.remove(josephUUID);
+
+            if (joseph != null) {
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getChestplate(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getLeggings(), Color.GRAY);
+                ItemStackU.setLeatherArmorColor(joseph.getInventory().getBoots(), Color.GRAY);
+            }
+
+            /*
 
             PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(entity.getUniqueId());
             UUID enemyUUID = photographInfo.getVictimUUID();
@@ -2519,6 +2538,8 @@ public class MyListener implements Listener {
                 ItemStackU.setLeatherArmorColor(joseph.getInventory().getLeggings(), Color.GRAY);
                 ItemStackU.setLeatherArmorColor(joseph.getInventory().getBoots(), Color.GRAY);
             }
+
+             */
         }
         else if (wither_team.containsKey(entityUUID)) {
             String teamName = wither_team.remove(entityUUID);
