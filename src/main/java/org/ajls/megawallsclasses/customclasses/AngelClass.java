@@ -1,11 +1,13 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.advanced.hashMap.HaxhMapTimes;
 import org.ajls.lib.collections.HashBiSetMultimap;
 import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.Cooldown;
+import org.ajls.megawallsclasses.MyListener;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -24,6 +26,8 @@ public class AngelClass extends AbstractCustomClass{
 //    public static TimestampMap<UUID> divineInterventionReady = new TimestampMap<>();
     public static TimestampMap<UUID> divineInterventionActivated = new TimestampMap<>();
     public static TimestampMap<UUID> divineInterventionCooldown = new TimestampMap<>();
+
+    public static HashMapInteger<UUID> generous = new HashMapInteger<>(1);
 
     public static HashMap<UUID, DisciplineInfo> disciplineInfoHashMap = new HashMap<UUID, DisciplineInfo>();
     //todo lib加一个victim, damager, times的map（map嵌套map)
@@ -125,5 +129,9 @@ public class AngelClass extends AbstractCustomClass{
 
 
 
+    }
+
+    public static void generous(Player player) {
+        MyListener.addHealth(player, 12);
     }
 }

@@ -83,6 +83,7 @@ public class WitherKnightClass extends AbstractCustomClass{
         }
         if (addSpeed) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 80, 0, true, true));
+            EnergyAccumulate.addEnergy(player, 17);
         }
         slash(player.getLocation(), 0);
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_PLACE, 1f, 0.5f);
@@ -150,6 +151,7 @@ public class WitherKnightClass extends AbstractCustomClass{
                         player.damage(MyListener.KNOCKBACK_DAMAGE, wkt);
                         tryKill(wkt, player);
                         witherTouchIncrement(wkt, player, false);
+                        EnergyAccumulate.addEnergy(wkt, 17);
                         cancel();
                         break;
                     }

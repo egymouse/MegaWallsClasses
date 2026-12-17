@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses;
 
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.ajls.lib.advanced.BukkitTaskMap;
@@ -26,6 +27,7 @@ import static org.ajls.megawallsclasses.MyListener.warden_sensorAmount;
 public class Cooldown {
     public static HashMap<UUID, Integer> player_passiveSkill1Cooldown = new HashMap<>();
     public static HashMap<UUID, Integer> player_passiveSkill2Cooldown = new HashMap<>();
+    public static HashMap<UUID, Integer> player_gatheringSkill1Cooldown = new HashMap<>();
     public static HashMap<UUID, Integer> player_activeSkillCooldown = new HashMap<>();
     public static ArrayList<HashMap<UUID, Integer>> playerCooldowns = new ArrayList<>();//Arrays.asList(player_passiveSkill1Cooldown, player_passiveSkill2Cooldown) // {{
 //        add(player_passiveSkill1Cooldown);
@@ -38,9 +40,11 @@ public class Cooldown {
 //    }
 
     public static void registerCooldowns() {
+        Cooldown.playerCooldowns.add(Cooldown.player_activeSkillCooldown);
         Cooldown.playerCooldowns.add(Cooldown.player_passiveSkill1Cooldown);
         Cooldown.playerCooldowns.add(Cooldown.player_passiveSkill2Cooldown);
-        Cooldown.playerCooldowns.add(Cooldown.player_activeSkillCooldown);
+        Cooldown.playerCooldowns.add(Cooldown.player_gatheringSkill1Cooldown);
+
 //        BukkitScheduler scheduler = MegaWallsClasses.getPlugin().getServer().getScheduler();
 //        scheduler.runTaskLater(MegaWallsClasses.getPlugin(), () -> {
 //
@@ -66,7 +70,7 @@ public class Cooldown {
                 if (player != null) {
                     int classIndex = ClassU.getClass(player);
                     ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
-                    if (index == 0) {  //passive1
+                    if (index == 1) {  //passive1
                         switch (classIndex) {
                             case 5: //null
                                 int null_mode = PassiveSkills.nullInvisibilityMode.get(uuid);
@@ -96,7 +100,7 @@ public class Cooldown {
                             Cooldown.player_passiveSkill1Cooldown.put(uuid, 60*20);
                         }
                     }
-                    else if (index == 1) { //passive 2
+                    else if (index == 2) { //passive 2
                         switch (classIndex) {
 //                            case 5: //null
 //                                if (PassiveSkills.null_invisibility_mode.get(uuid) == 0) {
@@ -158,7 +162,7 @@ public class Cooldown {
                                 break;
                         }
                     }
-                    else if (index == 2) {
+                    else if (index == 0) {  //主动
                         boolean isTF = ClassU.isTransformationMaster(player);
                         if (classEnum == ClassEnum.GHOST_RIDER || isTF) {
                             GhostRiderClass.ghostRiderVenom.put(uuid, 0);
@@ -172,6 +176,8 @@ public class Cooldown {
                                 GhostRiderClass.switchHorse(player, false);
                             }
                         }
+                    }
+                    else if (index == 3) {
                     }
                 }
             }
@@ -187,6 +193,7 @@ public class Cooldown {
         String p1c = "";//passive skill 1 class prefix
         String p2c = "";
         String a1c = "";//active skill 1 class prefix
+        String g1c = "";
         HashSet<HashMap<UUID, Integer>> class_cooldowns = new HashSet<>();
         switch (ScoreboardsAndTeams.getScore(player, "class")) {
             case 5:
@@ -234,11 +241,13 @@ public class Cooldown {
                 a1c = ChatColor.GOLD + "神圣干预";
                 p1c = ChatColor.YELLOW + " 光环";
                 p2c = ChatColor.WHITE + " 惩戒";
+                g1c = NamedTextColor.RED + " 慷慨";
                 break;
         }
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
+        String finalG1c = g1c;
         BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.plugin, () -> {
             HashSet<UUID> isHoldingTrackerCompass = org.ajls.trackercompass.MyListener.getIsHoldingTrackerCompass();
             if (!isHoldingTrackerCompass.contains(player.getUniqueId())) {
@@ -247,6 +256,7 @@ public class Cooldown {
                 String p22 = "";
                 String a11 = "";
                 String a12 = "";
+                String g11 = "";
                 switch (ScoreboardsAndTeams.getScore(player, "class")) {
                     case 5:
                         ChatColor defaultColor = PassiveSkills.nullInvisibilityMode.getColor(uuid);
@@ -308,12 +318,13 @@ public class Cooldown {
                         p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
                         p21 = getAngelDisciplineAmount(player);
                         p22 = getCooldownTime(player, player_passiveSkill2Cooldown);
+                        g11 = getCooldownAmount(player, AngelClass.generous);
 
                         break;
                 }
 
                 //todo 用list来存储这些吧，这样也好分辨什么时候需要空格，未设置的c就跳过，相邻两个自动加空格
-                String finalString = finalA1c + a11 + a12 + finalP1c + p11 + finalP2c + p21 + p22;
+                String finalString = finalA1c + a11 + a12 + finalP1c + p11 + finalP2c + p21 + p22 + finalG1c + g11;
                 if (!finalString.isEmpty()) {
                     player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(finalString));  //修复了基岩版玩家显示空actionbar的bug
                 }

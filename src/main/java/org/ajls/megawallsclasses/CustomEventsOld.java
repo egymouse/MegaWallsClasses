@@ -58,6 +58,7 @@ public class CustomEventsOld {
         if (damagerUUIDs != null) {
             for (UUID damagerUUID : damagerUUIDs) {
                 Player damager = Bukkit.getPlayer(damagerUUID);
+                ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
                 if (AngelClass.divineInterventionActivated.containsKey(damagerUUID)) {
                     AngelClass.divineInterventionActivated.remove(damagerUUID);
 
@@ -65,6 +66,12 @@ public class CustomEventsOld {
                         damager.setHealth(12);
                         damager.setInvulnerable(false);
                         damager.sendMessage(ChatColor.GOLD + "回光返照");
+                    }
+                }
+                if (damagerClassEnum == ClassEnum.ANGEL) {
+                    int oldValue = AngelClass.generous.pageUp(damagerUUID);
+                    if (oldValue >= 1) {
+                        AngelClass.generous(player);
                     }
                 }
             }
