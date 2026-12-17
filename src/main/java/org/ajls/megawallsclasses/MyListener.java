@@ -673,6 +673,10 @@ public class MyListener implements Listener {
             isClassSelection= true;
             classOffset = 3000;
         }
+        else if (title.equals(KILLER)) {
+            isClassSelection= true;
+            classOffset = 5000;
+        }
         if (isClassSelection) {
             if (event.getClickedInventory() == null) return;
             if (event.getClickedInventory().getType() != InventoryType.CHEST) return;  // and cancel event
@@ -942,6 +946,8 @@ public class MyListener implements Listener {
                             case 9:
                                 player.openInventory(getClassSelectionInventory(player, WARDEN, 3000));
                                 break;
+                            case 11:
+                                player.openInventory(getClassSelectionInventory(player, KILLER, 5000));
                         }
                     }
                 }
@@ -1108,6 +1114,13 @@ public class MyListener implements Listener {
                             }
                             else if (damagerClassEnum == ClassEnum.ANGEL) {
                                 event.setDamage(event.getDamage() * 1.2);
+                            }
+                            else if (damagerClassEnum == ClassEnum.BLIGHT) {
+                                event.setDamage(event.getDamage() * 2);
+                                Cooldown.player_activeSkillCooldown.put(damagerUUID, 60);
+                                BlightClass.dash.remove(damagerUUID);
+                                damager.removePotionEffect(PotionEffectType.SPEED);
+                                damager.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
                             }
                             switch (getScore(damager, "class")) {
                                 case 2:

@@ -56,6 +56,9 @@ public class InventoryManager {
         ItemStack wardenClass = new ItemStack(Material.SPAWNER, 1);
         setDisplayName(wardenClass, "监管者");
 
+        ItemStack killerClass = new ItemStack(Material.REDSTONE, 1);
+        setDisplayName(killerClass, "杀手");
+
         inventory.setItem(0,class_selection);
         inventory.setItem(1,reorder_inventory);
         inventory.setItem(2,class_reorder_inventory);
@@ -65,6 +68,8 @@ public class InventoryManager {
         inventory.setItem(6,domcerClassLegendary);
         inventory.setItem(8,superpowerClass);
         inventory.setItem(9,wardenClass);
+
+        inventory.setItem(11,killerClass);
         return inventory;
     }
 
@@ -84,6 +89,8 @@ public class InventoryManager {
     public static String DOMCER = "Domcer Class Selection";
     public static String DOMCER_LEGENDARY = "Domcer Legendary Class Selection";
     public static String WARDEN = "Warden Class Selection";
+
+    public static String KILLER = "Killer Class Selection";
 
     public static Inventory getClassSelectionInventory(Player player, String name, int offset) {
         Inventory inventory = Bukkit.createInventory(player, 36, name);

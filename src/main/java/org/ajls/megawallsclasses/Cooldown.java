@@ -277,6 +277,9 @@ public class Cooldown {
         if (staticClassEnum == ClassEnum.PHOTOGRAPHER) {
             a1c = ChatColor.WHITE + "相中世界";
         }
+        else if (staticClassEnum == ClassEnum.BLIGHT) {
+            a1c = ChatColor.DARK_GRAY + "枯萎腐败";
+        }
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
@@ -385,6 +388,9 @@ public class Cooldown {
 
                 if (playerClassEnum == ClassEnum.PHOTOGRAPHER) {
                     a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true, false);
+                }
+                else if (playerClassEnum == ClassEnum.BLIGHT) {
+                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.RED, true, false);
                 }
 
                 //todo 用list来存储这些吧，这样也好分辨什么时候需要空格，未设置的c就跳过，相邻两个自动加空格
