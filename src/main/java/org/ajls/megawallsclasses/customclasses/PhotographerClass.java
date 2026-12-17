@@ -34,7 +34,7 @@ public class PhotographerClass extends AbstractCustomClass{
     @Override
     public ItemStack createClassSword() {
         ItemStack classSword = ClassItemFactory.classSword(Material.IRON_SWORD);
-        classSword.addEnchantment(Enchantment.SHARPNESS, 1);
+        classSword.addEnchantment(Enchantment.SHARPNESS, 5); //1
         return classSword;
     }
 
@@ -87,8 +87,8 @@ public class PhotographerClass extends AbstractCustomClass{
             husk.getEquipment().setItemInOffHand(enemy.getEquipment().getItemInOffHand());
             husk_photo.put(husk.getUniqueId(), new PhotographInfo(enemy.getUniqueId(), player.getUniqueId()));
             EnergyAccumulate.addEnergy(player, -100);
-            PassiveSkills.null_hide_armor(player);
-            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 0, false, false));
+//            PassiveSkills.null_hide_armor(player);
+//            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 0, false, false));
 
             Bukkit.getScheduler().runTaskLater(MegaWallsClasses.getPlugin(), () -> {
                 double huskHealth = husk.getHealth();
@@ -102,7 +102,7 @@ public class PhotographerClass extends AbstractCustomClass{
                 husk_photo.remove(husk.getUniqueId());
 
                 PassiveSkills.refreshEquipmentPacket(player);
-            }, 100);
+            }, 200);  //100
             return true;
         }
         return false;
