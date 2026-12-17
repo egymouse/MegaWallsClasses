@@ -61,6 +61,8 @@ public class WitherKnightClass extends AbstractCustomClass{
 
     @Override
     public boolean activeSkill(Player player) {
+        EnergyAccumulate.addEnergy(player, -100);
+
         Location location = player.getLocation();
         Vector direction = location.getDirection();
         boolean addSpeed = false;
@@ -94,8 +96,6 @@ public class WitherKnightClass extends AbstractCustomClass{
         wktRunnable.location = player.getEyeLocation();
         wktRunnable.direction = direction;
         wktRunnable.runTaskTimer(MegaWallsClasses.getPlugin(), 0L, 1L); // 每 tick (1/20秒) 检查一次
-
-        EnergyAccumulate.addEnergy(player, -100);
         return true;
     }
 

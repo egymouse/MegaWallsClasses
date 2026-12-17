@@ -1438,7 +1438,7 @@ public class MyListener implements Listener {
     }
 
 
-    public static HashSet<EntityDamageEvent.DamageCause> damageCauses;
+    public static HashSet<EntityDamageEvent.DamageCause> damageCauses = new HashSet<>();
 
     @EventHandler
     /*
