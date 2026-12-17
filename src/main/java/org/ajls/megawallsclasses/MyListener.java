@@ -1769,6 +1769,7 @@ public class MyListener implements Listener {
                             if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
                                 player.sendMessage(ChatColor.DARK_RED + "搏命挣扎");
                                 player.sendTitle(ChatColor.DARK_RED + "搏命挣扎", "");
+                                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 80, 0, false, false));
                                 AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
                                 AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedMergedLibTask<>() {
                                     @Override

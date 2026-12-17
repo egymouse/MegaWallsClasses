@@ -16,6 +16,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 //import org.bukkit.material.MaterialData;
 //import org.bukkit.material.Wool;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -67,7 +68,8 @@ public class CustomEventsOld {
                         damager.setHealth(12);
                         damager.setInvulnerable(false);
                         damager.sendMessage(ChatColor.GOLD + "回光返照");
-                        player.sendTitle(ChatColor.GOLD + "回光返照", "");
+                        damager.sendTitle(ChatColor.GOLD + "回光返照", "");
+                        damager.removePotionEffect(PotionEffectType.GLOWING);
                     }
                 }
                 if (damagerClassEnum == ClassEnum.ANGEL) {
