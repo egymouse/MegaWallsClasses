@@ -55,8 +55,8 @@ public class CustomEventsOld {
 
 
         ArrayList<UUID> damagerUUIDs = KillsManager.player_damagers.get(playerUUID);
-        damagerUUIDs = new ArrayList<>(new HashSet<>(damagerUUIDs));
         if (damagerUUIDs != null) {
+            damagerUUIDs = new ArrayList<>(new HashSet<>(damagerUUIDs));
             for (UUID damagerUUID : damagerUUIDs) {
                 Player damager = Bukkit.getPlayer(damagerUUID);
                 ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
