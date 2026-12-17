@@ -79,6 +79,9 @@ public enum ClassEnum {
     PHOTOGRAPHER(3001, new PhotographerClass()),
 
 
+    BLIGHT(5001, new BlightClass()),
+
+
     TF(3077, new TransfigurationMasterClass());
 
 

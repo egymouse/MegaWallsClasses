@@ -64,6 +64,7 @@ public class InventoryManager {
         inventory.setItem(5,domcerClassNormal);
         inventory.setItem(6,domcerClassLegendary);
         inventory.setItem(8,superpowerClass);
+        inventory.setItem(9,wardenClass);
         return inventory;
     }
 
@@ -77,6 +78,26 @@ public class InventoryManager {
             }
         }
     }
+
+    public static String CLASS = "Select Class";
+    public static String SUPERPOWER = "Superpower Class Selection";
+    public static String DOMCER = "Domcer Class Selection";
+    public static String DOMCER_LEGENDARY = "Domcer Legendary Class Selection";
+    public static String WARDEN = "Warden Class Selection";
+
+    public static Inventory getClassSelectionInventory(Player player, String name, int offset) {
+        Inventory inventory = Bukkit.createInventory(player, 36, name);
+        if (offset < 1000) {
+            injectClassSelectionItemStack(inventory, offset,offset+100);
+        }
+        else {
+            injectClassSelectionItemStack(inventory, offset, offset+1000);
+        }
+        return inventory;
+
+    }
+
+
     public static Inventory createDomcerLegendaryClassSelectionInventory(Player player) {
         Inventory inventory = Bukkit.createInventory(player, 36, "Domcer Legendary Class Selection");
         injectClassSelectionItemStack(inventory, 300,400);

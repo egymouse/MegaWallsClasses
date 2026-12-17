@@ -669,6 +669,10 @@ public class MyListener implements Listener {
             isClassSelection= true;
             classOffset = 2000;
         }
+        else if (title.equals(WARDEN)) {
+            isClassSelection= true;
+            classOffset = 3000;
+        }
         if (isClassSelection) {
             if (event.getClickedInventory() == null) return;
             if (event.getClickedInventory().getType() != InventoryType.CHEST) return;  // and cancel event
@@ -934,6 +938,9 @@ public class MyListener implements Listener {
                                 break;
                             case 8:
                                 player.openInventory(createSuperpowerClassSelectionInventory(player));
+                                break;
+                            case 9:
+                                player.openInventory(getClassSelectionInventory(player, WARDEN, 3000));
                                 break;
                         }
                     }

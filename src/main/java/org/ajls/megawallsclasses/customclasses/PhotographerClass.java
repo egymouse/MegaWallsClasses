@@ -64,6 +64,13 @@ public class PhotographerClass extends AbstractCustomClass{
     }
 
     @Override
+    public ItemStack getClassSelectionItemStack() {
+        ItemStack itemStack = new ItemStack(Material.SPYGLASS, 1);
+        ItemStackU.setDisplayName(itemStack, "摄影师");
+        return itemStack;
+    }
+
+    @Override
     public boolean activeSkill(Player player) {
         ArrayList<Player> enemies = MyListener.getNearbyPlayers(player, 5, 1);
         if (enemies.size() != 0) {
