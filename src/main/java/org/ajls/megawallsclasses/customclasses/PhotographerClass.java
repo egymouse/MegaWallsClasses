@@ -113,6 +113,10 @@ public class PhotographerClass extends AbstractCustomClass{
 
 //                PassiveSkills.refreshEquipmentPacket(player);
             }, 200);  //100
+
+            //todo 续大招的逻辑，还有相中世界的骷髅加上防止友军伤害
+            //todo 约瑟夫重复放大招是续航而不是创建两个镜像，同时骷髅显示血量
+            //todo 折腾自定义玩家名称
             return true;
         }
         return false;

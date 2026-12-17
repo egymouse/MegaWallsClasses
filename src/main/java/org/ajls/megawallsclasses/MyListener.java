@@ -1452,10 +1452,10 @@ public class MyListener implements Listener {
     public void onEntityDamagedByEntity(EntityDamageByEntityEvent event) {
         EntityDamageEvent.DamageCause damageCause = event.getCause();
         if (damageCauses.add(damageCause)) {
-            Bukkit.broadcastMessage(damageCause.toString() + " type:" +
-                    event.getDamageSource().getDamageType() + " dir:" +
-                    event.getDamageSource().getDirectEntity() + " causer" +
-                    event.getDamageSource().getCausingEntity());
+//            Bukkit.broadcastMessage(damageCause.toString() + " type:" +
+//                    event.getDamageSource().getDamageType() + " dir:" +
+//                    event.getDamageSource().getDirectEntity() + " causer" +
+//                    event.getDamageSource().getCausingEntity());
         }
 //        Bukkit.broadcastMessage("damage");
         Entity entity = event.getEntity();

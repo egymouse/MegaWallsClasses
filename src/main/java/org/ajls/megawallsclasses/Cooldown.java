@@ -337,8 +337,14 @@ public class Cooldown {
 
 
                         p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
-                        p21 = getAngelDisciplineAmount(player);
-                        p22 = getCooldownTime(player, player_passiveSkill2Cooldown);
+                        if (player_passiveSkill2Cooldown.containsKey(uuid)) {
+                            p21 = getCooldownTime(player, player_passiveSkill2Cooldown);
+                        }
+                        else {
+                            p21 = getAngelDisciplineAmount(player);
+                        }
+
+
                         g11 = getCooldownAmount(player, AngelClass.generous);
 
                         break;
