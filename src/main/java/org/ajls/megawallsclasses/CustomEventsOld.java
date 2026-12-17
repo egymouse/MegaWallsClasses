@@ -55,6 +55,7 @@ public class CustomEventsOld {
 
 
         ArrayList<UUID> damagerUUIDs = KillsManager.player_damagers.get(playerUUID);
+        damagerUUIDs = new ArrayList<>(new HashSet<>(damagerUUIDs));
         if (damagerUUIDs != null) {
             for (UUID damagerUUID : damagerUUIDs) {
                 Player damager = Bukkit.getPlayer(damagerUUID);
@@ -66,12 +67,14 @@ public class CustomEventsOld {
                         damager.setHealth(12);
                         damager.setInvulnerable(false);
                         damager.sendMessage(ChatColor.GOLD + "回光返照");
+                        player.sendTitle(ChatColor.GOLD + "回光返照", "");
                     }
                 }
                 if (damagerClassEnum == ClassEnum.ANGEL) {
                     int oldValue = AngelClass.generous.pageUp(damagerUUID);
+//                    Bukkit.broadcastMessage(oldValue + "之前杀人次数");
                     if (oldValue >= 1) {
-                        AngelClass.generous(player);
+                        AngelClass.generous(damager);
                     }
                 }
             }
@@ -198,6 +201,7 @@ public class CustomEventsOld {
 //                        }
 //                    }
                     for (Item item : deathItems) {
+                        //todo 设置成noPhysics就行了
 //                    item.setCanPlayerPickup(true);
                         Location itemLocation = item.getLocation();
                         Location playerCurrentEyeLocation = player.getEyeLocation();

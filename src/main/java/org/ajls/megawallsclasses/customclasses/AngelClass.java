@@ -6,16 +6,15 @@ import org.ajls.lib.advanced.hashMap.HaxhMapTimes;
 import org.ajls.lib.collections.HashBiSetMultimap;
 import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.Cooldown;
-import org.ajls.megawallsclasses.MyListener;
+import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Color;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -65,9 +64,16 @@ public class AngelClass extends AbstractCustomClass{
         return itemStack;
     }
 
-
+    @Override
+    public boolean activeSkill(Player player) {
+        EnergyAccumulate.addEnergy(player, -100);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 120, 0, true, true));
+        Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 120);
+        player.sendMessage(ChatColor.GOLD + "神圣干预");
+        return true;
+    }
     public static int getDivineInterventionCooldownOffset() {
-        return 120*20;
+        return 60*20;
     }
 
 
@@ -133,5 +139,6 @@ public class AngelClass extends AbstractCustomClass{
 
     public static void generous(Player player) {
         MyListener.addHealth(player, 12);
+        player.sendMessage(ChatColor.RED + "慷慨");
     }
 }

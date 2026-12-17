@@ -9,6 +9,7 @@ import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -241,7 +242,7 @@ public class Cooldown {
                 a1c = ChatColor.GOLD + "神圣干预";
                 p1c = ChatColor.YELLOW + " 光环";
                 p2c = ChatColor.WHITE + " 惩戒";
-                g1c = NamedTextColor.RED + " 慷慨";
+                g1c = ChatColor.RED + " 慷慨";
                 break;
         }
         String finalP1c = p1c;
@@ -250,7 +251,8 @@ public class Cooldown {
         String finalG1c = g1c;
         BukkitTask task = scheduler.runTaskTimer(MegaWallsClasses.plugin, () -> {
             HashSet<UUID> isHoldingTrackerCompass = org.ajls.trackercompass.MyListener.getIsHoldingTrackerCompass();
-            if (!isHoldingTrackerCompass.contains(player.getUniqueId())) {
+//            !isHoldingTrackerCompass.contains(player.getUniqueId())
+            if (player.getInventory().getItemInMainHand().getType() != Material.COMPASS) {
                 String p11 = "";
                 String p21 = "";
                 String p22 = "";
@@ -313,8 +315,27 @@ public class Cooldown {
                         }
                         break;
                     case 306:
+                        if (AngelClass.divineInterventionActivated.containsKey(uuid)) {
+                            a11 = getCooldownTime(player, AngelClass.divineInterventionActivated, true, ChatColor.DARK_RED, false, false);
+                        }
+                        else {
+                            if (AngelClass.divineInterventionCooldown.containsKey(uuid)) {
+                                defaultColor = ChatColor.GOLD;
+                            }
+                            else {
+                                defaultColor = ChatColor.GREEN;
+                            }
 //                        a11 = getAngelDisciplineAmount(player);
-                        a11 = getCooldownTime(player, AngelClass.divineInterventionCooldown, true, ChatColor.RED, false, false);
+                            if (Cooldown.player_activeSkillCooldown.containsKey(uuid)) {
+
+                                a11 = getCooldownTime(player, player_activeSkillCooldown, true, defaultColor, false, false);
+                            }
+                            else {
+                                a11 = getCooldownTime(player, AngelClass.divineInterventionCooldown, true, ChatColor.RED, true, false);
+                            }
+                        }
+
+
                         p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
                         p21 = getAngelDisciplineAmount(player);
                         p22 = getCooldownTime(player, player_passiveSkill2Cooldown);

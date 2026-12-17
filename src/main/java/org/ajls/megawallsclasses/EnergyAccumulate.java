@@ -149,6 +149,10 @@ public class EnergyAccumulate {
         if (classEnum == ClassEnum.PHOTOGRAPHER) {
             addEnergy(damager, 10);
         }
+        else if (classEnum == ClassEnum.ANGEL) {
+            addEnergy(damager, 10);
+            SpiderEnergy.increment(damager, 2, 1, 20);
+        }
         testSkillReady(damager); //todo 代码设计太屎山了 全部改成addEnergy什么的，最好直接interface 直接用最爽了，implement的override好还是直接对Enum使用hashmap好呢？
     }
 
@@ -255,6 +259,10 @@ public class EnergyAccumulate {
 
         if (classEnum == ClassEnum.PHOTOGRAPHER) {
             addEnergy(damager, 10);
+        }
+        else if (classEnum == ClassEnum.ANGEL) {
+            addEnergy(damager, 10);
+            SpiderEnergy.increment(damager, 2, 1, 20);
         }
 
         testSkillReady(damager);

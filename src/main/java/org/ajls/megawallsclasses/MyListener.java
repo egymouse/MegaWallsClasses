@@ -1101,6 +1101,9 @@ public class MyListener implements Listener {
                                 }
 
                             }
+                            else if (damagerClassEnum == ClassEnum.ANGEL) {
+                                event.setDamage(event.getDamage() * 1.2);
+                            }
                             switch (getScore(damager, "class")) {
                                 case 2:
                                     herobrine_passive_skill_1(damager);
@@ -1763,8 +1766,9 @@ public class MyListener implements Listener {
                             event.setCancelled(true);
                         }
                         else {
-                            if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID)) {
-                                player.sendMessage(ChatColor.RED + "搏命挣扎");
+                            if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+                                player.sendMessage(ChatColor.DARK_RED + "搏命挣扎");
+                                player.sendTitle(ChatColor.DARK_RED + "搏命挣扎", "");
                                 AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
                                 AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedMergedLibTask<>() {
                                     @Override

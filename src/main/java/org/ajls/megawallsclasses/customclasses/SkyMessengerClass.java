@@ -18,6 +18,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
 //    public static HashMapInteger<UUID>
 
+    //todo 黄心cd1秒可能，然后过了cd interact火箭（不一定要飞）就能获得4hp黄心和提高4hp基础上限，然后如果超x秒没有续黄心(或者黄心全部每了)就重置到0的基础黄心上限
 
     @Override
     public ItemStack createClassSword() {
