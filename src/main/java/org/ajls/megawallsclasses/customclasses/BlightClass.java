@@ -1,10 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.BukkitTaskMap;
-import org.ajls.megawallsclasses.Cooldown;
-import org.ajls.megawallsclasses.EnergyAccumulate;
-import org.ajls.megawallsclasses.MegaWallsClasses;
+import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -72,13 +69,20 @@ public class BlightClass extends AbstractCustomClass{
     }
 
     @Override
-    public boolean activeSkill(Player player) {
-        if (Cooldown.player_activeSkillCooldown.containsKey(player)) { return false; }
+    public boolean tryActiveSkillJudge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
         if (dash.remove(player.getUniqueId()) != null) {
             player.removePotionEffect(PotionEffectType.SPEED);
             player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 50, 0, true, true));
             Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 50);
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public boolean activeSkill(Player player) {
+        if (Cooldown.player_activeSkillCooldown.containsKey(player)) { return false; }
+
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 114514, 4, true, true));
         BukkitTask bukkitTask = Bukkit.getScheduler().runTaskTimer(MegaWallsClasses.getPlugin(), () -> {
             EnergyAccumulate.addEnergy(player, -1);
