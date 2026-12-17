@@ -23,7 +23,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.classItem(Material.SHROOMLIGHT);
+        ItemStack helmet = ClassItemFactory.classItem(Material.SHROOMLIGHT, false);
         helmet.addUnsafeEnchantment(Enchantment.PROTECTION, 4);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
@@ -91,7 +91,7 @@ public class BlightClass extends AbstractCustomClass{
                 player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 50, 0, true, true));
                 Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 50);
             }
-        }, 0, 3);
+        }, 0, 1);  //3
         dash.put(player.getUniqueId(), bukkitTask);
         return true;
     }

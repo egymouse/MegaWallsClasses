@@ -1116,11 +1116,13 @@ public class MyListener implements Listener {
                                 event.setDamage(event.getDamage() * 1.2);
                             }
                             else if (damagerClassEnum == ClassEnum.BLIGHT) {
-                                event.setDamage(event.getDamage() * 2);
-                                Cooldown.player_activeSkillCooldown.put(damagerUUID, 60);
-                                BlightClass.dash.remove(damagerUUID);
-                                damager.removePotionEffect(PotionEffectType.SPEED);
-                                damager.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
+                                if (BlightClass.dash.contains(damagerUUID)) {
+                                    event.setDamage(event.getDamage() * 2);
+                                    Cooldown.player_activeSkillCooldown.put(damagerUUID, 60);
+                                    BlightClass.dash.remove(damagerUUID);
+                                    damager.removePotionEffect(PotionEffectType.SPEED);
+                                    damager.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
+                                }
                             }
                             switch (getScore(damager, "class")) {
                                 case 2:
