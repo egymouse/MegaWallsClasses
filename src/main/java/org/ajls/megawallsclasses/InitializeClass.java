@@ -333,6 +333,13 @@ public class InitializeClass {
 //                autoEnergyAccumulation(player, 1, 20);
                 break;
         }
+
+
+        ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
+
+        if (classEnum == ClassEnum.BLIGHT) {
+            autoEnergyAccumulation(player, 1, 20);
+        }
     }
 
     public static void initializeDeathMatchAutoEnergyAccumulation (Player player) {

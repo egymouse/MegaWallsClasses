@@ -1567,7 +1567,7 @@ public class MyListener implements Listener {
                     }
                     else if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.CAVE_SPIDER) {
                         event.setDamage(0.00001);
-                        addHealth(victim, -5);
+                        addHealth(victim, damager, -5);
                         victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 80, 0, true, true));
                     }
                 }
