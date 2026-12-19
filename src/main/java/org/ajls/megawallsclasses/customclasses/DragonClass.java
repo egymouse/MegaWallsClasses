@@ -72,7 +72,7 @@ public class DragonClass extends AbstractCustomClass {
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (victimPlayer == null) {
+                if (!victimPlayer.isValid()) {
                     this.cancel();
                 }
                 // 检查实体是否还存在且不再着火
