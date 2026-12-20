@@ -69,7 +69,7 @@ public class TamedTeleport {
             EntityTeleportEvent event = CraftEventFactory.callEntityTeleportEvent(wolf, (double)x + 0.5, (double)y, (double)z + 0.5);
             if (!event.isCancelled() && event.getTo() != null) {
                 Location to = event.getTo();
-                wolf.moveTo(to.getX(), to.getY(), to.getZ(), to.getYaw(), to.getPitch());
+                wolf.snapTo(to.getX(), to.getY(), to.getZ(), to.getYaw(), to.getPitch());
                 Mob mob = (Mob) wolf;
                 mob.getNavigation().stop();
                 return true;

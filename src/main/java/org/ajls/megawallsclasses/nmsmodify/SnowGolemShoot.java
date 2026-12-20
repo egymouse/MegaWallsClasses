@@ -1,7 +1,11 @@
 package org.ajls.megawallsclasses.nmsmodify;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.projectile.Snowball;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.bukkit.craftbukkit.entity.CraftLivingEntity;
 import org.bukkit.entity.LivingEntity;
 
@@ -12,15 +16,22 @@ public class SnowGolemShoot {
         CraftLivingEntity craftLivingEntityTarget = (CraftLivingEntity) livingEntityTarget;
         net.minecraft.world.entity.LivingEntity shooter = craftLivingEntityShooter.getHandle();
         net.minecraft.world.entity.LivingEntity target = craftLivingEntityTarget.getHandle();
-        Snowball entitysnowball = new Snowball(shooter.level(), shooter);
-        double d0 = target.getEyeY() - 1.100000023841858;
-        double d1 = target.getX() - shooter.getX();
-        double d2 = d0 - entitysnowball.getY();
-        double d3 = target.getZ() - shooter.getZ();
-        double d4 = Math.sqrt(d1 * d1 + d3 * d3) * 0.20000000298023224;
-        entitysnowball.shoot(d1, d2 + d4, d3, 1.6F, 12.0F);
+
+        double xd = target.getX() - shooter.getX();
+        double yd = target.getEyeY() - 1.1F;
+        double zd = target.getZ() - shooter.getZ();
+        double yo = Math.sqrt(xd * xd + zd * zd) * 0.2F;
+        if (shooter.level() instanceof ServerLevel serverLevel) {
+            ItemStack itemStack = new ItemStack(Items.SNOWBALL);
+            Projectile.spawnProjectile(
+                    new Snowball(serverLevel, shooter, itemStack),
+                    serverLevel,
+                    itemStack,
+                    projectile -> projectile.shoot(xd, yd + yo - projectile.getY(), zd, 1.6F, 12)
+            );
+        }
+
         shooter.playSound(SoundEvents.SNOW_GOLEM_SHOOT, 1.0F, 0.4F / (shooter.getRandom().nextFloat() * 0.4F + 0.8F));
-        shooter.level().addFreshEntity(entitysnowball);
     }
 
     //todo 试试用插件来实现

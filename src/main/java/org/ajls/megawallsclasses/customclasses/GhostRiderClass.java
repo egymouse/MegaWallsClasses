@@ -222,7 +222,7 @@ public class GhostRiderClass extends AbstractCustomClass{
         Vector vector = player.getVelocity();
         abstractHorse.setVelocity(vector);
 
-        abstractHorse.getAttribute(Attribute.GENERIC_STEP_HEIGHT).setBaseValue(2);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
+        abstractHorse.getAttribute(Attribute.STEP_HEIGHT).setBaseValue(2);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
 
         ghostRiderHorse_player.put(skeletonHorse.getUniqueId(), player.getUniqueId());
 //        skeletonHorse.setRearing(false);

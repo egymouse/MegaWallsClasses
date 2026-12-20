@@ -62,7 +62,7 @@ public class LunarReachClass extends AbstractCustomClass{
                 AttributeModifier.Operation.ADD_NUMBER,
                 EquipmentSlotGroup.MAINHAND
         );
-        itemMeta.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, damageMod);
+        itemMeta.addAttributeModifier(Attribute.ATTACK_DAMAGE, damageMod);
         classSword.setItemMeta(itemMeta);
         return classSword;
     }

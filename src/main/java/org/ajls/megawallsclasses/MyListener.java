@@ -126,9 +126,9 @@ public class MyListener implements Listener {
         Configuration configuration = plugin.getConfig();
         String playerName = player.getName();
         if(!player.hasPlayedBefore()) {
-            player.getAttribute(Attribute.GENERIC_ATTACK_SPEED).setBaseValue(25.0D);
+            player.getAttribute(Attribute.ATTACK_SPEED).setBaseValue(25.0D);
             // 1. 获取玩家的 MAX_ABSORPTION 属性，并将其基础值设为一个足够大的数（例如20）
-            player.getAttribute(Attribute.GENERIC_MAX_ABSORPTION).setBaseValue(2048);
+//            player.getAttribute(Attribute.MAX_ABSORPTION).setBaseValue(2048);
             //todo 这样不行 本来伤害吸收就靠药水效果来决定最大值的
             //todo 但是天空使者不用给金心了 因为不会炸到自己 后面改成特判天空使者炸到自己 给金心增加技巧性
             player.setMaxHealth(40);
@@ -1729,7 +1729,7 @@ public class MyListener implements Listener {
                 if (undead_knight_damageTaken.containsKey(player.getUniqueId())) {
                     if (undead_knight_damageTaken.add(player.getUniqueId(), event.getDamage(), true) >= 14) {
                         undead_knight_damageTaken.put(player.getUniqueId(), null);
-                        player.getAttribute(Attribute.GENERIC_STEP_HEIGHT).setBaseValue(0.6);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
+                        player.getAttribute(Attribute.STEP_HEIGHT).setBaseValue(0.6);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
 //                        ArrayList<PotionEffect> removedPotionEffects = new ArrayList<>();
                         for (PotionEffect potionEffect : player.getActivePotionEffects()) {
                             if (potionEffect.getType().equals(PotionEffectType.SPEED)) {
@@ -3098,7 +3098,7 @@ public class MyListener implements Listener {
             getServer().getPluginManager().callEvent(new EntityRegainHealthEvent(victim, health, EntityRegainHealthEvent.RegainReason.CUSTOM));
         }
         healthPlayer += health;  // damage to player's health
-        if (0 < healthPlayer && healthPlayer < victim.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue()) {
+        if (0 < healthPlayer && healthPlayer < victim.getAttribute(Attribute.MAX_HEALTH).getValue()) {
             victim.setHealth(healthPlayer);
         }
         else if (healthPlayer <= 0) {

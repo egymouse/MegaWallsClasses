@@ -234,7 +234,7 @@ public final class MegaWallsClasses extends JavaPlugin {
         world.setGameRule(GameRule.FIRE_DAMAGE, true);  //防止神秘地图取消这俩
         world.setGameRule(GameRule.FALL_DAMAGE, true);
         world.setGameRule(GameRule.DROWNING_DAMAGE, true);
-        world.setGameRule(GameRule.SPAWN_CHUNK_RADIUS,  0);
+//        world.setGameRule(GameRule.SPAWN_CHUNK_RADIUS,  0);
 
 
         //newgamerule below

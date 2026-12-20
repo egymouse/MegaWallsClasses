@@ -373,7 +373,7 @@ public class PacketListener {
                             net.minecraft.world.level.Level nmsWorld = ((CraftWorld) world).getHandle();
                             net.minecraft.world.level.chunk.LevelChunk nmsChunk = nmsWorld.getChunk(0,0);  //x >> 4, z >> 4
                             BlockState blockState = nmsChunk.getBlockState(0,-64,0);
-                            Material material = CraftBlockData.fromData(blockState).getMaterial();
+                            Material material = CraftBlockData.createData(blockState).getMaterial();
                             int id = net.minecraft.world.level.block.Block.getId(blockState);
 //                        Block block1 = world.getBlockAt(0,0,0);
 //                        CraftBlock craftBlock = (CraftBlock) block1;

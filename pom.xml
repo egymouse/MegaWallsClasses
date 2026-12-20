@@ -12,7 +12,7 @@
     <name>MegaWallsClasses</name>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -125,10 +125,34 @@
 <!--            <version>1.21.1-R0.1-SNAPSHOT</version>-->
 <!--            <scope>provided</scope>-->
 <!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.purpurmc.purpur</groupId>-->
+<!--            <artifactId>purpur-api</artifactId>-->
+<!--            <version>1.21.1-R0.1-SNAPSHOT</version>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.purpurmc.purpur</groupId>
             <artifactId>purpur-api</artifactId>
-            <version>1.21.1-R0.1-SNAPSHOT</version>
+            <version>26.4.local-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+<!--        [26.2.build,)-->
+
+
+        <!-- Purpur 26.4 的服务端类带有类型批注（CraftEventFactory 的签名引用 Pair），
+             purpur-api 26.4 不再传递依赖 DataFixerUpper；缺少它时 javac 无法读取这些批注。 -->
+        <dependency>
+            <groupId>com.mojang</groupId>
+            <artifactId>datafixerupper</artifactId>
+            <version>11.0.22</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- 服务端类上的 @Nullable 等类型批注同样需要在编译类路径上。 -->
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>26.1.0</version>
             <scope>provided</scope>
         </dependency>
 <!--        <dependency>-->
@@ -142,7 +166,7 @@
             <artifactId>spigot-api</artifactId>
             <version>1.21-R0.1-SNAPSHOT</version>
             <scope>system</scope>
-            <systemPath>C:\MC_Server\mw_test\versions\1.21.1\purpur-1.21.1.jar</systemPath>
+            <systemPath>C:\MC_Server\mw_test\versions\26.4\purpur-26.4.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>org.ajls</groupId>
@@ -176,7 +200,7 @@
         <dependency>
             <groupId>org.geysermc.floodgate</groupId>
             <artifactId>api</artifactId>
-            <version>2.2.4-SNAPSHOT</version>
+            <version>2.2.5-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
 <!--        <dependency>-->

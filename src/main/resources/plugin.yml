@@ -1,7 +1,7 @@
 name: MegaWallsClasses
 version: '${project.version}'
 main: org.ajls.megawallsclasses.MegaWallsClasses
-api-version: '1.21'
+api-version: '26.4'
 commands:
   class:
     description: Change classes

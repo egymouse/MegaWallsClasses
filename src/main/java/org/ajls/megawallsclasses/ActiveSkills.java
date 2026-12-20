@@ -384,7 +384,7 @@ public class ActiveSkills {
     }
     public static void undead_knight_active_skill(Player player) {
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 160, 3, true, true));
-        player.getAttribute(Attribute.GENERIC_STEP_HEIGHT).setBaseValue(2);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
+        player.getAttribute(Attribute.STEP_HEIGHT).setBaseValue(2);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
         undead_knight_damageTaken.put(player.getUniqueId(), 0.0);
         BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
         scheduler.runTaskLater(MegaWallsClasses.getPlugin(), () -> {
@@ -394,7 +394,7 @@ public class ActiveSkills {
 //                task.cancel();
 //            }
 //            skeletonHorse.remove();
-            player.getAttribute(Attribute.GENERIC_STEP_HEIGHT).setBaseValue(0.6);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
+            player.getAttribute(Attribute.STEP_HEIGHT).setBaseValue(0.6);  //GENERIC_STEP_HEIGHT  STEP_HEIGHT
             undead_knight_damageTaken.put(player.getUniqueId(), null);
         }, 160L);
         /*
