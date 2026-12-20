@@ -215,7 +215,8 @@ public final class MegaWallsClasses extends JavaPlugin {
         getCommand("energetic").setExecutor(new Energetic());
         getCommand("ec").setExecutor(new ECCommand());
 
-        PacketListener.registerPacketListener();
+//        PacketListener.registerPacketListener();
+        //todo 把protocollib修复一下
 
         World world = getServer().getWorld("world");
         Configuration configuration = getConfig();

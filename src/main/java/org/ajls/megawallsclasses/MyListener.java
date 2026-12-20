@@ -1702,14 +1702,17 @@ public class MyListener implements Listener {
                 }
             }
             else if (ClassEnum.getClassEnumByPlayer(player) ==  ClassEnum.CAVE_SPIDER) {
-                int realFinalDamageHearts = (int) (realFinalDamage / 2);
-                if (realFinalDamageHearts > 4) {
-                    realFinalDamageHearts = 4;
+                if (event.getCause() == EntityDamageEvent.DamageCause.FALL) {
+                    int realFinalDamageHearts = (int) (realFinalDamage / 2);
+                    if (realFinalDamageHearts > 4) {
+                        realFinalDamageHearts = 4;
 
-                }
-                CaveSpiderClass.caveSpiderVenom.addClamp(playerUUID, realFinalDamageHearts);
-                if (realFinalDamageHearts > 0) {
-                    Cooldown.player_passiveSkill1Cooldown.put(playerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_COOLDOWN);
+                    }
+                    CaveSpiderClass.caveSpiderVenom.addClamp(playerUUID, realFinalDamageHearts);
+                    if (realFinalDamageHearts > 0) {
+                        Cooldown.player_passiveSkill1Cooldown.put(playerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_COOLDOWN);
+                    }
+
                 }
 
 

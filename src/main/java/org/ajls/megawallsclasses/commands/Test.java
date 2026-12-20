@@ -43,6 +43,8 @@ public class Test implements CommandExecutor {
             double t = player.getAbsorptionAmount();
             Bukkit.broadcastMessage(t+"");
 
+            player.damage(-100);
+
         }
 
         return true;
