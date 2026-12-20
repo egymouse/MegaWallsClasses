@@ -100,6 +100,9 @@ public class Cooldown {
                             player.sendMessage(ChatColor.YELLOW + "光环治疗4hp");
                             Cooldown.player_passiveSkill1Cooldown.put(uuid, 60*20);
                         }
+                        else if (classEnum == ClassEnum.CAVE_SPIDER) {
+                            CaveSpiderClass.caveSpiderVenom.put(uuid, 0);
+                        }
                     }
                     else if (index == 2) { //passive 2
                         switch (classIndex) {
@@ -343,7 +346,8 @@ public class Cooldown {
                         break;
                     case 217:
 
-                        p11 = getCooldownAmount(player, CaveSpiderClass.caveSpiderVenom, CaveSpiderClass.CAVE_SPIDER_VENOM_MAX, -1);
+                        p11 = getCooldownAmount(player, CaveSpiderClass.caveSpiderVenom, CaveSpiderClass.CAVE_SPIDER_VENOM_MAX, -1)
+                        + getCooldownTime(player, player_passiveSkill1Cooldown, false, ChatColor.GREEN, false);
                         p21 = getCooldownTime(player, player_passiveSkill2Cooldown, false, ChatColor.GREEN, false);
 //                        p22 =
                         if (true || player_passiveSkill2Cooldown.containsKey(player.getUniqueId())) {

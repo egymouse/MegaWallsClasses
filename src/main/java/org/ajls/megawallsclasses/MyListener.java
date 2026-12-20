@@ -1708,6 +1708,10 @@ public class MyListener implements Listener {
 
                 }
                 CaveSpiderClass.caveSpiderVenom.addClamp(playerUUID, realFinalDamageHearts);
+                if (realFinalDamageHearts > 0) {
+                    Cooldown.player_passiveSkill1Cooldown.put(playerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_COOLDOWN);
+                }
+
 
             }
             if (ClassU.getClass(player) == 5) {

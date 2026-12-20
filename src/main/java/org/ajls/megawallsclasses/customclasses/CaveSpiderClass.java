@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
@@ -83,6 +84,7 @@ public class CaveSpiderClass extends AbstractCustomClass{
         player.sendMessage(ChatColor.DARK_PURPLE + jumpType + " " + ChatColor.RED + "生命回复I 5s " +  ChatColor.GOLD + "伤害吸收I 5s");
         addEnergy(player, -100);
         caveSpiderVenom.put(playerUUID, CAVE_SPIDER_VENOM_MAX);
+        Cooldown.player_passiveSkill1Cooldown.put(playerUUID, CaveSpiderClass.CAVE_SPIDER_VENOM_COOLDOWN);
 //        caveSpiderFlyby.put(playerUUID, CAVE_SPIDER_VENOM_MAX);
 
 //        caveSpiderVenomTimestamp.put(playerUUID, 0);
@@ -101,6 +103,7 @@ public class CaveSpiderClass extends AbstractCustomClass{
 
     }
 
+    public static int CAVE_SPIDER_VENOM_COOLDOWN = 6*20;
 //    public static HashMapInteger<UUID> caveSpiderVenomTimestamp = new HashMapInteger<>();
     public static HashMapInteger<UUID> caveSpiderVenom = new HashMapInteger<>(CAVE_SPIDER_VENOM_MAX, 0); //todo 毒液只攻击只保留6秒
     public static HashMapInteger<UUID> caveSpiderFlyby = new HashMapInteger<>(CAVE_SPIDER_VENOM_MAX, 0, CAVE_SPIDER_VENOM_MAX);
