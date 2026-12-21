@@ -1762,64 +1762,7 @@ public class MyListener implements Listener {
 
 
 
-            if ((player.getInventory().getItemInHand().getType() == Material.TOTEM_OF_UNDYING || player.getInventory().getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) && !(event.getCause() == EntityDamageEvent.DamageCause.KILL || event.getCause() == EntityDamageEvent.DamageCause.VOID) ) {
-                //走原版逻辑爆图腾 call自定义totemPopEvent
-                //有图腾 且伤害不能穿透图腾
-            }
-            else {
-                boolean death = false;
-                if (playerHealthAfter == 0) {
-                    death = true;
-                }
-                else if (playerHealthAfter < 0) {
-                    death = true;
-                    player.sendMessage("Died with negative health" + playerHealthAfter);
-                }
 
-                if (playerClassEnum == ClassEnum.ANGEL) {
-                    if (death) {
-                        if (AngelClass.divineInterventionActivated.containsKey(playerUUID)) {
-                            death = false;
-                            event.setCancelled(true);
-                        }
-                        else {
-                            if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
-                                player.sendMessage(ChatColor.DARK_RED + "搏命挣扎");
-                                player.sendTitle(ChatColor.DARK_RED + "搏命挣扎", "");
-                                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 80, 0, false, false));
-                                AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
-                                AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedMergedLibTask<>() {
-                                    @Override
-                                    public void run() {
-                                        player.setInvulnerable(false);
-                                        playerDeathEvent(player);
-                                    }
-                                });
-                                death = false;
-                                event.setCancelled(true);
-                                player.setInvulnerable(true);
-                            }
-                        }
-
-                    }
-                }
-
-                if (death) {
-                    event.setCancelled(true);
-                    if (event instanceof EntityDamageByEntityEvent) {
-                        EntityDamageByEntityEvent entityDamageByEntityEvent = (EntityDamageByEntityEvent) event;
-                        Entity damagerEntity = entityDamageByEntityEvent.getEntity();
-                        if (damagerEntity instanceof Player damager) {
-                            ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
-                            if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
-                                addHealth(damager, 2);
-                                FoodAndSaturation.addSaturation(damager, 3);
-                            }
-                        }
-                    }
-                    playerDeathEvent(player);
-                }
-            }
         }
     }
 
@@ -2247,6 +2190,40 @@ public class MyListener implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
+        event.setCancelled(true);
+
+
+        ClassEnum playerClassEnum = getClassEnum(player);
+        UUID playerUUID = player.getUniqueId();
+        boolean death = true;
+        if (playerClassEnum == ClassEnum.ANGEL) {
+            if (AngelClass.divineInterventionActivated.containsKey(playerUUID)) {
+                death = false;
+            }
+            else {
+                if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+                    player.sendMessage(ChatColor.DARK_RED + "搏命挣扎");
+                    player.sendTitle(ChatColor.DARK_RED + "搏命挣扎", "");
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 80, 0, false, false));
+                    AngelClass.divineInterventionCooldown.put(playerUUID, AngelClass.getDivineInterventionCooldownOffset());
+                    AngelClass.divineInterventionActivated.put(playerUUID, 4 * 20, new KeyedMergedLibTask<>() {
+                        @Override
+                        public void run() {
+                            player.setInvulnerable(false);
+                            playerDeathEvent(player);
+                        }
+                    });
+                    death = false;
+                    player.setInvulnerable(true);
+                    player.setHealth(0.114514);
+                }
+            }
+        }
+
+        if (death) {
+            playerDeathEvent(player);
+        }
+        if (true) return;
         String teamName = getPlayerTeamName(player);
         registerPlayerDeath(player);
         player_deathLocation.put(player.getUniqueId(), player.getLocation());
