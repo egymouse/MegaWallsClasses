@@ -5,6 +5,7 @@ import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collections.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.lib.utils.LivingEntityU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
@@ -1065,13 +1066,7 @@ public class MyListener implements Listener {
 
                     }
                     else {
-                        if (!attacked.contains(victim.getUniqueId())) {
-                            attacked.add(victim.getUniqueId());
-                            BukkitScheduler scheduler = getServer().getScheduler();
-                            scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
-                                attacked.remove(victim.getUniqueId());
-                                // Do something
-                            }, 10L);
+                        if (!LivingEntityU.isInIFrame(victim)) {
                             if (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
                                 attackEnergyAccumulate(damager);
                                 attackedEnergyAccumulate(victim);
@@ -1245,12 +1240,7 @@ public class MyListener implements Listener {
                         UUID damagerUUID = damager.getUniqueId();
                         ClassEnum damagerClassEnum = ClassEnum.getClassEnumByPlayer(damager);
                         registerPlayerHit(victim, damager);
-                        if (!attacked.contains(victim.getUniqueId())) {
-                            attacked.add(victim.getUniqueId());
-                            scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
-                                attacked.remove(victim.getUniqueId());
-                                // Do something
-                            }, 10L);
+                        if (!LivingEntityU.isInIFrame(victim)) {
                             shootEnergyAccumulate(damager);
                             attackedEnergyAccumulate(victim);
                             if (getScore(damager, "class") == 15) {
