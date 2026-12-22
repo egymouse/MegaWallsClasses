@@ -11,6 +11,7 @@ import org.ajls.megawallsclasses.listeners.InventoryListener;
 import org.ajls.megawallsclasses.listeners.PlayerDropItemListener;
 import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListener;
 import org.ajls.megawallsclasses.packetlisteners.PacketListener;
+import org.ajls.megawallsclasses.packetlisteners.PacketListenerNew;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
@@ -216,6 +217,7 @@ public final class MegaWallsClasses extends JavaPlugin {
         getCommand("ec").setExecutor(new ECCommand());
 
 //        PacketListener.registerPacketListener();
+        PacketListenerNew.registerPacketListener();
         //todo 把protocollib修复一下
 
         World world = getServer().getWorld("world");
