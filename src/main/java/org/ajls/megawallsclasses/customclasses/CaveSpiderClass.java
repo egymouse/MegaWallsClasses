@@ -103,7 +103,7 @@ public class CaveSpiderClass extends AbstractCustomClass{
 
     }
 
-    public static int CAVE_SPIDER_VENOM_COOLDOWN = 6*20;
+    public static int CAVE_SPIDER_VENOM_COOLDOWN = 7*20;
 //    public static HashMapInteger<UUID> caveSpiderVenomTimestamp = new HashMapInteger<>();
     public static HashMapInteger<UUID> caveSpiderVenom = new HashMapInteger<>(CAVE_SPIDER_VENOM_MAX, 0); //todo 毒液只攻击只保留6秒
     public static HashMapInteger<UUID> caveSpiderFlyby = new HashMapInteger<>(CAVE_SPIDER_VENOM_MAX, 0, CAVE_SPIDER_VENOM_MAX);
