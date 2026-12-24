@@ -149,6 +149,11 @@ public class PassiveSkills {
     }
 
     public static void null_passive_skill_disable(Player player, int reason) {
+
+        // mode 0 冷却结束
+        // mode 1 完全隐身
+        // mode 2 显示手
+        // mode 3 暴露了
         UUID uuid = player.getUniqueId();
         int mode = nullInvisibilityMode.get(uuid);
         if (mode != 0 && mode < reason) {

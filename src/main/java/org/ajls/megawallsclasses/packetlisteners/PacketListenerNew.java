@@ -17,6 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 
 import java.util.ArrayList;
@@ -47,55 +48,52 @@ public class PacketListenerNew {
                     }
                 }
                 if (player == null) return;
+
+                Player receiver = event.getPlayer();
+                //如果需要根据receiver来决定是否替换需要 event.setPacket(packet = packet.deepClone());
+                //因为可能给两个玩家发的是同一个数据包，你修改后等于是两个玩家都修改了
                 boolean tf = ClassU.isTransformationMaster(player);
                 ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
 
-
-
-
-//                StructureModifier<ItemStack> itemModifier = packet.getItemModifier();
-//                for (int i = 0; i < itemModifier.size(); i++) {
-//                    ItemStack stack = itemModifier.read(i);
-//                    stack.setType(Material.AIR);
-//                }
-//
-//
-//                if (true) return;
-
-
-                ItemStack stackget = null;
                 for (int i = 0; i < list.size(); i++) {
-                    Pair pair = list.get(i);
-                    stackget = (ItemStack) pair.getSecond();
-                    EnumWrappers.ItemSlot itemSlot = (EnumWrappers.ItemSlot) pair.getFirst();
+                    Pair<EnumWrappers.ItemSlot, ItemStack> pair = list.get(i);
+                    ItemStack stackget = pair.getSecond();
+                    EnumWrappers.ItemSlot itemSlot = pair.getFirst();
                     if (stackget == null) {
                         Bukkit.broadcastMessage("PacketListener stackget is null");
                         continue;
                     }
+//                    Bukkit.broadcastMessage(stackget.getType() + " " + i);
                     if (stackget.equals(new ItemStack(Material.AIR))) continue;
                     ItemStack stack = stackget.clone();
                     //                                    ItemStack stack = stackget.clone(); //modify the cloned itemstack without interfere with the original item stack
                     boolean dontModify = false;  //直接用continue不就行了
-                    boolean isLeather = true;
+                    boolean toTeamColor = true;
                     if (!tf) {
-                        if (stackget.getItemMeta() == null) continue;
-                        if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
-                            if (ClassU.getClassEnum(player) == ClassEnum.NULL) {
+                        if (ClassU.getClassEnum(player) == ClassEnum.NULL) {
+                            if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
                                 PassiveSkills.null_passive_skill_disable(player, 2);
-
                             }
-                            continue;
+                            else {
+                                //todo 超出玩家视野范围再进入触发事件导致null隐身失效bug修复
+                            }
+//                            continue;  //todo 测试一下不continue可不可以，也就是我的世界只发更改的物品的包
+                        }
+
+                        else if (classEnum == ClassEnum.STEALTH_ASSASSIN) {
+                            if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
+                                //todo 搞专项匹配职业物品来显示，要不然全是空气太抽象了，比如武器就是铁剑，特殊道具就是空气，然后其他照常   还有幻变bug替换物品机制，比如特殊道具会不会吞物品以及特殊道具一直累积会怎么样，以及给石头隐藏metadata导致挖掘的无法合并
+                                stack = new ItemStack(Material.AIR);
+                                toTeamColor = false;  //移除dont modify并且加上isleather直接修好了幻变大师不隐藏手持的bug
+                            }
                         }
 
 
-                        // Only modify leather armor
-                        if (stack != null && Objects.requireNonNull(stack.getItemMeta()).getEnchants().isEmpty()) { //&& stack.getType().name().contains("IRON")
-                            // The problem turned out to be that certain Minecraft functions update
-                            // every player with the same packet for an equipment, whereas other
-                            // methods update the equipment with a different packet per player.
-                            // To fix this, we'll simply clone the packet before we modify it
-                            //                                event.setPacket(packet = packet.deepClone());
-                            //                                stack = packet.getItemModifier().read(0);
+                        ItemMeta meta = stack.getItemMeta();
+                        if (meta != null) {
+
+                        }
+                        if (Objects.requireNonNull(stack.getItemMeta()).getEnchants().isEmpty()) {
                             switch (stack.getType().name()) {
                                 case "IRON_HELMET":
                                     stack.setType(Material.LEATHER_HELMET);
@@ -121,18 +119,11 @@ public class PacketListenerNew {
                             dontModify = true;
                         }
                     }
-                    else if (classEnum == ClassEnum.STEALTH_ASSASSIN) {
-                        if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
-                            //todo 搞专项匹配职业物品来显示，要不然全是空气太抽象了，比如武器就是铁剑，特殊道具就是空气，然后其他照常   还有幻变bug替换物品机制，比如特殊道具会不会吞物品以及特殊道具一直累积会怎么样，以及给石头隐藏metadata导致挖掘的无法合并
-                            stack = new ItemStack(Material.AIR);
-                            isLeather = false;  //移除dont modify并且加上isleather直接修好了幻变大师不隐藏手持的bug
-                        }
-                    }
                     else {
                         if (itemSlot == EnumWrappers.ItemSlot.MAINHAND || itemSlot == EnumWrappers.ItemSlot.OFFHAND) {
                             //todo 搞专项匹配职业物品来显示，要不然全是空气太抽象了，比如武器就是铁剑，特殊道具就是空气，然后其他照常   还有幻变bug替换物品机制，比如特殊道具会不会吞物品以及特殊道具一直累积会怎么样，以及给石头隐藏metadata导致挖掘的无法合并
                             stack = new ItemStack(Material.AIR);
-                            isLeather = false;  //移除dont modify并且加上isleather直接修好了幻变大师不隐藏手持的bug
+                            toTeamColor = false;  //移除dont modify并且加上isleather直接修好了幻变大师不隐藏手持的bug
                         } else {
                             String name = stack.getType().name();
                             if (name.contains("HELMET")) {
@@ -152,15 +143,9 @@ public class PacketListenerNew {
                     }
 
 
-//                                                            Player player = event.getPlayer();
-                    //                            Entity entity = world.getEnti
-                    // Color that depends on the player's name
-                    //                                String recieverName = event.getPlayer().getName();
-                    //                            int color = recieverName.hashCode() & 0xFFFFFF;
-
                     // Change the color
-                    if (player != null && !dontModify) {
-                        if (isLeather) {
+                    if (!dontModify) {
+                        if (toTeamColor) {
                             LeatherArmorMeta meta = (LeatherArmorMeta) stack.getItemMeta();
                             if (meta.getColor().equals(Bukkit.getServer().getItemFactory().getDefaultLeatherColor())) {  //其实是多余的，因为stack是判断是铁后改成的皮革，必然是默认颜色
                                 meta.setColor(translateChatColorToColor(getPlayerTeamColor(player, false)));  //Color.fromBGR(color)
@@ -168,16 +153,8 @@ public class PacketListenerNew {
                             }
                         }
                         pair.setSecond(stack);
-                        list.set(i, pair);
-
                     }
-
                 }
-                packet.getSlotStackPairLists().write(0, list);
-                //                        }
-                //                        else {
-                //                            nullPassiveSkillDisable.remove(player.getUniqueId());
-                //                        }
 
             }
         });
