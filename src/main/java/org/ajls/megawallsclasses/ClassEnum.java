@@ -25,7 +25,7 @@ public enum ClassEnum {
     ENTITY_303(7, new Entity303Class()),
     CREEPER(8, new CreeperClass()),
     UNDEAD_KNIGHT(9, new UndeadKnightClass()),
-    DROWNKING(10, new DrownkingOldClass()), //DrownkingOldClass()
+    DROWNKING(10, new DrownkingClass()), //DrownkingOldClass()
     SPIDER(11, new SpiderClass()),
     SHAMAN(12, new ShamanClass()),
     SNOWMAN(13, new SnowmanClass()),

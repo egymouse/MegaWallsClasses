@@ -32,6 +32,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
+import static org.ajls.megawallsclasses.CustomEventsOld.playerDeathEvent;
 import static org.ajls.megawallsclasses.MegaWallsClasses.plugin;
 
 public class Test implements CommandExecutor {
@@ -44,6 +45,7 @@ public class Test implements CommandExecutor {
             Bukkit.broadcastMessage(t+"");
 
             player.damage(-100);
+//            playerDeathEvent(player);
 
         }
 

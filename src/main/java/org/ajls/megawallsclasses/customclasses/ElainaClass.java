@@ -37,7 +37,7 @@ public class ElainaClass extends AbstractCustomClass {
         });
         addClassItem(ItemKindE.ELAINA_POTION, () -> {
             return InitializeClass.elaina_potion();
-        });
+        }, 1, true);
 
 
 

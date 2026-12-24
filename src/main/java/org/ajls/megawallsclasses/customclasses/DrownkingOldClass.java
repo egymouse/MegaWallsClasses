@@ -37,16 +37,6 @@ public class DrownkingOldClass extends AbstractCustomClass{
         Player player = (Player) trident.getShooter();
         UUID playerUUID = player.getUniqueId();
 
-//        // 原代码：冷却 & 能量判断
-//        if (Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
-//            Cooldown.player_activeSkillCooldown.remove(playerUUID);
-//            ActiveSkills.activeTridents.add(tridentUUID);
-//        } else if (EnergyAccumulate.isFullEnergy(player)) {
-//            MyListener.activeSkill(player); // 调用你的主动技能，等价于你先开了主动再扔的三叉戟
-//            Cooldown.player_activeSkillCooldown.remove(playerUUID);
-//            ActiveSkills.activeTridents.add(tridentUUID);
-//        }
-
         // 原代码：占位符物品
         ItemStack placeholderItem = trident.getItemStack();  //todo 设计这些占位符物品能被忠诚识别
         placeholderItem.setType(Material.BRICK);
@@ -89,8 +79,7 @@ public class DrownkingOldClass extends AbstractCustomClass{
                     if (itemType.equals(ItemKindE.SWORD.id())) {
                         if (!found) {
                             found = true;
-                            ItemStack item = itemStack;
-                            player.getInventory().setItem(i, item);
+                            player.getInventory().setItem(i, itemStack);
 
                         }
                         else {
@@ -102,8 +91,7 @@ public class DrownkingOldClass extends AbstractCustomClass{
             }
         }
         if (!found) {
-            ItemStack item = itemStack;
-            player.getInventory().addItem(item);
+            player.getInventory().addItem(itemStack);
         }
     }
 

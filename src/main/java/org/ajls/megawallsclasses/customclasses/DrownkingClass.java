@@ -8,15 +8,15 @@ import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Trident;
+import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.scheduler.BukkitScheduler;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -71,6 +71,9 @@ public class DrownkingClass extends AbstractCustomClass {
         } else if (player.getInventory().getItemInOffHand().getType() == Material.TRIDENT) {
             player.getEquipment().setItemInOffHand(placeholderItem);
         }
+
+
+        // region 自定义区域描述
         //                if (player_offHandRightClickItem.get(playerUUID) != null) {  //ec的解决方法 直接存储是哪个快捷栏扔的三叉戟
 //                    if (player_offHandRightClickItem.get(playerUUID).getType() == Material.TRIDENT) {
 //                        drownking_tridentThrownSlot.put(player.getUniqueId(), -1);
@@ -169,6 +172,8 @@ public class DrownkingClass extends AbstractCustomClass {
 //                    }
 //                }
          */
+
+        // endregion
     }
 
     @Override

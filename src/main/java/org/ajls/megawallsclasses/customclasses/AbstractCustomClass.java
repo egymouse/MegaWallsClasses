@@ -122,14 +122,28 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     //记得补充从config读取和写入的代码，还有默认没用布局时候获取默认布局的代码（读取玩家的通用默认布局，然后加入职业默认物品的itemKind就行了）
     //todo 记得改成slot: itemKind:count的格式
     //todo 加入自动注册classDiff，排除鱿鱼药和魔女药就行，当然其实如果能区分职业加入的和其他形式获取（鱿鱼药开局自带）的就好了
+    //todo 后面加一个bool决定是否注入进classDiff就行 !!这会导致hashmap里面itemStack和method的itemStack不一样，也就是classDiff的问题 所以目前还是通过暴力注册classDiff来解决
     public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider) {
         addClassItem(itemKindI, itemStackProvider, 1);
     }
 
+
+
+
     public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider, int totalStacks) {  //如果没indexes就默认加入第一个空位
+        addClassItem(itemKindI, itemStackProvider, totalStacks, false);
+    }
+
+    public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider, int totalStacks, boolean noClassDiff) {  //如果没indexes就默认加入第一个空位
         ItemStack itemStack = itemStackProvider.getItemStack();
 // 注意：官方文档指出，服务器目前仅支持英语。若要支持其他语言，需要替换服务端jar内的语言文件。
         ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindI.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
+        if (!noClassDiff) {
+            ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+        }
+//        if (!ItemStackU.containsLore(itemStack, "elaina_potion") && !ItemStackU.containsLore(itemStack, "squid_potion")) {
+//            ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+//        }
         itemKind_itemStack.put(itemKindI, itemStack);
         classItemKind_totalStacks.put(itemKindI, totalStacks);
     }

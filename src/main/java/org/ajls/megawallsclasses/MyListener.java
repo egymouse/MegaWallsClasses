@@ -363,7 +363,7 @@ public class MyListener implements Listener {
     public void onTridentLoyaltyReturn(TridentLoyaltyReturnEvent event) {
         Player player = event.getPlayer();
         ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
-        if (classEnum == ClassEnum.DROWNKING) {
+        if (classEnum == ClassEnum.DROWNKING || classEnum == ClassEnum.GRAVITATIONAL_TURBULENCE) {
             if (event.canPickup()) return;
             ItemStack itemStack = event.getItem();
             event.getTrident().remove();
@@ -3033,6 +3033,8 @@ public class MyListener implements Listener {
         addHealth(entity,null,  health);
     }
 
+
+    //todo 直接用damageSourceAPI造成真伤就好了 原因写custom 就不用这个扎啤AddHealth了
     public static void addHealth(LivingEntity victim, LivingEntity damager, double health) {  //造成真伤的意思 //因为是真伤/回血所以不受神秘代码的阻拦，也就是不处理事件是否取消/伤害修改，只做通知好让职业加能量
         //todo hb力量单独处理
         double absorptionPlayer = victim.getAbsorptionAmount();
@@ -3078,6 +3080,7 @@ public class MyListener implements Listener {
         else if (healthPlayer <= 0) {
             if (victim instanceof Player) {
                 Player player = (Player) victim;
+                player.setHealth(0); //直接由death接管了
 //                playerDeathEvent(player);  //disabled because call event will handle death
             }
             else {

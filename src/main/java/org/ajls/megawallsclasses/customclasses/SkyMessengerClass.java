@@ -123,6 +123,8 @@ public class SkyMessengerClass extends AbstractCustomClass{
             firework.setItemMeta(fireworkMeta);
         }
 
+        ItemStackU.setStringPersistentData(firework, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+
         return firework;
     }
 

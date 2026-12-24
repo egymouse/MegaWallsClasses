@@ -1,8 +1,14 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.MyListener;
+import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Item;
@@ -13,6 +19,7 @@ import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
+import java.awt.*;
 import java.util.HashSet;
 import java.util.UUID;
 
@@ -22,41 +29,34 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
 
     @Override
     public ItemStack createClassSword() {
-        ItemStack trident = ClassItemFactory.classSword(Material.TRIDENT);
+        ItemStack trident = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.TRIDENT);
+        ItemStackU.setDisplayName(trident, Color.MAGENTA + "扣除生命为代价的三叉戟");
         trident.addEnchantment(Enchantment.LOYALTY, 2);
         return trident;
     }
 
-    @Override
-    public ItemStack createClassBow() {
-        ItemStack classBow = new ItemStack(Material.CROSSBOW);
-        return classBow;
-    }
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.CREEPER_HEAD);
+        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.ZOMBIE_HEAD);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_CHESTPLATE);
-        chestplate.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.DIAMOND_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
         ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_LEGGINGS);
-        leggings.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
-        boots.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.GOLDEN_BOOTS);
         return boots;
 
     }
@@ -66,10 +66,23 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
         return new ItemStack(Material.PUMPKIN_PIE, 64);
     }
 
+
+    @Override
+    public void initializeClassItems() {
+        addClassItem(() -> {
+            ItemStack snow_block_1 = new ItemStack(Material.MILK_BUCKET, 1);
+            ItemStackU.setStringPersistentData(snow_block_1, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+            return snow_block_1;
+        }, 3);
+
+
+
+    }
+
     @Override
     public ItemStack getClassSelectionItemStack() {
-        ItemStack itemStack = new ItemStack(Material.BARRIER, 1);
-        ItemStackU.setDisplayName(itemStack, "WIP,选的人是扎啤");
+        ItemStack itemStack = new ItemStack(Material.COAL_BLOCK, 1);
+        ItemStackU.setDisplayName(itemStack, "引力乱流");
         return itemStack;
     }
 
@@ -90,6 +103,13 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
         } else if (player.getInventory().getItemInOffHand().getType() == Material.TRIDENT) {
             player.getEquipment().setItemInOffHand(tridentItemStack);
         }
+
+//        MyListener.addHealth(player, -4);
+
+        DamageSource source = DamageSource.builder(DamageType.SPEAR) // 或 PLAYER_ATTACK
+                .build();
+        player.damage(4, source);  //模拟基岩版默认的damage 伤害能被盔甲挡 无击退
+        holeTridents.add(tridentUUID);
     }
 
 
@@ -111,4 +131,6 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
         DrownkingOldClass.tridentReturn(player, itemStack);
 
     }
+
+
 }

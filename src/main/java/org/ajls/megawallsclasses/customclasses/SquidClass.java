@@ -8,7 +8,7 @@ public class SquidClass extends AbstractCustomClass {
     public void initializeClassItems() {
         addClassItem(ItemKindE.SQUID_POTION, () -> {
             return ClassItemFactory.squidPotion();
-        });
+        }, 1, true);
 
 
 

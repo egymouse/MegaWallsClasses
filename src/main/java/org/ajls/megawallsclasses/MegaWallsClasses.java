@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import org.ajls.cactusgenerator.cosmetics.Bloody;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
@@ -439,6 +440,32 @@ public final class MegaWallsClasses extends JavaPlugin {
                 }
 
 
+
+            }
+            //onlinePlayerIteratorEnd
+            for (UUID tridentUUID : GravitationalTurbulenceClass.holeTridents) {
+                Trident trident = (Trident) Bukkit.getEntity(tridentUUID);
+                if (trident != null) {
+                    Player player = (Player) trident.getShooter();
+                    UUID playerUUID = player.getUniqueId();
+                    //execute @e[tag=hole] ~ ~ ~ particle minecraft:colored_flame_particle ~ ~ ~
+                    Location location = trident.getLocation();
+                    new ParticleBuilder(Particle.FLAME)
+                            .location(location)
+                            .count(5) // 粒子数量
+                            .offset(0.2, 0.2, 0.2) // 扩散范围
+//                            .data(Color.fromRGB(255, 100, 111)) // 尝试设置橙色，部分版本可能无效
+                            .speed(0)
+                            .spawn();
+
+//                    execute @e[tag=hole] ~ ~ ~ tp @e[scores={job=!37},type=!thrown_trident,r=4] @s
+                    for (Entity entity : trident.getNearbyEntities(4, 4, 4)) {
+                        if (entity != trident && entity.getUniqueId() != playerUUID) {
+                            entity.teleport(location);
+                        }
+                    }
+
+                }
 
             }
             Iterator<Map.Entry<Location, GhostRiderClass.GhostRiderBlockData>> it =

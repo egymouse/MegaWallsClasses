@@ -89,6 +89,8 @@ public class PacketListenerNew {
                         }
 
 
+
+                        //todo 不要替换手持物品
                         ItemMeta meta = stack.getItemMeta();
                         if (meta != null) {
 

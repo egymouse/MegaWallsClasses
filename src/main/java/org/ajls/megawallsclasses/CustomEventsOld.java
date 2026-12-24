@@ -62,8 +62,10 @@ public class CustomEventsOld {
         Rating.loser_winnerMap.settle(player);
 
 
-
+        //todo 处理player.setGameMode(GameMode.SPECTATOR);身体会往下一个身位的bug
         player.setGameMode(GameMode.SPECTATOR);
+
+
         player.setHealth(player.getMaxHealth());
 //        EnergyAccumulate.disableAutoEnergyAccumulation(player);
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_DEATH, 1, 1);  //ENTITY_PLAYER_HURT
