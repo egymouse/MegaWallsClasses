@@ -6,6 +6,7 @@ import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.ChatColor;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
@@ -30,7 +31,7 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
     @Override
     public ItemStack createClassSword() {
         ItemStack trident = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.TRIDENT);
-        ItemStackU.setDisplayName(trident, Color.MAGENTA + "扣除生命为代价的三叉戟");
+        ItemStackU.setDisplayName(trident, "扣除生命为代价的三叉戟");
         trident.addEnchantment(Enchantment.LOYALTY, 2);
         return trident;
     }

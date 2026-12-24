@@ -40,12 +40,8 @@ public class Test implements CommandExecutor {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (sender instanceof Player) {
             Player player = (Player) sender;
-            player.setAbsorptionAmount(9);
-            double t = player.getAbsorptionAmount();
-            Bukkit.broadcastMessage(t+"");
-
-            player.damage(-100);
-//            playerDeathEvent(player);
+            Warden warden = player.getLocation().getWorld().spawn(player.getLocation(), Warden.class);
+            warden.addPassenger(player);
 
         }
 

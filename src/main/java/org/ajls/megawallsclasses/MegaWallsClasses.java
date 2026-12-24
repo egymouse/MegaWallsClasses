@@ -8,6 +8,7 @@ import org.ajls.megawallsclasses.commands.*;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
 import org.ajls.megawallsclasses.listeners.DisableOffHandListener;
+import org.ajls.megawallsclasses.listeners.ImpalingListener;
 import org.ajls.megawallsclasses.listeners.InventoryListener;
 import org.ajls.megawallsclasses.listeners.PlayerDropItemListener;
 import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListener;
@@ -32,6 +33,8 @@ import org.bukkit.scoreboard.*;
 
 import javax.sound.midi.InvalidMidiDataException;
 import java.io.IOException;
+import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 
 import static org.ajls.megawallsclasses.ActiveSkills.block_moleBlockState;
@@ -155,6 +158,8 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 凋零骑士卡崩
     //todo 骷髅王重写
     //todo 默认java新版本力量，加入java老版本力量，基岩版力量，然后还有特殊增伤的增伤力量（就是可以自定义增伤比例），直接做到java老力量里面，这样就能适配秒掉了，还要和插件适配（比如蜘蛛打完4刀力量没了，这时候要手动清理）
+    //todo hook ClientboundSetEquipmentPacket 来call event
+    //todo 基岩版力量
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
@@ -172,6 +177,8 @@ public final class MegaWallsClasses extends JavaPlugin {
     //<html xmlns='http://www.w3.org/1999/xhtml'>
     //
     //<head>
+
+    private Path datapackPath;
     @Override
     public void onEnable() {
         // Plugin startup logic
@@ -182,6 +189,14 @@ public final class MegaWallsClasses extends JavaPlugin {
         //这行代码设置了一个“开关// ”（copyDefaults），告诉Bukkit的配置API：当从getConfig()读取一个不存在的配置项时，自动用插件JAR里config.yml的预设值去填充。
         //todo 我不知道，反正新增职业名称这段代码时实测根本没有copyDefaults，这怎么办（）
         saveConfig(); //保存到磁盘
+//
+//        // 1. 将 jar 内的 datapack 资源解压到插件数据目录
+//        try {
+//            datapackPath = getDataFolder().toPath().resolve("bedrock_impaling");
+//            extractResourceFolder("/datapack", datapackPath);
+//        } catch (IOException e) {
+//            getLogger().severe("数据包解压失败: " + e.getMessage());
+//        }
 
 //        getConfig().set("test", new ItemCount(ItemKind.ARROW, 12));
 //        saveConfig();
@@ -203,6 +218,7 @@ public final class MegaWallsClasses extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new InventoryListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerDropItemListener(), this);
         pluginManager.registerEvents(new DisableOffHandListener(), this);
+        pluginManager.registerEvents(new ImpalingListener(), this);
 
         new SpawnProtectionListener();
 
@@ -500,6 +516,29 @@ public final class MegaWallsClasses extends JavaPlugin {
             }
         }
     }
+
+//    // 工具方法：将 jar 内的资源目录复制到外部路径
+//    private void extractResourceFolder(String resourcePath, Path targetPath) throws IOException {
+//        if (!Files.exists(targetPath)) {
+//            Files.createDirectories(targetPath);
+//        }
+//
+//        try (FileSystem fs = FileSystems.newFileSystem(getClass().getResource(resourcePath).toURI(), this.getClass().getClassLoader())) {
+//            Path sourcePath = fs.getPath(resourcePath);
+//            Files.walkFileTree(sourcePath, new SimpleFileVisitor<Path>() {
+//                @Override
+//                public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+//                    Path relative = sourcePath.relativize(file);
+//                    Path targetFile = targetPath.resolve(relative.toString());
+//                    Files.createDirectories(targetFile.getParent());
+//                    Files.copy(file, targetFile, StandardCopyOption.REPLACE_EXISTING);
+//                    return FileVisitResult.CONTINUE;
+//                }
+//            });
+//        } catch (Exception e) {
+//            throw new IOException("资源目录解压失败", e);
+//        }
+//    }
 
 
     public static HashMap<Location, org.bukkit.block.BlockState> blockRegenWhenDisabled = new HashMap<>();

@@ -142,6 +142,13 @@
 
         <!-- Purpur 26.4 的服务端类带有类型批注（CraftEventFactory 的签名引用 Pair），
              purpur-api 26.4 不再传递依赖 DataFixerUpper；缺少它时 javac 无法读取这些批注。 -->
+
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.21.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
         <dependency>
             <groupId>com.mojang</groupId>
             <artifactId>datafixerupper</artifactId>

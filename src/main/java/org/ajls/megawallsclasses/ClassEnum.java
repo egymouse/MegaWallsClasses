@@ -70,6 +70,7 @@ public enum ClassEnum {
     POTION_MASTER(2012, new PotionMasterClass()),
     IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),
     SKY_MESSENGER(2014, new SkyMessengerClass()),
+    HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()),
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass()),

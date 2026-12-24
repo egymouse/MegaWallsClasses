@@ -127,7 +127,7 @@ public class MyListener implements Listener {
         Configuration configuration = plugin.getConfig();
         String playerName = player.getName();
         if(!player.hasPlayedBefore()) {
-            player.getAttribute(Attribute.ATTACK_SPEED).setBaseValue(25.0D);
+            player.getAttribute(Attribute.ATTACK_SPEED).setBaseValue(114514);  //25.0D 致敬我刚学插件的时候spigot社区的教程
             // 1. 获取玩家的 MAX_ABSORPTION 属性，并将其基础值设为一个足够大的数（例如20）
 //            player.getAttribute(Attribute.MAX_ABSORPTION).setBaseValue(2048);
             //todo 这样不行 本来伤害吸收就靠药水效果来决定最大值的
