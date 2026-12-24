@@ -108,8 +108,8 @@ public class PassiveSkills {
         //todo 解决玩家头顶自定义名称的问题
     }
 
-    public static void null_hide_armor(Player damager) {
-        nullInvisibilityPlayers.add(damager.getUniqueId());
+
+    public static void hide_armor(Player damager) {
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online != damager) {
                 ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();
@@ -146,6 +146,12 @@ public class PassiveSkills {
 //                        }
             }
         }
+
+    }
+    public static void null_hide_armor(Player damager) {
+        nullInvisibilityPlayers.add(damager.getUniqueId());
+        hide_armor(damager);
+
     }
 
     public static void null_passive_skill_disable(Player player, int reason) {

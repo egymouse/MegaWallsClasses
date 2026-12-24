@@ -156,6 +156,9 @@ public class EnergyAccumulate {
         else if (classEnum == ClassEnum.BLIGHT) {
             addEnergy(damager, 20);
         }
+        else if (classEnum == ClassEnum.ASSASSIN) {
+            SpiderEnergy.increment(damager, 2, 4, 10);
+        }
         testSkillReady(damager); //todo 代码设计太屎山了 全部改成addEnergy什么的，最好直接interface 直接用最爽了，implement的override好还是直接对Enum使用hashmap好呢？
     }
 

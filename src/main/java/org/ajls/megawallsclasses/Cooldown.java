@@ -207,6 +207,10 @@ public class Cooldown {
 
 //                PassiveSkills.refreshEquipmentPacket(player);
                         }
+                        else if (classEnum == ClassEnum.ASSASSIN) {
+                            PassiveSkills.refreshEquipmentPacket(player);
+                            player.removePotionEffect(PotionEffectType.INVISIBILITY);
+                        }
                     }
                     else if (index == 3) {
                     }

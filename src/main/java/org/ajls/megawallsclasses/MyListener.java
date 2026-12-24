@@ -1119,6 +1119,16 @@ public class MyListener implements Listener {
                                     damager.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
                                 }
                             }
+                            else if (damagerClassEnum == ClassEnum.ASSASSIN) {
+                                if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
+                                    int cd = Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                                    addHealth(victim, damager, Math.max((victim.getHealth() - victim.getMaxHealth())*0.125, 1) );
+                                    PassiveSkills.refreshEquipmentPacket(damager);
+                                    damager.removePotionEffect(PotionEffectType.INVISIBILITY);
+                                    EnergyAccumulate.addEnergy(damager, cd/5);
+                                }
+
+                            }
                             switch (getScore(damager, "class")) {
                                 case 2:
                                     herobrine_passive_skill_1(damager);
@@ -1261,6 +1271,14 @@ public class MyListener implements Listener {
                             if (damagerClassEnum == ClassEnum.WITHER_KNIGHT) {
                                 WitherKnightClass.witherTouchIncrement(damager, victim, true);
                                 addHealth(damager, Math.min(finalDamage*0.11, 1));
+                            }
+                            else if (damagerClassEnum == ClassEnum.ASSASSIN) {
+                                int cd = Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                                addHealth(victim, damager, Math.max((victim.getHealth() - victim.getMaxHealth())*0.125, 1) );
+                                addHealth(victim, damager, -2);
+                                PassiveSkills.refreshEquipmentPacket(damager);
+                                damager.removePotionEffect(PotionEffectType.INVISIBILITY);
+                                EnergyAccumulate.addEnergy(damager, cd/5);
                             }
 
                             switch (getScore(damager, "class")) {

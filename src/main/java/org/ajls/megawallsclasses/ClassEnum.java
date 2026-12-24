@@ -50,6 +50,7 @@ public enum ClassEnum {
 
 
 
+    ASSASSIN(303, new AssassinClass()),
     ANGEL(306, new AngelClass()),
     DRAGON(311, new DragonClass()),  //todo 改成每个玩家一个职业instance 存储在Playerdata里面
 
