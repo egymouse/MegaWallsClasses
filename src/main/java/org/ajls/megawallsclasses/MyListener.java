@@ -1073,6 +1073,7 @@ public class MyListener implements Listener {
                             }
                             else {
                                 Bukkit.broadcastMessage(event.getCause().name() + "不是EntityDamageEvent.DamageCause.ENTITY_ATTACK");
+                                //todo 修复指针爆炸触发被动
                             }
 
                             if (getScore(damager, "class") == 15) {
@@ -1211,6 +1212,16 @@ public class MyListener implements Listener {
                             if (victimClassEnum == ClassEnum.ANGEL) {
                                 AngelClass.tryAddDiscipline(victim, damager);
                             }
+                            else if (victimClassEnum == ClassEnum.ASSASSIN) {
+                                if (victim.isSneaking()) {
+                                    if (!Cooldown.player_passiveSkill1Cooldown.containsKey(victimUUID)) {
+                                        if (!Cooldown.player_activeSkillCooldown.containsKey(victimUUID)) {
+                                            Cooldown.player_passiveSkill1Cooldown.put(victimUUID, 10*20);
+                                            victim.teleport(damager.getLocation());
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -1281,6 +1292,24 @@ public class MyListener implements Listener {
                                 EnergyAccumulate.addEnergy(damager, cd/5);
                             }
 
+                            if (getScore(damager, "class") == 9) {
+                                if (!Cooldown.player_passiveSkill1Cooldown.containsKey(damager.getUniqueId())) {
+                                    victim.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 100, 2, true, true));
+                                    victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100 , 0, true, true));
+//                            victim.setMetadata("PassiveSkill1", new FixedMetadataValue(plugin, MegaWallsClasses.time));
+                                    Cooldown.player_passiveSkill1Cooldown.put(damager.getUniqueId(), 170);
+                                }
+                                else {
+                                    damager.sendMessage(String.valueOf(Cooldown.player_passiveSkill1Cooldown.get(damager.getUniqueId())));
+                                }
+                            }
+                            else if (getClassEnum(damager) == ClassEnum.ENTITY_303) {  // not sure counts if someone hit the enemy first
+                                if (random(1, 100) <= 35) {
+                                    victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 30, 2, true, true));
+                                    damager.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 50, 2, true, true));
+                                }
+                            }
+
                             switch (getScore(damager, "class")) {
                                 case 2:
                                     herobrine_passive_skill_1(damager);
@@ -1326,24 +1355,20 @@ public class MyListener implements Listener {
                                     break;
                             }
 
+                            if (victimClassEnum == ClassEnum.ASSASSIN) {
+                                if (victim.isSneaking()) {
+                                    if (!Cooldown.player_passiveSkill1Cooldown.containsKey(victimUUID)) {
+                                        if (!Cooldown.player_activeSkillCooldown.containsKey(victimUUID)) {
+                                            if (victim.getLocation().distanceSquared(damager.getLocation()) < 25*25) {
+                                                Cooldown.player_passiveSkill1Cooldown.put(victimUUID, 10*20);
+                                                victim.teleport(damager.getLocation());
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
 //                            testSkillReady(victim);
-                        }
-                        if (getScore(damager, "class") == 9) {
-                            if (!Cooldown.player_passiveSkill1Cooldown.containsKey(damager.getUniqueId())) {
-                                victim.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 100, 2, true, true));
-                                victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100 , 0, true, true));
-//                            victim.setMetadata("PassiveSkill1", new FixedMetadataValue(plugin, MegaWallsClasses.time));
-                                Cooldown.player_passiveSkill1Cooldown.put(damager.getUniqueId(), 170);
-                            }
-                            else {
-                                damager.sendMessage(String.valueOf(Cooldown.player_passiveSkill1Cooldown.get(damager.getUniqueId())));
-                            }
-                        }
-                        else if (getClassEnum(damager) == ClassEnum.ENTITY_303) {  // not sure counts if someone hit the enemy first
-                            if (random(1, 100) <= 35) {
-                                victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 30, 2, true, true));
-                                damager.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 50, 2, true, true));
-                            }
                         }
                     }
                 }

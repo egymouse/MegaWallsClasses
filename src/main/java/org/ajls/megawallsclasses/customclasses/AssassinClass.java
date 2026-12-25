@@ -1,5 +1,8 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.collections.NestedMap;
+import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.PassiveSkills;
@@ -13,9 +16,14 @@ import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.UUID;
 
 public class AssassinClass extends AbstractCustomClass{
+
+
+    public static HashMap<UUID, ArrayList<MergedLibTask>>
 
     @Override
     public ItemStack createClassSword() {
@@ -72,6 +80,21 @@ public class AssassinClass extends AbstractCustomClass{
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 12*20, 0, false, false));
         PassiveSkills.hide_armor(player);
         return true;
+
+    }
+
+
+    public static class AssassinMergedLibTask extends MergedLibTask {
+        public int getDamage() {
+            return damage;
+        }
+
+        public void setDamage(int damage) {
+            this.damage = damage;
+        }
+
+        public int damage;
+
 
     }
 
