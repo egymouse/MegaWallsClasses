@@ -422,10 +422,10 @@ public class Cooldown {
                         if (damage >= 5) {
                             defaultColor = ChatColor.GREEN;
                         }
-//                        DecimalFormat format = new DecimalFormat("0.#");
-//
-//                        String damageString = format.format(damage);
-                        p21 =   " " + defaultColor + damage + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + "6";
+                        DecimalFormat format = new DecimalFormat("0.#");
+
+                        String damageString = format.format(damage);
+                        p21 =   " " + defaultColor + damageString + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + "6";
                     }
 
                 }
