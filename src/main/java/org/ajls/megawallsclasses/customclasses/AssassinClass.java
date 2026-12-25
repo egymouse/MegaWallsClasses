@@ -37,7 +37,7 @@ public class AssassinClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.classItem(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.PROTECTION, 1);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 2);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 2);
