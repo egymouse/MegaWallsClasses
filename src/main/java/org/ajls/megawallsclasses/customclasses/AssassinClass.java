@@ -5,10 +5,12 @@ import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.Cooldown;
+import org.ajls.megawallsclasses.EnergyAccumulate;
 import org.ajls.megawallsclasses.PassiveSkills;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -74,12 +76,15 @@ public class AssassinClass extends AbstractCustomClass{
 
     @Override
     public boolean activeSkill(Player player) {
+        EnergyAccumulate.addEnergy(player, -100);
         UUID uuid = player.getUniqueId();
         Cooldown.player_activeSkillCooldown.put(uuid, 12*20);
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 12*20, 0, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 12*20, 0, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 12*20, 0, false, false));
         PassiveSkills.hide_armor(player);
+
+        player.playSound(player.getLocation(), Sound.ENTITY_WITHER_AMBIENT, 1, 1);
         return true;
 
     }
