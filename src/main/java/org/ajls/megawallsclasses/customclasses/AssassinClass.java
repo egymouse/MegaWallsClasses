@@ -24,6 +24,7 @@ public class AssassinClass extends AbstractCustomClass{
 
 
     public static HashMap<UUID, HandleStore<AssassinMergedLibTask>> master_brewing = new HashMap<>();
+    public static HashMap<UUID, Double> master_brewing_damage = new HashMap<>();
 
     @Override
     public ItemStack createClassSword() {
@@ -106,6 +107,7 @@ public class AssassinClass extends AbstractCustomClass{
             this.assassinUUID = assassinUUID;
             setInt(Bukkit.getCurrentTick() + 20);
             LibScheduler.registerTask(this);
+            master_brewing_damage.put(assassinUUID, master_brewing_damage.getOrDefault(assassinUUID, 0d) + damage);
         }
         public double getDamage() {
             return damage;
@@ -122,6 +124,13 @@ public class AssassinClass extends AbstractCustomClass{
             LibScheduler.unregisterTask(this);
             HandleStore<AssassinMergedLibTask> handleStore = master_brewing.get(assassinUUID);
             handleStore.remove(handle);
+            double newTotalDamage = master_brewing_damage.get(assassinUUID) - damage;
+            if (newTotalDamage < 1e-4) {
+                master_brewing_damage.remove(assassinUUID);
+            }
+            else {
+                master_brewing_damage.put(assassinUUID, master_brewing_damage.get(assassinUUID) - damage);
+            }
         }
 
 
