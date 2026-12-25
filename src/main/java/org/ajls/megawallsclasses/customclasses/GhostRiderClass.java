@@ -1,7 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.collections.HashBiMap;
+import org.ajls.lib.collection.HashBiMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;

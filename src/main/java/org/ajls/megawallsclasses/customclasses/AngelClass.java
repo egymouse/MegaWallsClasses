@@ -1,10 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.advanced.HaxhMap;
-import org.ajls.lib.advanced.hashMap.HaxhMapTimes;
-import org.ajls.lib.collections.HashBiSetMultimap;
-import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.collection.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
@@ -14,7 +11,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.UUID;

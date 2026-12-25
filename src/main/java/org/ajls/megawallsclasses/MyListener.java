@@ -2,7 +2,7 @@ package org.ajls.megawallsclasses;
 
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.collections.HashManyToOneMap;
+import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.LivingEntityU;

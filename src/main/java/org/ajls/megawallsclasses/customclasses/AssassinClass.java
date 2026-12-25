@@ -1,13 +1,10 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import org.ajls.lib.collections.NestedMap;
-import org.ajls.lib.collections.TimestampMap;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.PassiveSkills;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;

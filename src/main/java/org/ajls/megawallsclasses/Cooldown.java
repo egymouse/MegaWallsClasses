@@ -4,7 +4,7 @@ import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
-import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.collection.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;

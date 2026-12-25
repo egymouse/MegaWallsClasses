@@ -1,6 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import org.ajls.lib.collections.HashManyToOneMap;
+import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;

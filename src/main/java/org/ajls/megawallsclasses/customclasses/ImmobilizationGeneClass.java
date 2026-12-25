@@ -1,6 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import org.ajls.lib.collections.TimestampMap;
+import org.ajls.lib.collection.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
