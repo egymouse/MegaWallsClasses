@@ -1,10 +1,13 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.lib.collection.HandleStore;
+import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.Cooldown;
 import org.ajls.megawallsclasses.PassiveSkills;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -20,7 +23,7 @@ import java.util.UUID;
 public class AssassinClass extends AbstractCustomClass{
 
 
-    public static HashMap<UUID, ArrayList<MergedLibTask>>
+    public static HashMap<UUID, HandleStore<AssassinMergedLibTask>> master_brewing = new HashMap<>();
 
     @Override
     public ItemStack createClassSword() {
@@ -82,7 +85,29 @@ public class AssassinClass extends AbstractCustomClass{
 
 
     public static class AssassinMergedLibTask extends MergedLibTask {
-        public int getDamage() {
+        public UUID assassinUUID;
+
+        public int getHandle() {
+            return handle;
+        }
+
+        public void setHandle(int handle) {
+            this.handle = handle;
+        }
+
+        public void setDamage(double damage) {
+            this.damage = damage;
+        }
+
+        public int handle;
+
+        public AssassinMergedLibTask(UUID assassinUUID, double damage) {
+            this.damage = damage;
+            this.assassinUUID = assassinUUID;
+            setInt(Bukkit.getCurrentTick() + 20);
+            LibScheduler.registerTask(this);
+        }
+        public double getDamage() {
             return damage;
         }
 
@@ -90,7 +115,14 @@ public class AssassinClass extends AbstractCustomClass{
             this.damage = damage;
         }
 
-        public int damage;
+        public double damage;
+
+        @Override
+        public void run() {
+            LibScheduler.unregisterTask(this);
+            HandleStore<AssassinMergedLibTask> handleStore = master_brewing.get(assassinUUID);
+            handleStore.remove(handle);
+        }
 
 
     }

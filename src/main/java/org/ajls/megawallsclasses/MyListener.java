@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses;
 
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.lib.collection.HandleStore;
 import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
@@ -1020,6 +1021,7 @@ public class MyListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onPlayerDamagePlayer(EntityDamageByEntityEvent event) {  //TODO: add team check plugin to disable friendly fire
         if (event.getDamage() <= 0.1) return; //damage that causes kb effect
+        //todo 自定义damageSource/damageType/damageCause标识符来区分kb伤害还是真实的0伤害（比如职业特性）
         double finalDamage = org.ajls.lib.utils.EventU.getFinalDamage(event);
         Entity victimEntity = event.getEntity();
         Entity damagerEntity = event.getDamager();
@@ -1785,6 +1787,21 @@ public class MyListener implements Listener {
 //                        player.removeP
 
                     };
+                }
+            }
+            else if (playerClassEnum == ClassEnum.ASSASSIN) {
+                if (realFinalDamage != 0) {
+                    HandleStore<AssassinClass.AssassinMergedLibTask> handleStore;
+                    if (!AssassinClass.master_brewing.containsKey(playerUUID)) {
+                        handleStore = new HandleStore<>(8);
+                        AssassinClass.master_brewing.put(playerUUID, handleStore);
+                    }
+                    else {
+                        handleStore = AssassinClass.master_brewing.get(playerUUID);
+                    }
+                    AssassinClass.AssassinMergedLibTask assassinMergedLibTask = new AssassinClass.AssassinMergedLibTask(playerUUID, realFinalDamage);
+                    int handle = handleStore.add(assassinMergedLibTask);
+                    assassinMergedLibTask.setHandle(handle);
                 }
             }
 

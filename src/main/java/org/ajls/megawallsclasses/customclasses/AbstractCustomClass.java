@@ -79,6 +79,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
                 //say 有bug
                 int freeSlot = findFirstFreeSlot(inventoryLayout);
                 inventoryLayout.setSlot(freeSlot, itemKindE, itemStack.getAmount());
+                throw new RuntimeException("你注册不是None的职业也读不到默认inventoryLayout啊bruh，真应该改成static的");
             }
 
         }
