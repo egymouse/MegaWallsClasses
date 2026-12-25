@@ -107,7 +107,15 @@ public class AssassinClass extends AbstractCustomClass{
             this.assassinUUID = assassinUUID;
             setInt(Bukkit.getCurrentTick() + 20);
             LibScheduler.registerTask(this);
-            master_brewing_damage.put(assassinUUID, master_brewing_damage.getOrDefault(assassinUUID, 0d) + damage);
+            double totalDamage = master_brewing_damage.getOrDefault(assassinUUID, 0d) + damage;
+            master_brewing_damage.put(assassinUUID, totalDamage);
+
+            if (totalDamage >= 6) {  //取不取等呢 好难办啊
+                Cooldown.player_passiveSkill2Cooldown.put(assassinUUID, 15*20);
+                Bukkit.getPlayer(assassinUUID).addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 3*20, 2, true, true));
+                //todo 业务逻辑分离 把这个改到MyListener那里直接就有player了
+
+            }
         }
         public double getDamage() {
             return damage;

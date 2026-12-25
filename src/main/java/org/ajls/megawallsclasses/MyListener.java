@@ -1791,17 +1791,19 @@ public class MyListener implements Listener {
             }
             else if (playerClassEnum == ClassEnum.ASSASSIN) {
                 if (realFinalDamage != 0) {
-                    HandleStore<AssassinClass.AssassinMergedLibTask> handleStore;
-                    if (!AssassinClass.master_brewing.containsKey(playerUUID)) {
-                        handleStore = new HandleStore<>(8);
-                        AssassinClass.master_brewing.put(playerUUID, handleStore);
+                    if (!Cooldown.player_passiveSkill2Cooldown.containsKey(playerUUID)) {
+                        HandleStore<AssassinClass.AssassinMergedLibTask> handleStore;
+                        if (!AssassinClass.master_brewing.containsKey(playerUUID)) {
+                            handleStore = new HandleStore<>(8);
+                            AssassinClass.master_brewing.put(playerUUID, handleStore);
+                        }
+                        else {
+                            handleStore = AssassinClass.master_brewing.get(playerUUID);
+                        }
+                        AssassinClass.AssassinMergedLibTask assassinMergedLibTask = new AssassinClass.AssassinMergedLibTask(playerUUID, realFinalDamage);
+                        int handle = handleStore.add(assassinMergedLibTask);
+                        assassinMergedLibTask.setHandle(handle);
                     }
-                    else {
-                        handleStore = AssassinClass.master_brewing.get(playerUUID);
-                    }
-                    AssassinClass.AssassinMergedLibTask assassinMergedLibTask = new AssassinClass.AssassinMergedLibTask(playerUUID, realFinalDamage);
-                    int handle = handleStore.add(assassinMergedLibTask);
-                    assassinMergedLibTask.setHandle(handle);
                 }
             }
 

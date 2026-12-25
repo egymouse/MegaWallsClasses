@@ -287,6 +287,11 @@ public class Cooldown {
         else if (staticClassEnum == ClassEnum.BLIGHT) {
             a1c = ChatColor.DARK_GRAY + "枯萎腐败";
         }
+        else if (staticClassEnum == ClassEnum.ASSASSIN) {
+            a1c = ChatColor.DARK_GRAY + "暗影披风";
+            p1c = ChatColor.GRAY + " 暗影步伐";
+            p2c = ChatColor.RED + " 大师酿造";
+        }
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
@@ -360,18 +365,20 @@ public class Cooldown {
                         break;
                     case 306:
                         if (AngelClass.divineInterventionActivated.containsKey(uuid)) {
+                            //搏命挣扎关天大事优先显示
                             a11 = getCooldownTime(player, AngelClass.divineInterventionActivated, true, ChatColor.DARK_RED, false, false);
                         }
                         else {
-                            if (AngelClass.divineInterventionCooldown.containsKey(uuid)) {
-                                defaultColor = ChatColor.GOLD;
-                            }
-                            else {
-                                defaultColor = ChatColor.GREEN;
-                            }
-//                        a11 = getAngelDisciplineAmount(player);
-                            if (Cooldown.player_activeSkillCooldown.containsKey(uuid)) {
 
+
+                            if (Cooldown.player_activeSkillCooldown.containsKey(uuid)) {
+                                //开启大招不显示干预冷却，通过颜色区分
+                                if (AngelClass.divineInterventionCooldown.containsKey(uuid)) {
+                                    defaultColor = ChatColor.GOLD;
+                                }
+                                else {
+                                    defaultColor = ChatColor.GREEN;
+                                }
                                 a11 = getCooldownTime(player, player_activeSkillCooldown, true, defaultColor, false, false);
                             }
                             else {
@@ -399,6 +406,25 @@ public class Cooldown {
                 }
                 else if (playerClassEnum == ClassEnum.BLIGHT) {
                     a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.RED, true, false);
+                }
+                else if (staticClassEnum == ClassEnum.ASSASSIN) {
+                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true, false);
+                    p11 = getCooldownTime(player, player_passiveSkill1Cooldown, true, ChatColor.RED, false, false);
+                    if (player_passiveSkill2Cooldown.containsKey(uuid)) {
+                        p21 = getCooldownTime(player, player_passiveSkill2Cooldown, true, ChatColor.RED, false, false);
+                    }
+                    else {
+                        double damage = AssassinClass.master_brewing_damage.getOrDefault(uuid, 0d);
+                        ChatColor defaultColor = ChatColor.RED;
+                        if (damage >= 3) {
+                            defaultColor = ChatColor.YELLOW;
+                        }
+                        if (damage >= 5) {
+                            defaultColor = ChatColor.GREEN;
+                        }
+                        p21 =   " " + defaultColor + String.valueOf(AssassinClass.master_brewing_damage.getOrDefault(uuid, 0d)) + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + "6";
+                    }
+
                 }
 
                 //todo 用list来存储这些吧，这样也好分辨什么时候需要空格，未设置的c就跳过，相邻两个自动加空格
@@ -486,6 +512,9 @@ public class Cooldown {
     }
 
 
+//    public static String getCooldownAmount(double amount, int cap) {
+//
+//    }
     public static String getCooldownAmount(int cooldown, int cap, int ready) {
         String p1n = ChatColor.GREEN + " ✔";
         if (cooldown != ready) {
