@@ -31,6 +31,9 @@ public class LayoutRepository {
     }
 
     public static InventoryLayout loadClassLayout(Player player, int classId) {
+
+
+        //todo 如果commonLayout的速度药（刺客）在这里其实是空气需要特判，让它加载一个寂寞
         String path = "inventory_layouts.players." + player.getUniqueId() + ".classes." + classId;
         path = "class_inventory_order."  + player.getName() + "." + classId;
 

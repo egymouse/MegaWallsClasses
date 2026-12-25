@@ -1125,7 +1125,7 @@ public class MyListener implements Listener {
                             else if (damagerClassEnum == ClassEnum.ASSASSIN) {
                                 if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
                                     int cd = Cooldown.player_activeSkillCooldown.remove(damagerUUID);
-                                    addHealth(victim, damager, Math.max((victim.getHealth() - victim.getMaxHealth())*0.125, 1) );
+                                    addHealth(victim, damager, Math.min((victim.getHealth() - victim.getMaxHealth())*0.125, -1) );
                                     PassiveSkills.refreshEquipmentPacket(damager);
                                     damager.removePotionEffect(PotionEffectType.INVISIBILITY);
                                     EnergyAccumulate.addEnergy(damager, cd/5);

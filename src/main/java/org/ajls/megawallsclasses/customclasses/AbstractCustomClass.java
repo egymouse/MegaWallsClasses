@@ -70,8 +70,12 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
             ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
             //todo asn的速度药是空的，没有meta，setPDC怎么解决
         }
-
+        else {
+            throw new RuntimeException("物品别扔air，扔brick");
+        }
         itemKind_itemStack.put(itemKindE, itemStack);
+
+
 
         if (this.classEnum == ClassEnum.NONE) {
             if (indexes != null && indexes.length > 0) {

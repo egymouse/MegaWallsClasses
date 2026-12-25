@@ -47,7 +47,8 @@ public class AssassinClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createSpeedPotion() {
-        return new ItemStack(Material.AIR, 1);
+        return ItemStackU.setDisplayName(new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE, 1), "滚木");
+        //todo 只是占位符，主要是air太多问题了，比如没有pdc，还有注册进哈希表和后面职业物品添加占air位置逻辑混合
 //        return ClassItemFactory.speedPotion(
 //                getSpeedPotionDurationTicks(),
 //                getSpeedPotionAmplifier(),
@@ -61,8 +62,9 @@ public class AssassinClass extends AbstractCustomClass{
         ItemStack itemStack = new ItemStack(Material.POTION, 5);
         itemStack.getItemMeta().setMaxStackSize(5);
         PotionMeta  meta = (PotionMeta) itemStack.getItemMeta();
-        meta.addCustomEffect(new PotionEffect(PotionEffectType.SPEED, 1, 120, false, true), true);
-        meta.addCustomEffect(new PotionEffect(PotionEffectType.REGENERATION, 2, 120, false, true), true);
+        meta.addCustomEffect(new PotionEffect(PotionEffectType.SPEED, 120, 1, false, true), true);
+        meta.addCustomEffect(new PotionEffect(PotionEffectType.REGENERATION, 120, 2, false, true), true);
+        itemStack.setItemMeta(meta);
         return itemStack;
 
     }
