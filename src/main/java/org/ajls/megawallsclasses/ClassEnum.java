@@ -72,6 +72,8 @@ public enum ClassEnum {
     IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),
     SKY_MESSENGER(2014, new SkyMessengerClass()),
     HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()),
+    LASER_EYE(2016, new LaserEyeClass()),
+    ENCHANTMENT_PIONEER(2017, new EnchantmentPioneerClass()),
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass()),

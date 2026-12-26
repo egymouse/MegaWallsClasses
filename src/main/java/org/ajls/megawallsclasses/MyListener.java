@@ -1132,6 +1132,8 @@ public class MyListener implements Listener {
                                 }
 
                             }
+
+
                             switch (getScore(damager, "class")) {
                                 case 2:
                                     herobrine_passive_skill_1(damager);
@@ -1241,6 +1243,10 @@ public class MyListener implements Listener {
                     }
                     else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.IMMOBILIZATION_GENE)) {
                         ImmobilizationGeneClass.immobilizedPlayers_timestamp.put(victimUUID, 20);
+                    }
+                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.ENCHANTMENT_PIONEER)) {
+                        EnchantmentPioneerClass.upgrade(damager);
+
                     }
 
 

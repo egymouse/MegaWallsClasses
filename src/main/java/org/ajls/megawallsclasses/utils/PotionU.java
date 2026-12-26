@@ -2,7 +2,9 @@ package org.ajls.megawallsclasses.utils;
 
 import org.bukkit.Color;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
 
 public class PotionU {
     public static int getDuration(ItemStack itemStack, int index) {
