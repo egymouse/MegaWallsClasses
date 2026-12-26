@@ -74,6 +74,7 @@ public enum ClassEnum {
     HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()),
     LASER_EYE(2016, new LaserEyeClass()),
     ENCHANTMENT_PIONEER(2017, new EnchantmentPioneerClass()),
+    SKELETON_KNIGHT(2018, new SkeletonKnightClass()),
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass()),

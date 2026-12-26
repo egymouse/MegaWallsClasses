@@ -21,6 +21,7 @@ import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
@@ -331,7 +332,8 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         ItemStack chestplate = creatClassChestplate();
         ItemStack leggings = creatClassLeggings();
         ItemStack boots = creatClassBoots();
-        Inventory inventory = player.getInventory();
+        ItemStack offhand = createClassOffhand();
+        PlayerInventory inventory = player.getInventory();
         EntityEquipment entityEquipment = player.getEquipment();
         if (!containsLore(helmet, "dont_load")) {
             player.getInventory().setHelmet(helmet);
@@ -345,6 +347,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         if (!containsLore(boots, "dont_load")) {
             player.getInventory().setBoots(boots);
         }
+        player.getInventory().setItemInOffHand(offhand);
         initializePermanentPotionEffects(player);
     }
 
@@ -375,6 +378,10 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         setClassItem(helmet);
         addLore(helmet, "dont_load");
         return helmet;
+    }
+
+    public ItemStack createClassOffhand() {
+        return new ItemStack(Material.AIR, 1);
     }
 
 

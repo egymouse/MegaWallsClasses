@@ -52,6 +52,7 @@ public class ImmobilizationGeneClass extends AbstractCustomClass{
 
     @Override
     public void initializeClassItems() {
+        //todo 加入治疗箭
 //        addClassItem(() -> {
 //            ItemStack tippedArrow = new ItemStack(Material.ARROW, 64);
 //            PotionMeta potionMeta = (PotionMeta) tippedArrow.getItemMeta();

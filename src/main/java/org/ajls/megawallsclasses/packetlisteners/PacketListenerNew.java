@@ -15,13 +15,16 @@ import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.PassiveSkills;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import static org.ajls.megawallsclasses.ColorAndChatColor.translateChatColorToColor;
@@ -66,6 +69,13 @@ public class PacketListenerNew {
 //                    Bukkit.broadcastMessage(stackget.getType() + " " + i);
                     if (stackget.equals(new ItemStack(Material.AIR))) continue;
                     ItemStack stack = stackget.clone();
+//                    for (Map.Entry<Enchantment, Integer> entry: stack.getEnchants().entrySet()) {
+//                        int value = entry.getValue();
+//                        if (value > 255) {
+//                            entry.setValue(255);
+//                        }
+//                    }
+                    //todo 欺骗客户端让客户端兼容不正常的附魔(256)
                     //                                    ItemStack stack = stackget.clone(); //modify the cloned itemstack without interfere with the original item stack
                     boolean dontModify = false;  //直接用continue不就行了
                     boolean toTeamColor = true;

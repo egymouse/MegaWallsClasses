@@ -158,6 +158,8 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 凋零骑士卡崩
     //todo 骷髅王重写
     //todo 默认java新版本力量，加入java老版本力量，基岩版力量，然后还有特殊增伤的增伤力量（就是可以自定义增伤比例），直接做到java老力量里面，这样就能适配秒掉了，还要和插件适配（比如蜘蛛打完4刀力量没了，这时候要手动清理）
+    //todo 基岩版附魔逻辑给超能力职业战争和jojo职业
+    //todo 高版本伤害逻辑给布吉岛职业战争
     //todo hook ClientboundSetEquipmentPacket 来call event
     //todo 基岩版力量
     //
