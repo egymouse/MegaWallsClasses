@@ -139,6 +139,10 @@ public class AssassinClass extends AbstractCustomClass{
             LibScheduler.unregisterTask(this);
             HandleStore<AssassinMergedLibTask> handleStore = master_brewing.get(assassinUUID);
             handleStore.remove(handle);
+            //todo java.lang.NullPointerException: Cannot invoke "java.lang.Double.doubleValue()" because the return value of "java.util.HashMap.get(Object)" is null
+            //	at MegaWallsClasses.jar//org.ajls.megawallsclasses.customclasses.AssassinClass$AssassinMergedLibTask.run(AssassinClass.java:142) ~[?:?]
+            //	at lib.jar//org.ajls.lib.scheduler.LibScheduler.tick(LibScheduler.java:85) ~[?:?]
+            //	at lib.jar//org.ajls.lib.Lib.lambda$onEnable$0(Lib.java:31) ~[?:?]
             double newTotalDamage = master_brewing_damage.get(assassinUUID) - damage;
             if (newTotalDamage < 1e-4) {
                 master_brewing_damage.remove(assassinUUID);
