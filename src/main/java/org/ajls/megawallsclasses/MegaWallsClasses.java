@@ -53,7 +53,6 @@ public final class MegaWallsClasses extends JavaPlugin {
     }
 
     public static MidiMusicPlayer midiMusicPlayer;
-    ArrayList<String> tracked_teams = new ArrayList<>();
 //    public static TractorCompass tractorCompass = new TractorCompass();
 
     public static MegaWallsClasses getPlugin() {
@@ -208,10 +207,7 @@ public final class MegaWallsClasses extends JavaPlugin {
 //        Bukkit.broadcastMessage(itemCount.toString());
 
 
-        tracked_teams.add("blue_team");
-//        org.ajls.
-        tracked_teams.add("red_team");
-        setTracked_teams(tracked_teams);
+
         Bloody.registerPlayerDeathItems(CustomEventsOld.getPlayer_deathItems());
         ClassConfigManager.getInstance(this);  //其实也不用写，反正调用时会自动传入instance
 
@@ -266,12 +262,30 @@ public final class MegaWallsClasses extends JavaPlugin {
         world.setDifficulty(Difficulty.EASY);
         registerTeam("blue_team");
         registerTeam("red_team");
+        registerTeam("yellow_team");
+        registerTeam("green_team");
         setTeamRule("blue_team", Team.Option.COLLISION_RULE, Team.OptionStatus.NEVER);
         setTeamRule("red_team", Team.Option.COLLISION_RULE, Team.OptionStatus.NEVER);
+        setTeamRule("yellow_team",  Team.Option.COLLISION_RULE, Team.OptionStatus.NEVER);
+        setTeamRule("green_team", Team.Option.COLLISION_RULE, Team.OptionStatus.NEVER);
         setFriendlyFire("blue_team", false);
         setFriendlyFire("red_team", false);
+        setFriendlyFire("yellow_team", false);
+        setFriendlyFire("green_team", false);
         setTeamColor("blue_team", ChatColor.BLUE);
         setTeamColor("red_team", ChatColor.RED);
+        setTeamColor("yellow_team", ChatColor.YELLOW);
+        setTeamColor("green_team", ChatColor.GREEN);
+        ArrayList<String> tracked_teams = new ArrayList<>();
+        tracked_teams.add("blue_team");
+        tracked_teams.add("red_team");
+        tracked_teams.add("yellow_team");
+        tracked_teams.add("green_team");
+        setTracked_teams(tracked_teams);
+        //视觉辨识度最高：推荐 红、蓝、黄、绿。这样相邻颜色对比更强，且尽量避免红绿相邻，对色弱人群更友好。
+
+
+
         ScoreboardU.createScoreboard("class");
         ScoreboardU.createScoreboard("energy");
         if (ScoreboardU.getObjective("showhealth") == null) {

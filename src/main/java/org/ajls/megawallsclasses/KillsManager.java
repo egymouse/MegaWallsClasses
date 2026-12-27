@@ -238,9 +238,6 @@ public class KillsManager {
         if (player_finalKills.containsKey(playerUUID)) {
             int newVal = player_finalKills.get(playerUUID) + 1;
             player_finalKills.put(playerUUID, newVal);
-
-            ConfigManager.addTotalFinalKills(player);
-            ConfigManager.updateMaxTotalFinalKills(playerUUID);
 //            updateFinalKills(player);
 
         }
@@ -249,8 +246,11 @@ public class KillsManager {
 //            updateFinalKills(player);
         }
 
+        ConfigManager.addTotalFinalKills(player);
+        ConfigManager.updateMaxTotalFinalKills(playerUUID);
 
-        ScoreboardU.setScore(player, "final_kills", player_kills.get(playerUUID));
+
+        ScoreboardU.setScore(player, "final_kills", player_finalKills.get(playerUUID));
     }
 
     static void addFinalAssist(Player player) {
