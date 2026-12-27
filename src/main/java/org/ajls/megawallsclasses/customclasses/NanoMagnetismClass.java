@@ -36,7 +36,6 @@ public class NanoMagnetismClass extends AbstractCustomClass{
     @Override
     public ItemStack creatClassBoots() {
         ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.CHAINMAIL_BOOTS);
-        boots.addEnchantment(Enchantment.SOUL_SPEED, 2);
         return boots;
 
     }
