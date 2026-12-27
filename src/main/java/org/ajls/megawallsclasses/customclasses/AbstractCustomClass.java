@@ -155,6 +155,13 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 //        if (!ItemStackU.containsLore(itemStack, "elaina_potion") && !ItemStackU.containsLore(itemStack, "squid_potion")) {
 //            ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
 //        }
+
+        //暴力去重
+        int i = 2;
+        while (itemKind_itemStack.containsKey(itemKindI)) {
+            itemKindI = ItemKind.getItemKindFromID(itemKindI.id() + i);
+            i ++;
+        }
         itemKind_itemStack.put(itemKindI, itemStack);
         classItemKind_totalStacks.put(itemKindI, totalStacks);
     }

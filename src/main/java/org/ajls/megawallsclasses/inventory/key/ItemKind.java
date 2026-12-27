@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.PotionMeta;
 
 import java.util.Locale;
 
@@ -12,6 +13,13 @@ public class ItemKind implements ItemKindI{
 
     private final String id;
 
+
+    public static ItemKindI getItemKindFromID(String id) {
+        if (ItemKindE.getByIDMap().containsKey(id)) {
+            return ItemKindE.fromId(id);
+        }
+        return new ItemKind(id);
+    }
 
     public static ItemKindI getItemKindFromItemStack(ItemStack itemStack) {  //这里给I是因为有可能查询到ItemKindE重复的，那没办法，明明都有特殊了还要搞一般
         String id = getIDFromItemStack(itemStack);
@@ -27,7 +35,8 @@ public class ItemKind implements ItemKindI{
             return null;
         }
         Material material = itemStack.getType();
-        return material.name().toLowerCase(Locale.ENGLISH);
+        String id = material.name();
+        return id.toLowerCase(Locale.ENGLISH);
     }
 
     public ItemKind(String id) {
