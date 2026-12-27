@@ -1266,7 +1266,25 @@ public class MyListener implements Listener {
                                 victim.getEquipment().setBoots(null);
                             }
                         }
+                        if (ItemStackModify.isNonDroppable(itemStack)) {
+                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
+                        }
+                        if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
+                            //todo 原版逻辑是写死在玩家而不是物品上的，这里是为了兼容幻变才这样做
+                            for (ClassEnum classEnum : ClassEnum.values()) {
+                                if (classEnum.classId > 2000 && classEnum.classId < 3000) {
+                                    ItemStackU.removeLore(itemStack, ClassEnum.getClassEnchantmentString(classEnum), true);
+                                }
+                            }
+                            ItemStackModify.unsetClassItem(itemStack);
+                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
+                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
+
+                        }
+
                         victim.getWorld().dropItemNaturally(victim.getLocation(), itemStack);
+                        victim.getWorld().playSound(victim.getLocation(), Sound.ENTITY_ITEM_FRAME_REMOVE_ITEM, 1, 1);
+
                     }
 
 
