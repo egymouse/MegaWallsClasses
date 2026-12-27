@@ -1269,24 +1269,7 @@ public class MyListener implements Listener {
                                 victim.getEquipment().setBoots(null);
                             }
                         }
-                        if (ItemStackModify.isNonDroppable(itemStack)) {
-                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
-                        }
-                        if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
-                            //todo 原版逻辑是写死在玩家而不是物品上的，这里是为了兼容幻变才这样做
-                            //todo 可以考虑这样，特殊职业需要是职业+职业物品触发，其他职业就算有对应附魔因为也不是对应的职业所以也无法触发，幻变大师特判，method直接返回true
-                            for (ClassEnum classEnum : ClassEnum.values()) {
-                                if (classEnum.classId > 2000 && classEnum.classId < 3000) {
-                                    ItemStackU.removeLore(itemStack, ClassEnum.getClassEnchantmentString(classEnum), true);
-                                }
-                            }
-                            ItemStackModify.unsetClassItem(itemStack);
-                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
-                            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
-
-                        }
-
-                        victim.getWorld().dropItemNaturally(victim.getLocation(), itemStack);
+                        CustomEventsOld.dropItemStack(victim, itemStack);
                         victim.getWorld().playSound(victim.getLocation(), Sound.ENTITY_ITEM_FRAME_REMOVE_ITEM, 1, 1);
 
                     }

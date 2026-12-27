@@ -14,7 +14,6 @@ public class NameSpacedKeys {
 
 
     public static NamespacedKey CLASS_ITEM = new NamespacedKey(MegaWallsClasses.getPlugin(), "classItem"); //以后要改成boolean 表示是不是职业物品 如果是就不能被丢出物品栏
-    public static NamespacedKey NON_DROPPABLE = new NamespacedKey(MegaWallsClasses.getPlugin(), "NonDroppable");
     public static NamespacedKey DEATH_DROPPABLE = new NamespacedKey(MegaWallsClasses.getPlugin(), "DeathDroppable");
     public static NamespacedKey DEATH_REMOVE_CLASS_ENCHANTMENT = new NamespacedKey(MegaWallsClasses.getPlugin(), "DeathRemoveClassEnchantment");
 

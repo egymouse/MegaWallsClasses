@@ -105,8 +105,12 @@ public enum ClassEnum {
     }
 
     public static ItemStack addClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
-        ItemStackU.addLore(itemStack, classEnum.name());
+        ItemStackU.addLore(itemStack, getClassEnchantmentString(classEnum));
         return itemStack;
+    }
+
+    public static ItemStack removeClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
+        return ItemStackU.removeLore(itemStack, getClassEnchantmentString(classEnum), true);
     }
 
 

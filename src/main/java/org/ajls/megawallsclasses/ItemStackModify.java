@@ -100,14 +100,19 @@ public class ItemStackModify {
         return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.CLASS_ITEM);
     }
 
-    public static ItemStack setNonDroppable(ItemStack itemStack) {
+    public static ItemStack setDeathDroppable(ItemStack itemStack) {
         //不是死亡不掉落，是不能q
-        ItemStackU.addLore(itemStack, "nonDroppable");
-        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE, "nonDroppable");
+        ItemStackU.addLore(itemStack, "deathDroppable");
+        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.DEATH_DROPPABLE, "deathDroppable");
     }
 
-    public static boolean isNonDroppable(ItemStack itemStack) {
-        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
+    public static ItemStack unsetDeathDroppable(ItemStack itemStack) {
+        ItemStackU.removeLore(itemStack, "deathDroppable", true);
+        return ItemStackU.removePersistentData(itemStack, NameSpacedKeys.DEATH_DROPPABLE);
+    }
+
+    public static boolean isDeathDroppable(ItemStack itemStack) {
+        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.DEATH_DROPPABLE);
     }
 
     public static ItemStack setDeathRemoveClassEnchantment(ItemStack itemStack) {
@@ -116,6 +121,11 @@ public class ItemStackModify {
 
     public static boolean isDeathRemoveClassEnchantment(ItemStack itemStack) {
         return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.DEATH_REMOVE_CLASS_ENCHANTMENT);
+    }
+
+    public static ItemStack unsetDeathRemoveClassEnchantment(ItemStack itemStack) {
+        ItemStackU.removeLore(itemStack, "DeathRemoveClassEnchantment", true);
+        return ItemStackU.removePersistentData(itemStack, NameSpacedKeys.DEATH_REMOVE_CLASS_ENCHANTMENT);
     }
 
 //    public static ItemStack setDeathDroppable(ItemStack itemStack) {

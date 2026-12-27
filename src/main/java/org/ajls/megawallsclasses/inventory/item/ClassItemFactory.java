@@ -77,7 +77,7 @@ public final class ClassItemFactory {
 
     public static ItemStack superpowerClassNonDroppableItem(Material material) {
         ItemStack classItem = new ItemStack(material);
-        ItemStackModify.setNonDroppable(classItem);
+        ItemStackModify.setDeathDroppable(classItem);
         return classItem;
     }
 

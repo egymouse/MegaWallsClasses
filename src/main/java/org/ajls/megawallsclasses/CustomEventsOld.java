@@ -1,10 +1,7 @@
 package org.ajls.megawallsclasses;
 
-import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.megawallsclasses.customclasses.AngelClass;
-import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.megawallsclasses.rating.Rating;
 import org.ajls.megawallsclasses.utils.VelocityU;
 import org.bukkit.*;
@@ -15,18 +12,13 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 //import org.bukkit.material.MaterialData;
 //import org.bukkit.material.Wool;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
-import java.beans.PersistenceDelegate;
 import java.util.*;
 
 import static org.ajls.megawallsclasses.GameManager.*;
-import static org.ajls.megawallsclasses.ItemStackModify.containsLore;
-import static org.ajls.megawallsclasses.KillsManager.player_deaths;
 import static org.ajls.megawallsclasses.KillsManager.registerPlayerDeath;
 import static org.ajls.megawallsclasses.MegaWallsClasses.plugin;
 import static org.ajls.megawallsclasses.MyListener.*;
@@ -40,6 +32,30 @@ public class CustomEventsOld {
 
     public static void setPlayer_deathItems(HaxhMap<UUID, Item> player_deathItems) {
         CustomEventsOld.player_deathItems = player_deathItems;
+    }
+
+    public static void dropItemStack(Player player, ItemStack itemStack) {
+        if (ItemStackModify.isDeathDroppable(itemStack)) {
+            ItemStackModify.unsetDeathDroppable(itemStack);
+        }
+        if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
+            ItemStackModify.unsetDeathRemoveClassEnchantment(itemStack);
+
+            for (ClassEnum classEnum : ClassEnum.values()) {
+                if (classEnum.classId > 2000 && classEnum.classId < 3000) {
+                    ClassEnum.removeClassEnchantment(itemStack, classEnum);
+                }
+            }
+
+
+        }
+        {  //从前面两个if里面提出来，因为纳米磁力的原因
+            ItemStackModify.unsetClassItem(itemStack);
+            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
+            ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
+        }
+
+        player.getWorld().dropItemNaturally(player.getLocation(), itemStack);
     }
 
     public static org.ajls.lib.advanced.HaxhMap<UUID, Item> player_deathItems = new HaxhMap<>();
@@ -77,22 +93,8 @@ public class CustomEventsOld {
             ItemStack itemStack = inventory.getItem(i);
             if (itemStack != null) {
                 inventory.clear(i);
-                if (!ItemStackModify.isClassItem(itemStack) || ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {   //!containsLore(itemStack, "classItem")
-                    if (ItemStackModify.isNonDroppable(itemStack)) {
-                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE);
-                    }
-                    if (ItemStackModify.isDeathRemoveClassEnchantment(itemStack)) {
-                        for (ClassEnum classEnum : ClassEnum.values()) {
-                            if (classEnum.classId > 2000 && classEnum.classId < 3000) {
-                                ItemStackU.removeLore(itemStack, ClassEnum.getClassEnchantmentString(classEnum), true);
-                            }
-                        }
-                        ItemStackModify.unsetClassItem(itemStack);
-                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
-                        ItemStackU.removePersistentData(itemStack, NameSpacedKeys.ITEM_TYPE);
-
-                    }
-                    player.getWorld().dropItemNaturally(player.getLocation(), itemStack);
+                if (!ItemStackModify.isClassItem(itemStack) || ItemStackModify.isDeathRemoveClassEnchantment(itemStack) || ItemStackModify.isDeathDroppable(itemStack)) {   //!containsLore(itemStack, "classItem")
+                    dropItemStack(player, itemStack);
                 }
             }
         }
