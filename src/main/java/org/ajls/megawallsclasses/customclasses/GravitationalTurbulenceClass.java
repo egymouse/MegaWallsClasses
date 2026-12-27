@@ -30,7 +30,7 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
 
     @Override
     public ItemStack createClassSword() {
-        ItemStack trident = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.TRIDENT);
+        ItemStack trident = ClassItemFactory.superpowerClassNonDroppableItem(Material.TRIDENT);
         ItemStackU.setDisplayName(trident, "扣除生命为代价的三叉戟");
         trident.addEnchantment(Enchantment.LOYALTY, 2);
         return trident;

@@ -67,9 +67,12 @@ public final class ClassItemFactory {
 
     }
 
+
     public static ItemStack superpowerClassDefaultItem(Material material) {
         //方便以后统一修改 目前就是原版物品
         return new ItemStack(material);
+//
+//        return superpowerClassNonDroppableItem(material);
     }
 
     public static ItemStack superpowerClassNonDroppableItem(Material material) {

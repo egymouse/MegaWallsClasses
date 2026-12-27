@@ -102,7 +102,8 @@ public class ItemStackModify {
 
     public static ItemStack setNonDroppable(ItemStack itemStack) {
         //不是死亡不掉落，是不能q
-        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE, "droppable");
+        ItemStackU.addLore(itemStack, "nonDroppable");
+        return ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.NON_DROPPABLE, "nonDroppable");
     }
 
     public static boolean isNonDroppable(ItemStack itemStack) {
