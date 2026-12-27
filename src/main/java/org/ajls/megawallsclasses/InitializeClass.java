@@ -300,10 +300,10 @@ public class InitializeClass {
     }
 
     public static void initializeAutoEnergyAccumulationFlexible(Player player) {
-        if (GameManager.gameStage == 4 || true) {  //first deathmatch to prevent overridden
+        if (GameManager.gameStage == 4 || speedMode) {  //first deathmatch to prevent overridden
             InitializeClass.initializeDeathMatchAutoEnergyAccumulation(player);
         }
-        if (GameManager.gameStage >= 0 && GameManager.gameStage <= 3) { // game stage >= 2 , 1 is preparation
+        else if (GameManager.gameStage >= 0 && GameManager.gameStage <= 3) { // game stage >= 2 , 1 is preparation
             InitializeClass.initializeAutoEnergyAccumulation(player);
         }
     }
