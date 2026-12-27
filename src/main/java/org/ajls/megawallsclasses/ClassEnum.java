@@ -58,7 +58,7 @@ public enum ClassEnum {
 
     WITHER_GUARDIAN(2001, new WitherGuardianClass()), //附魔驱动
     REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),  //附魔驱动
-    LUNAR_REACH(2003, new LunarReachClass()),  //特殊武器 tf给武器加属性就行
+    LUNAR_REACH(2003, new LunarReachClass()),  //特殊武器(附魔驱动) tf给武器加属性就行
     IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //附魔驱动
     BOMBING_MANIAC(2005, new BombingManiacClass()), //老版本职业 tf特判一下
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()), //老版本职业
