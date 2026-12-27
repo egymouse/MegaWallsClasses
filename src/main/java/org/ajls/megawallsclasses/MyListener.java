@@ -5,10 +5,7 @@ import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collection.HandleStore;
 import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
-import org.ajls.lib.utils.ItemStackU;
-import org.ajls.lib.utils.LivingEntityU;
-import org.ajls.lib.utils.PlayerU;
-import org.ajls.lib.utils.ScoreboardU;
+import org.ajls.lib.utils.*;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
 import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.commands.PlayerUtils;
@@ -1248,6 +1245,29 @@ public class MyListener implements Listener {
                         EnchantmentPioneerClass.upgrade(damager);
 
                     }
+                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.NANO_MAGNETISM)) {
+                        //todo 原版是吸两件
+                        ItemStack itemStack = null;
+                        switch (RandomUtils.getRandom().nextInt(4)) {
+                            case 0 -> {
+                                itemStack = victim.getInventory().getHelmet();
+                                victim.getInventory().setHelmet(null);
+                            }
+                            case 1 -> {
+                                itemStack = victim.getInventory().getChestplate();
+                                victim.getEquipment().setChestplate(null);
+                            }
+                            case 2 -> {
+                                itemStack = victim.getInventory().getLeggings();
+                                victim.getEquipment().setLeggings(null);
+                            }
+                            case 3 -> {
+                                itemStack = victim.getInventory().getBoots();
+                                victim.getEquipment().setBoots(null);
+                            }
+                        }
+                        victim.getWorld().dropItemNaturally(victim.getLocation(), itemStack);
+                    }
 
 
                     if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.STEALTH_ASSASSIN) {
@@ -1909,27 +1929,30 @@ public class MyListener implements Listener {
         }
         else if(projectile instanceof Snowball) {
             Snowball snowball = (Snowball) projectile;
-            if (projectileSource instanceof Player) {
-                Player player = (Player) projectileSource;
-                if (getClassEnum(player) == ClassEnum.BOMBING_MANIAC) {
-                    BombingManiacClass.explosiveSnowball.add(snowball.getUniqueId());
-                    new BukkitRunnable() {
-                        @Override
-                        public void run() {
-                            if (snowball.isValid()) {
-                                Location crystalSpawnLocation = snowball.getLocation().add(snowball.getLocation().getDirection().multiply(-3)); //其实这里可以直接用snowball.velocity的 但是因为同步命令方块写的所以就这样
-                                World world = snowball.getWorld();
-                                EnderCrystal enderCrystal = (EnderCrystal) world.spawnEntity(crystalSpawnLocation, EntityType.END_CRYSTAL);
-                                enderCrystal.setShowingBottom(false);
-                            } else {
-                                this.cancel();
-                            }
-
+            if (BombingManiacClass.isExplosiveSnowball(snowball.getItem())) {
+                BombingManiacClass.explosiveSnowball.add(snowball.getUniqueId());  //todo 内存泄露
+                new BukkitRunnable() {
+                    @Override
+                    public void run() {
+                        if (snowball.isValid()) {
+                            Location crystalSpawnLocation = snowball.getLocation().add(snowball.getLocation().getDirection().multiply(-3)); //其实这里可以直接用snowball.velocity的 但是因为同步命令方块写的所以就这样
+                            World world = snowball.getWorld();
+                            EnderCrystal enderCrystal = (EnderCrystal) world.spawnEntity(crystalSpawnLocation, EntityType.END_CRYSTAL);
+                            enderCrystal.setShowingBottom(false);
+                        } else {
+                            this.cancel();
                         }
-                    }.runTaskTimer(MegaWallsClasses.getPlugin(), 2, 1);  //todo 本来period是2的 但是java版好像水晶连锁引爆距离小于基岩版 所以只能改成1了 研究一下版本有什么不同并且魔改服务端
-                    //todo 还有伤害也不对等 基岩版末影水晶伤害贼高 java就低很多 为什么
-                }
+
+                    }
+                }.runTaskTimer(MegaWallsClasses.getPlugin(), 2, 1);  //todo 本来period是2的 但是java版好像水晶连锁引爆距离小于基岩版 所以只能改成1了 研究一下版本有什么不同并且魔改服务端
+                //todo 还有伤害也不对等 基岩版末影水晶伤害贼高 java就低很多 为什么
             }
+//            if (projectileSource instanceof Player) {
+//                Player player = (Player) projectileSource;
+//                if (getClassEnum(player) == ClassEnum.BOMBING_MANIAC) {
+//
+//                }
+//            }
         }
         else if (projectile instanceof Egg) {
             if (projectileSource instanceof Player) {

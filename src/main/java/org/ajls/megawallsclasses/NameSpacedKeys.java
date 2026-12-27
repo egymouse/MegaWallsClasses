@@ -31,4 +31,7 @@ public class NameSpacedKeys {
 
     //tf update  比如剑 弓
     //tf recycle 比如职业特殊物品 如鱿鱼药
+
+
+    public static NamespacedKey EXPLOSIVE_SNOWBALL = new NamespacedKey(MegaWallsClasses.getPlugin(), "ExplosiveSnowball");
 }

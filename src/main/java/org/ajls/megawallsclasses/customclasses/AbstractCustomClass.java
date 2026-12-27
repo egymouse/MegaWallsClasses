@@ -143,6 +143,8 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         addClassItem(itemKindI, itemStackProvider, totalStacks, false);
     }
 
+
+    //todo 要什么Provider 直接用{}包裹住itemStack就不会名字重复了
     public void addClassItem(ItemKindI itemKindI, ItemStackProvider itemStackProvider, int totalStacks, boolean noClassDiff) {  //如果没indexes就默认加入第一个空位
         ItemStack itemStack = itemStackProvider.getItemStack();
 // 注意：官方文档指出，服务器目前仅支持英语。若要支持其他语言，需要替换服务端jar内的语言文件。

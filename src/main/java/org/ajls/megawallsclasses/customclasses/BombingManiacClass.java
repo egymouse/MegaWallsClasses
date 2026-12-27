@@ -1,8 +1,10 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
@@ -61,5 +63,15 @@ public class BombingManiacClass extends AbstractCustomClass{
         ItemStack itemStack = new ItemStack(Material.END_CRYSTAL, 1);
         ItemStackU.setDisplayName(itemStack, "爆炸狂魔");
         return itemStack;
+    }
+
+    public static ItemStack explosiveSnowball(int amount) {
+        ItemStack snowball = new ItemStack(Material.SNOWBALL, amount);
+        ItemStackU.setStringPersistentData(snowball, NameSpacedKeys.EXPLOSIVE_SNOWBALL, "explosiveSnowball");
+        return snowball;
+    }
+
+    public static boolean isExplosiveSnowball(ItemStack itemStack) {
+        return ItemStackU.hasStringPersistentData(itemStack, NameSpacedKeys.EXPLOSIVE_SNOWBALL);
     }
 }

@@ -478,7 +478,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                 }
                 else if (classEnumPlayer == ClassEnum.BOMBING_MANIAC) {
                     if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
-                        player.getInventory().addItem(new ItemStack(Material.SNOWBALL));
+                        player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
                     }
                 }
                 else if (classEnumPlayer == ClassEnum.STEALTH_ASSASSIN) {
