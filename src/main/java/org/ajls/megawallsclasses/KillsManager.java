@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.ScoreboardU;
+import org.ajls.megawallsclasses.classsystem.ConfigManager;
 import org.ajls.megawallsclasses.customclasses.AngelClass;
 import org.ajls.megawallsclasses.customclasses.PhotographerClass;
 import org.bukkit.Bukkit;
@@ -107,7 +108,7 @@ public class KillsManager {
         }
 
 
-        if (!finalDeathPlayers.contains(playerUUID) && witherDeadTeams.contains(teamName)) {
+        if (!finalDeathPlayers.contains(playerUUID) && witherDeadTeams.contains(teamName) && !MegaWallsClasses.speedMode) {
             finalDeathPlayers.add(playerUUID);
             Inventory enderChest = player.getEnderChest();
             for (int i = 0; i < enderChest.getSize(); i++) {
@@ -139,8 +140,8 @@ public class KillsManager {
             }
         }
         if (damagers.size() > 0) {
-            UUID damagerUUId = damagers.getLast(); // the last alive player to attack him
-            Player killer = getPlayer(damagerUUId);
+            UUID killerUUID = damagers.getLast(); // the last alive player to attack him
+            Player killer = getPlayer(killerUUID);
             //strength
             switch (ClassU.getClassEnum(killer)) {
                 case HEROBRINE -> {
@@ -189,7 +190,7 @@ public class KillsManager {
             }
 
 
-            damagersSet.remove(damagerUUId);  //killer don't count as assist
+            damagersSet.remove(killerUUID);  //killer don't count as assist
             if (damagersSet.size() > 0) {
                 if (witherDeadTeams.contains(teamName)) {
                     for (UUID uuid : damagersSet) {
@@ -229,8 +230,13 @@ public class KillsManager {
     static void addFinalKill(Player player) {
         UUID playerUUID = player.getUniqueId();
         if (player_finalKills.containsKey(playerUUID)) {
-            player_finalKills.put(playerUUID, player_finalKills.get(playerUUID) + 1);
+            int newVal = player_finalKills.get(playerUUID) + 1;
+            player_finalKills.put(playerUUID, newVal);
+
+            ConfigManager.addTotalFinalKills(player);
+            ConfigManager.updateMaxTotalFinalKills(playerUUID);
 //            updateFinalKills(player);
+
         }
         else {
             player_finalKills.put(playerUUID, 1);
@@ -268,6 +274,11 @@ public class KillsManager {
     public static void resetKills(Player player) {
         player_kills.remove(player.getUniqueId());
         ScoreboardU.resetScore(player, "kills");
+    }
+
+    public static void resetFinalKills(Player player) {
+        player_finalKills.remove(player.getUniqueId());
+        ScoreboardU.resetScore(player, "final_kills");
     }
 
     static void addAssist(UUID playerUUID) {

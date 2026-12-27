@@ -139,7 +139,7 @@ public class CustomEventsOld {
          */
 
 //        HashMapUtils.removeKeys(playerUUID, PassiveSkills.elaina_enemy);
-        if (witherDeadTeams.contains(teamName)) {
+        if (witherDeadTeams.contains(teamName) && !MegaWallsClasses.speedMode) {
             player.sendMessage("Too bad you died so young and early");
         }
         else {

@@ -17,6 +17,7 @@ import org.ajls.megawallsclasses.packetlisteners.PacketListenerNew;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
+import org.bukkit.block.Block;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.entity.*;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -45,6 +46,7 @@ import static org.ajls.trackercompass.MyListener.setTracked_teams;
 
 public final class MegaWallsClasses extends JavaPlugin {
     public static MegaWallsClasses plugin;
+    public static boolean speedMode = true;
 
     public static MidiMusicPlayer getMidiMusicPlayer() {
         return midiMusicPlayer;
@@ -286,6 +288,12 @@ public final class MegaWallsClasses extends JavaPlugin {
         killsObjective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         ScoreboardU.createScoreboard("tf"); //transformation master  //todo 搞好tf自定义物品的替换，别吞其他物品，或者依靠物品metadata区分，导致物品无法合并 (直接别补发补给性物品，比如方块和食物和弓箭）
+
+        if (world.getBlockAt(0, 38, 0).getType() == Material.RED_TERRACOTTA) {
+            CrazyWallsManager.fillAir();
+        }
+
+
 //        PassiveSkills.elaina_icicleSpinTask();
 
 //        BukkitScheduler scheduler = plugin.getServer().getScheduler();
@@ -299,6 +307,33 @@ public final class MegaWallsClasses extends JavaPlugin {
         BukkitScheduler scheduler = plugin.getServer().getScheduler();
 //        Cooldown.registerCooldowns();
         scheduler.runTaskTimer(plugin, () -> {
+
+
+
+//            for (Player player : Bukkit.getOnlinePlayers()) {
+//                Location loc = player.getLocation();
+//                World world1 = player.getWorld();
+//                int minX = loc.getBlockX() - 15;
+//                int minY = loc.getBlockY() - 15;
+//                int minZ = loc.getBlockZ() - 15;
+//                int maxX = loc.getBlockX() + 15;
+//                int maxY = loc.getBlockY() + 15;
+//                int maxZ = loc.getBlockZ() + 15;
+//                for (int x = minX; x <= maxX; x++) {
+//                    for (int y = minY; y <= maxY; y++) {
+//                        for (int z = minZ; z <= maxZ; z++) {
+//                            if (y < 21)continue;
+//                            Block block = world1.getBlockAt(x, y, z);
+//                            if (block.getType() == Material.RED_TERRACOTTA
+//                                    ||  block.getType() == Material.LIME_TERRACOTTA
+//                            || block.getType() == Material.RED_STAINED_GLASS
+//                            || block.getType() == Material.LIME_STAINED_GLASS) {
+//                                block.setType(Material.AIR);
+//                            }
+//                        }
+//                    }
+//                }
+//            }
             int currentTick = Bukkit.getCurrentTick();
 //            time++;
             PassiveSkills.baseDegree++;
