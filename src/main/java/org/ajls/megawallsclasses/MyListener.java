@@ -379,7 +379,10 @@ public class MyListener implements Listener {
         Material material = itemStack.getType();
         UUID playerUUID = player.getUniqueId();
         if (material == Material.TRIDENT) {
-            ClassEnum.getCustomClassByPlayer(player).onPlayerPickupArrow(event);
+            ArrayList<ClassEnum> classEnums = ClassEnum.getSuperpowerClassEnumsByPlayer(player);
+            for (ClassEnum classEnum : classEnums) {
+                classEnum.customClass.onPlayerPickupArrow(event);
+            }
         }
     }
 
@@ -1940,10 +1943,15 @@ public class MyListener implements Listener {
                 Player player = (Player) projectileSource;
 //                if (!(projectile.getShooter() instanceof Player player)) return;
 
-                // 1. 获取职业（你现成的方法）
-                AbstractCustomClass abstractCustomClass = ClassEnum.getCustomClassByPlayer(player);
-                // 2. 只执行溺尸王的逻辑，其他职业自动跳过
-                abstractCustomClass.onProjectileLaunch(event);
+
+
+                ArrayList<ClassEnum> classEnums = ClassEnum.getSuperpowerClassEnumsByPlayer(player);
+                for (ClassEnum classEnum : classEnums) {
+                    // 1. 获取职业（你现成的方法）
+                    AbstractCustomClass abstractCustomClass = classEnum.customClass;
+                    // 2. 只执行溺尸王的逻辑，其他职业自动跳过
+                    abstractCustomClass.onProjectileLaunch(event);
+                }
             }
         }
         else if(projectile instanceof Snowball) {

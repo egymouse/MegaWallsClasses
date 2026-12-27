@@ -242,6 +242,7 @@ public enum ClassEnum {
 
 
         for (ClassEnum itClassEnum : classEnums) {
+            //todo 如果想要放宽，给所有职业有附魔的都可以使用 把if前面去掉就行 这样就算不是苦力怕职业有一个爆炸狂魔的附魔也能触发event的被动
             if (itClassEnum.customClass.isEnchantmentDriven() || classEnum == TRANSFORMATION_MASTER) {
                 if (hasClassEnchantment(player, itClassEnum)) {
                     classEnums.add(itClassEnum);
