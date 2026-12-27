@@ -17,7 +17,7 @@ public class BloodsuckingGhostClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_HELMET);
         helmet.addEnchantment(Enchantment.UNBREAKING, 3);
         ItemStackU.setLeatherArmorColor(helmet, Color.RED);
         return helmet;
@@ -25,7 +25,7 @@ public class BloodsuckingGhostClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_CHESTPLATE);
         chestplate.addEnchantment(Enchantment.UNBREAKING, 3);
         ItemStackU.setLeatherArmorColor(chestplate, Color.RED);
         return chestplate;
@@ -33,7 +33,7 @@ public class BloodsuckingGhostClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_LEGGINGS);
         leggings.addEnchantment(Enchantment.UNBREAKING, 3);
         ItemStackU.setLeatherArmorColor(leggings, Color.RED);
         return leggings;
@@ -41,7 +41,7 @@ public class BloodsuckingGhostClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_BOOTS);
         boots.addEnchantment(Enchantment.SOUL_SPEED, 3);
         ItemStackU.setLeatherArmorColor(boots, Color.RED);
         return boots;

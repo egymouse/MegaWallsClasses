@@ -1,6 +1,5 @@
 package org.ajls.megawallsclasses.customclasses;
 
-import io.papermc.paper.registry.RegistryAccess;
 import net.md_5.bungee.api.ChatColor;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PotionU;
@@ -10,8 +9,6 @@ import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
@@ -26,25 +23,25 @@ public class EnchantmentPioneerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.IRON_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.IRON_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.IRON_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.IRON_BOOTS);
         return boots;
 
     }

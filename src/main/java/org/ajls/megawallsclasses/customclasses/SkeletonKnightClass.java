@@ -2,18 +2,10 @@ package org.ajls.megawallsclasses.customclasses;
 
 import net.md_5.bungee.api.ChatColor;
 import org.ajls.lib.utils.ItemStackU;
-import org.ajls.lib.utils.PotionU;
-import org.ajls.lib.utils.RandomUtils;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionType;
-
-import java.util.ArrayList;
-import java.util.Random;
 
 public class SkeletonKnightClass extends AbstractCustomClass{
     @Override
@@ -25,25 +17,25 @@ public class SkeletonKnightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.TURTLE_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.TURTLE_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.IRON_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.NETHERITE_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.DIAMOND_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.DIAMOND_BOOTS);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         return boots;
 
@@ -51,7 +43,7 @@ public class SkeletonKnightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createClassOffhand() {
-        ItemStack offhand = ClassItemFactory.superpowerClassDefaultItem(Material.SHIELD);
+        ItemStack offhand = ClassItemFactory.superpowerClassItemDefault(Material.SHIELD);
         return offhand;
     }
 

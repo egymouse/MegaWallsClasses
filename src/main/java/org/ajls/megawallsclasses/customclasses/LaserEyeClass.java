@@ -2,7 +2,6 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -17,25 +16,25 @@ public class LaserEyeClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.DIAMOND_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.DIAMOND_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.CHAINMAIL_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.CHAINMAIL_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.CHAINMAIL_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.CHAINMAIL_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.DIAMOND_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.DIAMOND_BOOTS);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         return boots;
 

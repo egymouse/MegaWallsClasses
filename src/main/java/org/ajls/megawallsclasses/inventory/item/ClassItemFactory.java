@@ -57,10 +57,17 @@ public final class ClassItemFactory {
 
 
     public static ItemStack classBow() {
+        return classBow(true);
+    }
+
+
+    public static ItemStack classBow(boolean unbreaking) {
         ItemStack item = new ItemStack(Material.BOW);
-        setUnbreakable(item);
         setClassItem(item);
-        item.addEnchantment(Enchantment.UNBREAKING, 3);
+        if (unbreaking) {
+            setUnbreakable(item);
+            item.addEnchantment(Enchantment.UNBREAKING, 3);
+        }
         ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_SAME);
 
         return item;
@@ -68,15 +75,15 @@ public final class ClassItemFactory {
     }
 
 
-    public static ItemStack superpowerClassDefaultItem(Material material) {
+    public static ItemStack superpowerClassItemDefault(Material material) {
         //方便以后统一修改 目前就是原版物品
         return new ItemStack(material);
 //
 //        return superpowerClassNonDroppableItem(material);
     }
 
-    public static ItemStack superpowerClassNonDroppableItem(Material material) {
-        ItemStack classItem = new ItemStack(material);
+    public static ItemStack superpowerClassSwordNonDroppable(Material material) {
+        ItemStack classItem = classSword(material, false);
         ItemStackModify.setDeathDroppable(classItem);
         return classItem;
     }
@@ -84,7 +91,6 @@ public final class ClassItemFactory {
     public static ItemStack superpowerClassSwordDeathRemoveClassEnchantment(Material material, ClassEnum classEnum) {
         ItemStack classSword = classSword(material, false);
         ClassEnum.addClassEnchantment(classSword, classEnum);
-        ItemStackU.addLore(classSword, "Death Remove Enchantment");
         ItemStackModify.setDeathRemoveClassEnchantment(classSword);
         return classSword;
     }

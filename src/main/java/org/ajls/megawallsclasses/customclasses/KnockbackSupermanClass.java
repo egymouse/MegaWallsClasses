@@ -17,25 +17,25 @@ public class KnockbackSupermanClass extends AbstractCustomClass {
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.DIAMOND_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.DIAMOND_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.IRON_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.GOLDEN_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.GOLDEN_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.NETHERITE_BOOTS);
         boots.addEnchantment(Enchantment.SOUL_SPEED, 2);
         return boots;
 

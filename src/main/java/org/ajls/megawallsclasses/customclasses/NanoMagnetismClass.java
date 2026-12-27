@@ -4,7 +4,6 @@ import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 public class NanoMagnetismClass extends AbstractCustomClass{
@@ -17,25 +16,25 @@ public class NanoMagnetismClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.NETHERITE_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.CHAINMAIL_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.CHAINMAIL_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_LEGGINGS);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.CHAINMAIL_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.CHAINMAIL_BOOTS);
         return boots;
 
     }

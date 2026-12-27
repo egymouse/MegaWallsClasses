@@ -29,7 +29,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.GOLDEN_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.GOLDEN_HELMET);
         helmet.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         helmet.addEnchantment(Enchantment.UNBREAKING, 3);
         return helmet;
@@ -37,21 +37,21 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.ELYTRA);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.ELYTRA);
         chestplate.addEnchantment(Enchantment.UNBREAKING, 3);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.IRON_LEGGINGS);
         leggings.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 4);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 4);
         return boots;

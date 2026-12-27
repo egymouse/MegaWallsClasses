@@ -18,26 +18,26 @@ public class SupermanClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.IRON_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.IRON_HELMET);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.NETHERITE_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.NETHERITE_CHESTPLATE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_LEGGINGS);
         ItemStackU.setLeatherArmorColor(leggings, Color.BLUE);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_BOOTS);
         ItemStackU.setLeatherArmorColor(boots, Color.BLUE);
         return boots;
 

@@ -73,28 +73,28 @@ public class LunarReachClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_HELMET);
+        ItemStack helmet = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_HELMET);
         ItemStackU.setLeatherArmorColor(helmet, Color.ORANGE);
         return helmet;
     }
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_CHESTPLATE);
         ItemStackU.setLeatherArmorColor(chestplate, Color.ORANGE);
         return chestplate;
     }
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_LEGGINGS);
         ItemStackU.setLeatherArmorColor(leggings, Color.ORANGE);
         return leggings;
     }
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.superpowerClassDefaultItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.superpowerClassItemDefault(Material.LEATHER_BOOTS);
         ItemStackU.setLeatherArmorColor(boots, Color.ORANGE);
         return boots;
 
