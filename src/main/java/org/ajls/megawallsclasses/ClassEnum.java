@@ -161,6 +161,13 @@ public enum ClassEnum {
         return ClassEnum.hasClassEnchantmentLenient(player, classEnum) || getClassEnumByPlayer(player) == classEnum;
     }
 
+    public static boolean isClassOrTF(Player player, ClassEnum classEnum) {
+        ClassEnum playerClassEnum = getClassEnumByPlayer(player);
+        if  (playerClassEnum == classEnum) {return true;}
+        if (playerClassEnum != ClassEnum.TRANSFORMATION_MASTER) {return false;}
+        return hasClassEnchantmentLenient(player, classEnum);
+    }
+
 
     ClassEnum(int classId, AbstractCustomClass abstractCustomClass) {
         this.classId = classId;

@@ -14,6 +14,7 @@ import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -357,6 +358,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
             player.getInventory().setBoots(boots);
         }
         player.getInventory().setItemInOffHand(offhand);
+        player.setMaxHealth(40); //适配幻变
         initializePermanentPotionEffects(player);
     }
 

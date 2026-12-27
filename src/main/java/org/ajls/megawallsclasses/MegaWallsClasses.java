@@ -392,8 +392,8 @@ public final class MegaWallsClasses extends JavaPlugin {
                                 || ClassEnum.hasClassEnchantment(boots, classEnumEnchantment);
 
 
-                        boolean hasClassEnchantmentLenient = ClassEnum.hasClassEnchantmentLenient(player, classEnumEnchantment);
                         boolean hasClassEnchantmentLenientOrIsClass = ClassEnum.hasClassEnchantmentLenientOrIsClass(player, classEnumEnchantment);
+                        boolean isClassOrTF = ClassEnum.isClassOrTF(player, classEnumEnchantment);
                         if (containsClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
                             if (classEnumEnchantment == ClassEnum.WITHER_GUARDIAN) {
@@ -418,7 +418,9 @@ public final class MegaWallsClasses extends JavaPlugin {
                             }
                             else if (classEnumEnchantment == ClassEnum.IMMORTAL_REDEMPTION) {
                                 if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
-                                    player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                    if (player.getInventory().getItemInOffHand().getType() == Material.AIR) {
+                                        player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                    }
                                 }
                             }
                             else if (classEnumEnchantment == ClassEnum.POTION_MASTER) {
@@ -429,9 +431,16 @@ public final class MegaWallsClasses extends JavaPlugin {
 
                         }
 
-                        if (hasClassEnchantmentLenient) {
-
+                        //todo 可以优化  先通过method 如果是直接直接返回1的array，如果是tf直接返回3的array(遍历附魔得到)，然后遍历array甩给下面的
+                        //todo 真正麻烦的是多态，如果直接classEnum.activate，那么在获取的时候就需要动态调整 还要区分是老职业还是新职业决定是否add
+                        if (isClassOrTF) {
+                            if (classEnumEnchantment == ClassEnum.BOMBING_MANIAC) {
+                                if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
+                                    player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
+                                }
+                            }
                         }
+
 
 
                         if (hasClassEnchantmentLenientOrIsClass) {
@@ -475,11 +484,6 @@ public final class MegaWallsClasses extends JavaPlugin {
                         }
                     }
 
-                }
-                else if (classEnumPlayer == ClassEnum.BOMBING_MANIAC) {
-                    if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
-                        player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
-                    }
                 }
                 else if (classEnumPlayer == ClassEnum.STEALTH_ASSASSIN) {
                     if (currentTick % 40 == 0) {

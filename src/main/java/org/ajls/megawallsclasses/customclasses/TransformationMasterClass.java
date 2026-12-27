@@ -2,12 +2,25 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PotionU;
+import org.ajls.lib.utils.RandomUtils;
+import org.ajls.megawallsclasses.ClassEnum;
+import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
+import org.ajls.megawallsclasses.inventory.key.ItemKind;
+import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
+
+import java.util.ArrayList;
 
 public class TransformationMasterClass extends AbstractCustomClass {
 
@@ -76,7 +89,67 @@ public class TransformationMasterClass extends AbstractCustomClass {
     @Override
     public ItemStack getClassSelectionItemStack() {
         ItemStack itemStack = new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE, 1);
-        ItemStackU.setDisplayName(itemStack, ChatColor.WHITE + "幻变大师");
+        ItemStackU.setDisplayName(itemStack, ChatColor.GREEN + "幻" +  ChatColor.BLUE + "变" + ChatColor.RED + "大" + ChatColor.LIGHT_PURPLE + "师");
         return itemStack;
+    }
+
+    @Override
+    public void initializePermanentPotionEffects(Player player) {
+        player.setMaxHealth(40 * 0.8);
+
+
+        ClassEnum[] selectedClassEnums = new ClassEnum[3];
+        ArrayList<ClassEnum> validClassEnums = new ArrayList<>();
+        for (ClassEnum classEnum : ClassEnum.values()) {
+            if (classEnum.classId > 2000 && classEnum.classId < 3000 && classEnum != ClassEnum.TRANSFORMATION_MASTER) {
+                validClassEnums.add(classEnum);
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            int randomResult =  RandomUtils.getRandom().nextInt(validClassEnums.size());
+            ClassEnum classEnum = validClassEnums.remove(randomResult);
+            if (classEnum == ClassEnum.LUNAR_REACH) {
+                LunarReachClass.applyLunarReach(getClassSwordInInventory(player));
+            }
+            else if (classEnum == ClassEnum.BOMBING_MANIAC) {
+                getClassHelmet(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassChestplate(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+            }
+            selectedClassEnums[i] = classEnum;
+        }
+
+    }
+
+
+
+    //todo 适配自定义盔甲顺序
+    public ItemStack getClassHelmet(Player player) {
+        return player.getInventory().getHelmet();
+    }
+    public ItemStack getClassChestplate(Player player) {
+        return player.getInventory().getChestplate();
+    }
+    public ItemStack getClassLeggings(Player player) {
+        return player.getInventory().getLeggings();
+    }
+    public ItemStack getClassBoots(Player player) {
+        return  player.getInventory().getBoots();
+    }
+    public ItemStack getClassSwordInInventory(Player player) {
+        String itemType = ItemKindE.SWORD.toString();
+        PlayerInventory playerInventory = player.getInventory();
+        for (int i2 = 0; i2 < playerInventory.getSize(); i2++) {
+            ItemStack playerItemStack = playerInventory.getItem(i2);
+            String playerItemType = ItemStackU.getStringPersistentData(playerItemStack, NameSpacedKeys.ITEM_TYPE);
+            if (playerItemType != null) {
+                if (playerItemType.equals(itemType)) {
+                    return playerItemStack;
+                }
+            }
+        }
+        Bukkit.broadcastMessage("幻变大师没找到剑我绷不住了");
+        return null;
     }
 }

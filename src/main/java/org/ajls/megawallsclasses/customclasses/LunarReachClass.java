@@ -51,6 +51,10 @@ public class LunarReachClass extends AbstractCustomClass{
 }
          */
         ItemStack classSword = this.superpowerClassSword(Material.IRON_SWORD);
+        return applyLunarReach(classSword);
+    }
+
+    public static ItemStack applyLunarReach(ItemStack classSword){
         ItemStackU.setAttributePlayerBlockRange(classSword, 10);
         ItemStackU.setAttributePlayerEntityRange(classSword, 10);
 
