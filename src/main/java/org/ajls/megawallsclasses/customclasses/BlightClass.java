@@ -20,7 +20,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.classItem(Material.SHROOMLIGHT, false);
+        ItemStack helmet = ClassItemFactory.classSameItem(Material.SHROOMLIGHT, false);
         helmet.addUnsafeEnchantment(Enchantment.PROTECTION, 4);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
@@ -28,7 +28,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.classItem(Material.LEATHER_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.classSameItem(Material.LEATHER_CHESTPLATE);
         ItemStackU.setLeatherArmorColor(chestplate, Color.GRAY);
         chestplate.addEnchantment(Enchantment.PROTECTION, 3);  //2
         return chestplate;
@@ -37,7 +37,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.classItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.classSameItem(Material.LEATHER_LEGGINGS);
         ItemStackU.setLeatherArmorColor(leggings, Color.GRAY);
         leggings.addEnchantment(Enchantment.PROTECTION, 3);  //2
         return leggings;
@@ -45,7 +45,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.classItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.classSameItem(Material.LEATHER_BOOTS);
         ItemStackU.setLeatherArmorColor(boots, Color.GRAY);
         boots.addEnchantment(Enchantment.PROTECTION, 3);  //2
         return boots;

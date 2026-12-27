@@ -18,7 +18,6 @@ import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -37,7 +36,7 @@ public class AssassinClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.classItem(Material.IRON_BOOTS);
+        ItemStack boots = ClassItemFactory.classSameItem(Material.IRON_BOOTS);
         boots.addEnchantment(Enchantment.PROTECTION, 1);
         boots.addEnchantment(Enchantment.FEATHER_FALLING, 2);
         boots.addEnchantment(Enchantment.BLAST_PROTECTION, 2);

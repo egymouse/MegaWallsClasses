@@ -30,7 +30,7 @@ public class AngelClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.classItem(Material.GOLDEN_HELMET);
+        ItemStack helmet = ClassItemFactory.classSameItem(Material.GOLDEN_HELMET);
         helmet.addEnchantment(Enchantment.PROTECTION, 2);
         return helmet;
     }
@@ -38,7 +38,7 @@ public class AngelClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.classItem(Material.DIAMOND_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.classSameItem(Material.DIAMOND_LEGGINGS);
         leggings.addEnchantment(Enchantment.PROTECTION, 2);
         leggings.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 2);
         return leggings;

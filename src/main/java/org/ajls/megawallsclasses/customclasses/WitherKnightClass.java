@@ -44,7 +44,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassHelmet() {
-        ItemStack helmet = ClassItemFactory.classItem(Material.DIAMOND_HELMET);
+        ItemStack helmet = ClassItemFactory.classSameItem(Material.DIAMOND_HELMET);
         helmet.addEnchantment(Enchantment.PROTECTION, 1);
         helmet.addEnchantment(Enchantment.PROJECTILE_PROTECTION, 1);
         helmet.addEnchantment(Enchantment.AQUA_AFFINITY, 1);

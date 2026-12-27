@@ -39,7 +39,7 @@ public class PhotographerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassChestplate() {
-        ItemStack chestplate = ClassItemFactory.classItem(Material.LEATHER_CHESTPLATE);
+        ItemStack chestplate = ClassItemFactory.classSameItem(Material.LEATHER_CHESTPLATE);
         ItemStackU.setLeatherArmorColor(chestplate, Color.GRAY);
         chestplate.addEnchantment(Enchantment.PROTECTION, 3);  //2
         return chestplate;
@@ -48,7 +48,7 @@ public class PhotographerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassLeggings() {
-        ItemStack leggings = ClassItemFactory.classItem(Material.LEATHER_LEGGINGS);
+        ItemStack leggings = ClassItemFactory.classSameItem(Material.LEATHER_LEGGINGS);
         ItemStackU.setLeatherArmorColor(leggings, Color.GRAY);
         leggings.addEnchantment(Enchantment.PROTECTION, 3);  //2
         return leggings;
@@ -56,7 +56,7 @@ public class PhotographerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack creatClassBoots() {
-        ItemStack boots = ClassItemFactory.classItem(Material.LEATHER_BOOTS);
+        ItemStack boots = ClassItemFactory.classSameItem(Material.LEATHER_BOOTS);
         ItemStackU.setLeatherArmorColor(boots, Color.GRAY);
         boots.addEnchantment(Enchantment.PROTECTION, 3); //2
         return boots;

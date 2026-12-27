@@ -24,54 +24,37 @@ public final class ClassItemFactory {
     private ClassItemFactory() {
     }
 
-    public static ItemStack classItem(Material material) {
-        return classItem(material, true);
+    public static ItemStack classSameItem(Material material) {
+        return classSameItem(material, true);
     }
 
-    //重点在于获取装备
-    public static ItemStack classItem(Material material, boolean addUnbreakingEnchant) {
+    //语义更改，为获取classSame的classItem
+    public static ItemStack classSameItem(Material material, boolean addUnbreakingEnchant) {
         ItemStack classItem = new ItemStack(material);
         setClassItem(classItem);
-        if (addUnbreakingEnchant) {  //适配超能力职业战争 没有unbreaking自然可以被破坏
+        if (addUnbreakingEnchant) {
             classItem.addEnchantment(Enchantment.UNBREAKING, 3);
             setUnbreakable(classItem);
         }
+        ItemStackU.setStringPersistentData(classItem, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_SAME);
+        //物品不用mark，职业在配置enum与物品对应时才mark，
         return classItem;
     }
 
+    @Deprecated
     public static ItemStack classSword(Material material) {
-        return classSword(material, true);
+        return classSameItem(material, true);
     }
 
+    @Deprecated
     public static ItemStack classSword(Material material, boolean unbreaking) {
-        ItemStack item = new ItemStack(material);
-        setClassItem(item);
-        if (unbreaking) {
-            setUnbreakable(item);
-            item.addEnchantment(Enchantment.UNBREAKING, 3);
-        }
-        ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_SAME);
-        return item;
-        //物品不用mark，职业在配置enum与物品对应时才mark，
+        return classSameItem(material, unbreaking);
+
     }
 
-
+    @Deprecated
     public static ItemStack classBow() {
-        return classBow(true);
-    }
-
-
-    public static ItemStack classBow(boolean unbreaking) {
-        ItemStack item = new ItemStack(Material.BOW);
-        setClassItem(item);
-        if (unbreaking) {
-            setUnbreakable(item);
-            item.addEnchantment(Enchantment.UNBREAKING, 3);
-        }
-        ItemStackU.setStringPersistentData(item, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_SAME);
-
-        return item;
-
+        return classSword(Material.BOW);
     }
 
 
@@ -203,13 +186,13 @@ public final class ClassItemFactory {
     }
 
     public static ItemStack ghostRiderPumpkin() {
-        ItemStack helmet = classItem(Material.JACK_O_LANTERN, false);
+        ItemStack helmet = classSameItem(Material.JACK_O_LANTERN, false);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
     }
 
     public static ItemStack ghostRiderLantern() {
-        ItemStack helmet = classItem(Material.JACK_O_LANTERN, false);
+        ItemStack helmet = classSameItem(Material.JACK_O_LANTERN, false);
         helmet.addUnsafeEnchantment(Enchantment.BINDING_CURSE, 1);
         return helmet;
     }
