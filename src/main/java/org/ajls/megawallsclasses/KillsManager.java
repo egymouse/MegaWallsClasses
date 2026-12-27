@@ -130,6 +130,9 @@ public class KillsManager {
             damagers = player_damagers.get(playerUUID);
         }
 //        ArrayList<Integer> unplayableDamagersIndex = new ArrayList<>();
+
+
+        /*
         for (int i = damagers.size() - 1; i >= 0; i--) {
             //check if damager playable, else remove
             UUID damagerUUID = damagers.get(i);
@@ -139,6 +142,9 @@ public class KillsManager {
                 damagers.remove(i);
             }
         }
+         */
+
+        //todo 疾速模式根据玩家死亡作为timestamp来 显示击杀但是不给复活后的击杀
         if (damagers.size() > 0) {
             UUID killerUUID = damagers.getLast(); // the last alive player to attack him
             Player killer = getPlayer(killerUUID);
@@ -158,7 +164,7 @@ public class KillsManager {
 
             }
             //strength end
-            if (witherDeadTeams.contains(teamName)) {
+            if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
                 addFinalKill(killer);
             }
             else {
@@ -192,7 +198,7 @@ public class KillsManager {
 
             damagersSet.remove(killerUUID);  //killer don't count as assist
             if (damagersSet.size() > 0) {
-                if (witherDeadTeams.contains(teamName)) {
+                if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
                     for (UUID uuid : damagersSet) {
                         addFinalAssist(getPlayer(uuid));
                     }
@@ -207,7 +213,7 @@ public class KillsManager {
 //            for (int i = 0 ; i < damagers.size() ; i++) {
 //                nullDamagers.add(null);
 //            }
-            if (witherDeadTeams.contains(teamName)) {
+            if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
                 Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(killer) + killer.getDisplayName() + ChatColor.RED + " FINAL KILL!");
             }
             else {
@@ -215,7 +221,7 @@ public class KillsManager {
             }
         }
         else {
-            if (witherDeadTeams.contains(teamName)) {
+            if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
                 Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has died " + ChatColor.RED + "FINAL DEATH!");
             }
             else {
@@ -242,6 +248,9 @@ public class KillsManager {
             player_finalKills.put(playerUUID, 1);
 //            updateFinalKills(player);
         }
+
+
+        ScoreboardU.setScore(player, "final_kills", player_kills.get(playerUUID));
     }
 
     static void addFinalAssist(Player player) {

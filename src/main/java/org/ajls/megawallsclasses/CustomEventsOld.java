@@ -58,7 +58,9 @@ public class CustomEventsOld {
 
 
         registerPlayerDeath(player);
-        KillsManager.resetKills(player);
+//        KillsManager.resetKills(player);
+        KillsManager.resetFinalKills(player);
+        //正常对局是不需要的，以为击杀对局面不影响，最终击杀死了也不统计没必要重置，只是现在疾速模式死了还会复活所以不得不重置
         Rating.loser_winnerMap.settle(player);
 
 

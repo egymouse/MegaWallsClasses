@@ -287,6 +287,9 @@ public final class MegaWallsClasses extends JavaPlugin {
         Objective killsObjective = ScoreboardU.createScoreboard("kills");
         killsObjective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
+        Objective finalKillsObjective = ScoreboardU.createScoreboard("final_kills");
+        finalKillsObjective.setDisplaySlot(DisplaySlot.SIDEBAR);
+
         ScoreboardU.createScoreboard("tf"); //transformation master  //todo 搞好tf自定义物品的替换，别吞其他物品，或者依靠物品metadata区分，导致物品无法合并 (直接别补发补给性物品，比如方块和食物和弓箭）
 
         if (world.getBlockAt(0, 38, 0).getType() == Material.RED_TERRACOTTA) {
