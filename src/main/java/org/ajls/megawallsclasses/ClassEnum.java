@@ -9,9 +9,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public enum ClassEnum {
@@ -58,12 +56,12 @@ public enum ClassEnum {
 
 //    PVP(1001, new PVPClass()),;
 
-    WITHER_GUARDIAN(2001, new WitherGuardianClass()),  //strict
-    REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),  //strict
-    LUNAR_REACH(2003, new LunarReachClass()),  //strict
-    IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //or
-    BOMBING_MANIAC(2005, new BombingManiacClass()),
-    GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()),
+    WITHER_GUARDIAN(2001, new WitherGuardianClass()), //附魔驱动
+    REPEATING_CROSSBOW(2002, new RepeatingCrossbowClass()),  //附魔驱动
+    LUNAR_REACH(2003, new LunarReachClass()),  //特殊武器 tf给武器加属性就行
+    IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //附魔驱动
+    BOMBING_MANIAC(2005, new BombingManiacClass()), //老版本职业 tf特判一下
+    GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()), //老版本职业
     KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
     BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
     STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
@@ -240,15 +238,25 @@ public enum ClassEnum {
             classEnums.add(classEnum);
         }
 
+        boolean isTF = classEnum == TRANSFORMATION_MASTER;
+
 
         for (ClassEnum itClassEnum : classEnums) {
             //todo 如果想要放宽，给所有职业有附魔的都可以使用 把if前面去掉就行 这样就算不是苦力怕职业有一个爆炸狂魔的附魔也能触发event的被动
-            if (itClassEnum.customClass.isEnchantmentDriven() || classEnum == TRANSFORMATION_MASTER) {
+            //todo 吸血之鬼怎么办
+            if (itClassEnum.customClass.isEnchantmentDriven()) {
                 if (hasClassEnchantment(player, itClassEnum)) {
                     classEnums.add(itClassEnum);
                 }
             }
+            else {
+                if (hasClassEnchantmentLenient(player, itClassEnum)) {
+                    classEnums.add(itClassEnum);
+                }
+            }
         }
+
+        classEnums = new ArrayList<>(new HashSet<>(classEnums));
         return classEnums;
     }
 
