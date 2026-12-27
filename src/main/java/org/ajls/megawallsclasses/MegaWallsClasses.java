@@ -378,23 +378,11 @@ public final class MegaWallsClasses extends JavaPlugin {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 UUID playerUUID = player.getUniqueId();
                 ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);
-                ItemStack itemStackInMainHand = player.getInventory().getItemInMainHand();
-                ItemStack helmet = player.getInventory().getHelmet();
-                ItemStack chestplate = player.getInventory().getChestplate();
-                ItemStack leggings = player.getInventory().getLeggings();
-                ItemStack boots = player.getInventory().getBoots();
                 for (ClassEnum classEnumEnchantment : ClassEnum.values()) {
                     if (classEnumEnchantment.classId > 2000) {
-                        boolean containsClassEnchantment = ClassEnum.hasClassEnchantment(itemStackInMainHand, classEnumEnchantment)
-                                || ClassEnum.hasClassEnchantment(helmet, classEnumEnchantment)
-                                || ClassEnum.hasClassEnchantment(chestplate, classEnumEnchantment)
-                                || ClassEnum.hasClassEnchantment(leggings, classEnumEnchantment)
-                                || ClassEnum.hasClassEnchantment(boots, classEnumEnchantment);
-
-
-                        boolean hasClassEnchantmentLenientOrIsClass = ClassEnum.hasClassEnchantmentLenientOrIsClass(player, classEnumEnchantment);
+                        boolean hasClassEnchantment = ClassEnum.hasClassEnchantment(player, classEnumEnchantment);
                         boolean isClassOrTF = ClassEnum.isClassOrTF(player, classEnumEnchantment);
-                        if (containsClassEnchantment) {
+                        if (hasClassEnchantment) {
                             //根据classEnum匹配逻辑好吧
                             if (classEnumEnchantment == ClassEnum.WITHER_GUARDIAN) {
                                 if (Bukkit.getCurrentTick() % 20 == 0) {
@@ -439,11 +427,6 @@ public final class MegaWallsClasses extends JavaPlugin {
                                     player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
                                 }
                             }
-                        }
-
-
-
-                        if (hasClassEnchantmentLenientOrIsClass) {
                             if (classEnumEnchantment == ClassEnum.SKY_MESSENGER) {
                                 ArrayList<Player> players = MyListener.getNearbyPlayers(player, 4, 114514);
                                 for (Player otherPlayer : players) {
@@ -451,6 +434,9 @@ public final class MegaWallsClasses extends JavaPlugin {
                                 }
                             }
                         }
+
+
+
 
                     }
                 }

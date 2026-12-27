@@ -494,7 +494,7 @@ public class MyListener implements Listener {
                             event.setCancelled(true);
                         }
                         else if (itemInHand == Material.FIREWORK_ROCKET) {
-                            if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
+                            if (ClassEnum.isClassOrTF(player, ClassEnum.SKY_MESSENGER)) {
 
                             }
                         }
@@ -1976,7 +1976,7 @@ public class MyListener implements Listener {
         else if (projectile instanceof Egg) {
             if (projectileSource instanceof Player) {
                 Player player = (Player) projectileSource;
-                if (ClassEnum.hasClassEnchantmentLenientOrIsClass(player, ClassEnum.SKY_MESSENGER)) {
+                if (ClassEnum.isClassOrTF(player, ClassEnum.SKY_MESSENGER)) {
                     event.setCancelled(true);
                     player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 8, true, true));
                 }

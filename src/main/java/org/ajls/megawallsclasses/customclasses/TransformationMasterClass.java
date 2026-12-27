@@ -96,7 +96,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
     @Override
     public void initializePermanentPotionEffects(Player player) {
         player.setMaxHealth(40 * 0.8);
-
+        //todo 原版这里是附魔驱动的 手持就是 不手持就是正常
 
         ClassEnum[] selectedClassEnums = new ClassEnum[3];
         ArrayList<ClassEnum> validClassEnums = new ArrayList<>();

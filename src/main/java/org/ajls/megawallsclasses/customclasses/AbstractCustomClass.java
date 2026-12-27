@@ -14,13 +14,11 @@ import org.ajls.trackercompass.CompassItemStack;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.EntityEquipment;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.scheduler.BukkitTask;
@@ -462,6 +460,11 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         if (kind == ItemKindE.HEAL_POTION) return getHealthPotionAmount();
         if (kind == ItemKindE.SPEED_POTION) return getSpeedPotionAmount();
         return 1;
+    }
+
+
+    public boolean isEnchantmentDriven() {
+        return false;
     }
 
 

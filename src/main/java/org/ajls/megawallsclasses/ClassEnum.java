@@ -9,6 +9,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -157,9 +158,6 @@ public enum ClassEnum {
     }
 
 
-    public static boolean hasClassEnchantmentLenientOrIsClass(Player player, ClassEnum classEnum) {
-        return ClassEnum.hasClassEnchantmentLenient(player, classEnum) || getClassEnumByPlayer(player) == classEnum;
-    }
 
     public static boolean isClassOrTF(Player player, ClassEnum classEnum) {
         ClassEnum playerClassEnum = getClassEnumByPlayer(player);
@@ -233,6 +231,24 @@ public enum ClassEnum {
     public static ClassEnum getClassEnumByPlayer(Player player) {
         int classScore = ScoreboardU.getScore(player, "class");
         return getClassEnumByClassID(classScore);
+    }
+
+    public static ArrayList<ClassEnum> getSuperpowerClassEnumsByPlayer(Player player) {
+        ArrayList<ClassEnum> classEnums = new ArrayList<>();
+        ClassEnum classEnum = getClassEnumByPlayer(player);
+        if (!classEnum.customClass.isEnchantmentDriven()) {
+            classEnums.add(classEnum);
+        }
+
+
+        for (ClassEnum itClassEnum : classEnums) {
+            if (itClassEnum.customClass.isEnchantmentDriven() || classEnum == TRANSFORMATION_MASTER) {
+                if (hasClassEnchantment(player, itClassEnum)) {
+                    classEnums.add(itClassEnum);
+                }
+            }
+        }
+        return classEnums;
     }
 
 

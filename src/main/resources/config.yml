@@ -135,6 +135,10 @@ classes:
     names:
       name: "鱿鱼"
       short-name: "鱿鱼"
+  303:
+    names:
+      name: "刺客"
+      short-name: "刺客"
 #    10:
 #      name: "溺尸王(旧)"
 #      short-name: "水鬼(旧)"
