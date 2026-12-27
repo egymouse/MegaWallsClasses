@@ -101,11 +101,13 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 validClassEnums.add(classEnum);
             }
         }
+        ItemStack classSword = getClassSwordInInventory(player);
         for (int i = 0; i < 3; i++) {
             int randomResult =  RandomUtils.getRandom().nextInt(validClassEnums.size());
             ClassEnum classEnum = validClassEnums.remove(randomResult);
+            classEnum.customClass.modifyClassSword(classSword);
             if (classEnum == ClassEnum.LUNAR_REACH) {
-                LunarReachClass.applyLunarReach(getClassSwordInInventory(player));
+//                LunarReachClass.applyLunarReach(getClassSwordInInventory(player));
             }
             else if (classEnum == ClassEnum.BOMBING_MANIAC) {
                 getClassHelmet(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);

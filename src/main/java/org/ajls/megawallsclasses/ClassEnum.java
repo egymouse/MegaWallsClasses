@@ -62,7 +62,7 @@ public enum ClassEnum {
     IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //附魔驱动
     BOMBING_MANIAC(2005, new BombingManiacClass()), //老版本职业 tf特判一下
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()), //老版本职业
-    KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()),
+    KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()), //todo 求证一下击退超人超能力职业战争有没有附魔
     BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
     STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
     SUPERMAN(2010, new SupermanClass()),

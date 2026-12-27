@@ -51,7 +51,12 @@ public class LunarReachClass extends AbstractCustomClass{
 }
          */
         ItemStack classSword = this.superpowerClassSword(Material.IRON_SWORD);
-        return applyLunarReach(classSword);
+        return classSword;
+    }
+
+    @Override
+    public ItemStack modifyClassSword(ItemStack itemStack) {
+        return applyLunarReach(itemStack);
     }
 
     public static ItemStack applyLunarReach(ItemStack classSword){

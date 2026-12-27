@@ -308,9 +308,15 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 //        return classSword;
 
 
-        return ClassItemFactory.classSword(Material.IRON_SWORD);
+        ItemStack classSword = ClassItemFactory.classSword(Material.IRON_SWORD);
+        modifyClassSword(classSword);
+        return classSword;
 
         //可以用ClassItemFactory的模板来快速加载职业武器
+    }
+
+    public ItemStack modifyClassSword(ItemStack itemStack) {
+        return itemStack;
     }
 
     public ItemStack createClassFood() {

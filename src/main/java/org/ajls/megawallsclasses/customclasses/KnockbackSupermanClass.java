@@ -10,8 +10,13 @@ public class KnockbackSupermanClass extends AbstractCustomClass {
     @Override
     public ItemStack createClassSword() {
         ItemStack classSword = this.superpowerClassSword(Material.NETHERITE_SWORD);
-        classSword.addUnsafeEnchantment(Enchantment.KNOCKBACK, 45);
         return classSword;
+    }
+
+    @Override
+    public ItemStack modifyClassSword(ItemStack itemStack) {
+        itemStack.addUnsafeEnchantment(Enchantment.KNOCKBACK, 45);
+        return itemStack;
     }
 
 
