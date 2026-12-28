@@ -246,9 +246,7 @@ public enum ClassEnum {
         boolean isTF = classEnum == TRANSFORMATION_MASTER;
 
 
-        for (ClassEnum itClassEnum : classEnums) {
-            //todo 如果想要放宽，给所有职业有附魔的都可以使用 把if前面去掉就行 这样就算不是苦力怕职业有一个爆炸狂魔的附魔也能触发event的被动
-            //todo 吸血之鬼怎么办
+        for (ClassEnum itClassEnum : ClassEnum.values()) {
             if (itClassEnum.customClass.isEnchantmentDriven()) {
                 if (hasClassEnchantment(player, itClassEnum)) {
                     classEnums.add(itClassEnum);
