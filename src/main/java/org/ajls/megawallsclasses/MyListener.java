@@ -134,7 +134,9 @@ public class MyListener implements Listener {
             player.setMaxHealth(40);
             player.getInventory().addItem(new ItemStack(Material.CLOCK));
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, -1, 0, false, false));  //Integer.MAX_VALUE
-            player.setGameMode(GameMode.SURVIVAL);  //adventure
+            if (player.getGameMode() != GameMode.CREATIVE) {
+                player.setGameMode(GameMode.SURVIVAL);  //adventure
+            }
 //            Configuration configuration = plugin.getConfig();
 //            String playerName = player.getName();
 //            if (configuration.get("custom_inventory_order." + playerName) == null) {

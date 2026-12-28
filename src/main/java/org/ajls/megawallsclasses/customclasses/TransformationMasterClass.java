@@ -166,9 +166,13 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
                 getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
             }
+            else if (classEnum == ClassEnum.SKELETON_KNIGHT) {
+                getClassOffhand(player).setType(Material.SHIELD);
+            }
             selectedClassEnums[i] = classEnum;
             ClassEnum.addClassEnchantment(classSword, classEnum);
         }
+
 
     }
 
@@ -186,6 +190,10 @@ public class TransformationMasterClass extends AbstractCustomClass {
     }
     public ItemStack getClassBoots(Player player) {
         return  player.getInventory().getBoots();
+    }
+
+    public ItemStack getClassOffhand(Player player) {
+        return player.getInventory().getItemInOffHand();
     }
 
     public ItemStack getClassItemInInventory(Player player, ItemKindI itemKindI) {

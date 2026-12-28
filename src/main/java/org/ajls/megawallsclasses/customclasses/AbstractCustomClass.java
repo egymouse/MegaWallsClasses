@@ -307,6 +307,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     }
 
 
+    //todo backpack拿走就不能放回去了，职业剑如果执意要丢(比如鼠标拿起然后关闭物品栏)也会到这里
     public static void addItem(Player player, ItemStack itemStack) {
         HashMap<Integer, ItemStack> hashMap = player.getInventory().addItem(itemStack);
         ArrayList<ItemStack> list = new ArrayList<>(hashMap.values());

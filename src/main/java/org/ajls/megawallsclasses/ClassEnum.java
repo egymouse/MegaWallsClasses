@@ -71,10 +71,10 @@ public enum ClassEnum {
     IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),  //附魔驱动
     SKY_MESSENGER(2014, new SkyMessengerClass()),  //老版本 有特殊物品
     HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()), //老版本 但是有enchant检测  //todo 增加上冰和下海逻辑
-    LASER_EYE(2016, new LaserEyeClass()),
-    ENCHANTMENT_PIONEER(2017, new EnchantmentPioneerClass()),
-    SKELETON_KNIGHT(2018, new SkeletonKnightClass()),
-    NANO_MAGNETISM(2019, new NanoMagnetismClass()),
+    LASER_EYE(2016, new LaserEyeClass()),  //附魔驱动
+    ENCHANTMENT_PIONEER(2017, new EnchantmentPioneerClass()),  //附魔驱动
+    SKELETON_KNIGHT(2018, new SkeletonKnightClass()),  //装备压制而已，//todo 到时候骷髅马加入了给幻变加一个
+    NANO_MAGNETISM(2019, new NanoMagnetismClass()),  //附魔驱动
 
 
     TRANSFORMATION_MASTER(2036, new TransformationMasterClass()),
