@@ -69,8 +69,8 @@ public enum ClassEnum {
     HIM(2011, new HimClass()),  //装备压制而已还有滚木附魔(当前算老版本职业，附魔有用了就附魔驱动)
     POTION_MASTER(2012, new PotionMasterClass()),  //附魔驱动
     IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),  //附魔驱动
-    SKY_MESSENGER(2014, new SkyMessengerClass()),
-    HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()),
+    SKY_MESSENGER(2014, new SkyMessengerClass()),  //老版本 有特殊物品
+    HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()), //老版本 但是有enchant检测  //todo 增加上冰和下海逻辑
     LASER_EYE(2016, new LaserEyeClass()),
     ENCHANTMENT_PIONEER(2017, new EnchantmentPioneerClass()),
     SKELETON_KNIGHT(2018, new SkeletonKnightClass()),

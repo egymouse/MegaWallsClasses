@@ -22,7 +22,7 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.NETHERITE_SWORD);
+        ItemStack classSword = ClassItemFactory.superpowerClassSwordDeathDroppable(Material.NETHERITE_SWORD);
         classSword.addEnchantment(Enchantment.UNBREAKING, 3);
         return classSword;
     }

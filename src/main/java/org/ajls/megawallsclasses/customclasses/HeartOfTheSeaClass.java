@@ -9,7 +9,7 @@ import org.bukkit.inventory.ItemStack;
 public class HeartOfTheSeaClass extends AbstractCustomClass{
     @Override
     public ItemStack createClassSword() {
-        ItemStack trident = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.TRIDENT);
+        ItemStack trident = ClassItemFactory.superpowerClassSwordDeathDroppable(Material.TRIDENT);
         ItemStackU.setDisplayName(trident, "上冰三叉戟");
         trident.addEnchantment(Enchantment.LOYALTY, 2);
         trident.addEnchantment(Enchantment.IMPALING, 5);

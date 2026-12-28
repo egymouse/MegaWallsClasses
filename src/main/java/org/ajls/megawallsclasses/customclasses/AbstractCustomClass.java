@@ -317,7 +317,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
             Inventory inventory;
             if (backpacks.size() <= i) {
-                inventory = Bukkit.createInventory(player, 6*9, i + " page");
+                inventory = Bukkit.createInventory(player, 6*9, "page " + i);
                 backpacks.add(i, inventory);
             }
             else {

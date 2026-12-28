@@ -144,7 +144,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
             }
             else if (classEnum == ClassEnum.SKY_MESSENGER) {
                 AbstractCustomClass.addItem(player, ClassEnum.SKY_MESSENGER.customClass.creatClassChestplate());
-                player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
+                player.getInventory().addItem(ClassEnum.SKY_MESSENGER.customClass.createClassFood());
 
 
                 //todo 代码重复 看能不能代码复用  比如用包装类包装itemstack itemKind totalStacks什么的 然后职业只是初始化这个包装的array，然后初始化代码中一起解包传入addClassItem
