@@ -28,6 +28,7 @@ public class GravitationalTurbulenceClass extends AbstractCustomClass {
         ItemStack trident = ClassItemFactory.superpowerClassSwordDeathDroppable(Material.TRIDENT);
         ItemStackU.setDisplayName(trident, "扣除生命为代价的三叉戟");
         trident.addEnchantment(Enchantment.LOYALTY, 2);
+        ItemStackU.setStringPersistentData(trident, NameSpacedKeys.UUID_KEY, UUID.randomUUID().toString());
         return trident;
     }
 

@@ -71,12 +71,13 @@ public class DrownkingOldClass extends AbstractCustomClass{
 
     public static void tridentReturn(Player player, ItemStack itemStack) {
         boolean found = false;
+        String tridentUUIDKey = ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.UUID_KEY);
         for (int i = 0; i < player.getInventory().getSize(); i++) {
             ItemStack playerItem = player.getInventory().getItem(i);
             if (playerItem != null) {
-                String itemType = ItemStackU.getStringPersistentData(playerItem, NameSpacedKeys.ITEM_TYPE);
-                if (itemType != null){
-                    if (itemType.equals(ItemKindE.SWORD.id())) {
+                String uuidKey = ItemStackU.getStringPersistentData(playerItem, NameSpacedKeys.UUID_KEY);
+                if (uuidKey != null){
+                    if (uuidKey.equals(tridentUUIDKey)) {
                         if (!found) {
                             found = true;
                             player.getInventory().setItem(i, itemStack);

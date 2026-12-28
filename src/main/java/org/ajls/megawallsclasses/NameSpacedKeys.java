@@ -17,6 +17,8 @@ public class NameSpacedKeys {
     public static NamespacedKey DEATH_DROPPABLE = new NamespacedKey(MegaWallsClasses.getPlugin(), "DeathDroppable");
     public static NamespacedKey DEATH_REMOVE_CLASS_ENCHANTMENT = new NamespacedKey(MegaWallsClasses.getPlugin(), "DeathRemoveClassEnchantment");
 
+    //给扎啤幻变有铁刀和三叉戟都是classSword来区分用的
+    public static NamespacedKey UUID_KEY = new NamespacedKey(MegaWallsClasses.getPlugin(), "UUID");
 //    public static NamespacedKey INVENTORY_PATH = new NamespacedKey(MegaWallsClasses.getPlugin(), "InventoryPath");
 
 

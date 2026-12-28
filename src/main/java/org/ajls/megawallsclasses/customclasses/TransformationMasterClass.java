@@ -105,6 +105,8 @@ public class TransformationMasterClass extends AbstractCustomClass {
             }
         }
         ItemStack classSword = getClassSwordInInventory(player);
+
+        boolean dontChangeSword = false;
         for (int i = 0; i < ENCHANTMENT_COUNT; i++) {
             int randomResult =  RandomUtils.getRandom().nextInt(validClassEnums.size());
             ClassEnum classEnum;

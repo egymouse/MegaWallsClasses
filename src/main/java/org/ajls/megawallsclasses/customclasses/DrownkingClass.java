@@ -30,6 +30,7 @@ public class DrownkingClass extends AbstractCustomClass {
     public static ItemStack drownkingTrident() {
         ItemStack trident = ClassItemFactory.classSword(Material.TRIDENT);
         trident.addEnchantment(Enchantment.LOYALTY, 3);
+        ItemStackU.setStringPersistentData(trident, NameSpacedKeys.UUID_KEY, UUID.randomUUID().toString());
         return trident;
     }
     @Override
