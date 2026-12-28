@@ -126,6 +126,9 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
                 getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
             }
+            else if (classEnum == ClassEnum.GRAVITATIONAL_TURBULENCE) {
+                player.getInventory().addItem(ClassEnum.GRAVITATIONAL_TURBULENCE.customClass.itemKind_itemStack.get(ItemKindE.SWORD));
+            }
             else if (classEnum == ClassEnum.HIM) {
                 getClassSwordInInventory(player).setType(Material.NETHERITE_SWORD);
                 getClassHelmet(player).setType(Material.NETHERITE_HELMET);
