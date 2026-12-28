@@ -147,7 +147,8 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
 
 
-                //todo 代码重复 看能不能代码复用  比如用包装类包装itemstack itemKind totalStacks什么的
+                //todo 代码重复 看能不能代码复用  比如用包装类包装itemstack itemKind totalStacks什么的 然后职业只是初始化这个包装的array，然后初始化代码中一起解包传入addClassItem
+                //todo 或者addClassItem就打包参数到array里面 然后直接查array就行
                 {
                     ItemStack egg = new ItemStack(Material.EGG, 16);
                     ItemStackU.setStringPersistentData(egg, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
