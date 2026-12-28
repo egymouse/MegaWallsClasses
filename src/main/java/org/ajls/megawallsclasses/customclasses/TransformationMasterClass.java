@@ -124,7 +124,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
             }
             else if (classEnum == ClassEnum.BOMBING_MANIAC) {
                 getClassHelmet(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
-                getClassChestplate(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassChestplate(player).addUnsafeEnchantment(Enchantment.BLAST_PROTECTION, 4);  //天空使者鞘翅
                 getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
                 getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
             }
@@ -137,6 +137,10 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 getClassChestplate(player).setType(Material.NETHERITE_CHESTPLATE);
                 getClassLeggings(player).setType(Material.NETHERITE_LEGGINGS);
                 getClassBoots(player).setType(Material.NETHERITE_BOOTS);
+                player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
+            }
+            else if (classEnum == ClassEnum.SKY_MESSENGER) {
+
                 player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
             }
             selectedClassEnums[i] = classEnum;

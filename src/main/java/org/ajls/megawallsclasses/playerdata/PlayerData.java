@@ -6,13 +6,25 @@ import org.ajls.megawallsclasses.MegaWallsClasses;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 public class PlayerData {
     private Player player;
     private UUID uuid;
     private AbstractCustomClass customClass;
+
+    public ArrayList<Inventory> getBackpacks() {
+        return backpacks;
+    }
+
+    public void setBackpacks(ArrayList<Inventory> backpacks) {
+        this.backpacks = backpacks;
+    }
+
+    ArrayList<Inventory> backpacks = new ArrayList<Inventory>();
 
 
     public void setPlayer(Player player) {

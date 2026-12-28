@@ -233,6 +233,7 @@ public final class MegaWallsClasses extends JavaPlugin {
         getCommand("energetic").setExecutor(new Energetic());
         getCommand("ec").setExecutor(new ECCommand());
         getCommand("tf").setExecutor(new TF());
+        getCommand("backpack").setExecutor(new BackpackCommand());
 
 //        PacketListener.registerPacketListener();
         PacketListenerNew.registerPacketListener();

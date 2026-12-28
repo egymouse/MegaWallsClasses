@@ -10,7 +10,9 @@ import org.ajls.megawallsclasses.inventory.key.ItemKind;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.ajls.megawallsclasses.inventory.layout.InventoryLayout;
+import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.trackercompass.CompassItemStack;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -19,6 +21,7 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.scheduler.BukkitTask;
@@ -277,6 +280,24 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     public void initializePermanentPotionEffects(Player player) {
     }
 
+
+    public static void addItem(Player player, ItemStack itemStack) {
+        HashMap<Integer, ItemStack> hashMap = player.getInventory().addItem(itemStack);
+        ArrayList<ItemStack> list = new ArrayList<>(hashMap.values());
+        int i = 0;
+        ArrayList<Inventory> backpacks = PlayerDataManager.getPlayerData(player).getBackpacks();
+        while (list.size() > 0) {
+            itemStack = list.remove(0);
+            Inventory inventory = backpacks.get(i);
+            if (inventory == null) {
+                inventory = Bukkit.createInventory(player, 6*9, i + " page");
+                backpacks.add(i, inventory);
+            }
+            hashMap = inventory.addItem(itemStack);
+            list = new ArrayList<>(hashMap.values());
+            i++;
+        }
+    }
 
 
 
