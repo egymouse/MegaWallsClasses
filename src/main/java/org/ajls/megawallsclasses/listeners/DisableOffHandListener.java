@@ -20,9 +20,9 @@ public class DisableOffHandListener implements Listener {
 
     public static boolean disableOffHand(Player player){
         if (player.getGameMode() == GameMode.CREATIVE){ return false; }
-        if (ClassEnum.getClassEnumByPlayer(player) == ClassEnum.IMMORTAL_REDEMPTION) {
-            return true;
-        }
+//        if (ClassEnum.getClassEnumByPlayer(player) == ClassEnum.IMMORTAL_REDEMPTION) {
+//            return true;
+//        }
         return false;
     }
     @EventHandler(priority = EventPriority.LOWEST)

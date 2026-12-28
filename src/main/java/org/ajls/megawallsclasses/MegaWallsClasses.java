@@ -407,8 +407,10 @@ public final class MegaWallsClasses extends JavaPlugin {
                             }
                             else if (classEnumEnchantment == ClassEnum.IMMORTAL_REDEMPTION) {
                                 if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
-                                    if (player.getInventory().getItemInOffHand().getType() == Material.AIR) {
-                                        player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                    if (!player.getInventory().contains(new ItemStack(Material.TOTEM_OF_UNDYING))) {
+                                        if (player.getInventory().getItemInOffHand().getType() == Material.AIR) {
+                                            player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                        }
                                     }
                                 }
                             }
