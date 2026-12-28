@@ -1247,14 +1247,14 @@ public class MyListener implements Listener {
                         PotionMasterClass.applyPotionEffect(damager, true);
                         PotionMasterClass.applyPotionEffect(victim, false);
                     }
-                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.IMMOBILIZATION_GENE)) {
+                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.IMMOBILIZATION_GENE)) {
                         ImmobilizationGeneClass.immobilizedPlayers_timestamp.put(victimUUID, 20);
                     }
-                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.ENCHANTMENT_PIONEER)) {
+                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.ENCHANTMENT_PIONEER)) {
                         EnchantmentPioneerClass.upgrade(damager);
 
                     }
-                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.NANO_MAGNETISM)) {
+                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.NANO_MAGNETISM)) {
                         //todo 原版是吸两件
                         ItemStack itemStack = null;
                         switch (RandomUtils.getRandom().nextInt(4)) {
@@ -1281,12 +1281,7 @@ public class MyListener implements Listener {
                     }
 
 
-
                     if (ClassEnum.isClassOrTF(damager, ClassEnum.STEALTH_ASSASSIN)) {
-
-                    }
-
-                    if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.STEALTH_ASSASSIN) {
                         event.setDamage(12.76);  //空手力量5
                     }
                 }

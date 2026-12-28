@@ -379,68 +379,70 @@ public final class MegaWallsClasses extends JavaPlugin {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 UUID playerUUID = player.getUniqueId();
                 ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);
-                for (ClassEnum classEnumEnchantment : ClassEnum.values()) {
-                    if (classEnumEnchantment.classId > 2000) {
-                        boolean hasClassEnchantment = ClassEnum.hasClassEnchantment(player, classEnumEnchantment);
-                        boolean isClassOrTF = ClassEnum.isClassOrTF(player, classEnumEnchantment);
-                        if (hasClassEnchantment) {
-                            //根据classEnum匹配逻辑好吧
-                            if (classEnumEnchantment == ClassEnum.WITHER_GUARDIAN) {
-                                if (Bukkit.getCurrentTick() % 20 == 0) {
-                                    WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
-                                }
-                            }
-                            else if (classEnumEnchantment == ClassEnum.REPEATING_CROSSBOW) {
-                                if (currentTick % 2 == 0) {
+                {
+                    if (ClassEnum.hasClassEnchantment(player, ClassEnum.WITHER_GUARDIAN)) {
+                        if (Bukkit.getCurrentTick() % 20 == 0) {
+                            WitherSkull witherSkull = player.launchProjectile(WitherSkull.class, player.getLocation().getDirection().multiply(0.1));
+                        }
+                    }
+                    if (ClassEnum.hasClassEnchantment(player, ClassEnum.REPEATING_CROSSBOW)) {
+                        if (currentTick % 2 == 0) {
 //                                    Arrow arrow =  player.launchProjectile(Arrow.class, player.getLocation().getDirection().multiply(1));
 //                                    arrow.setGravity(false);
 
 
-                                    Arrow arrow = (Arrow) world.spawnEntity(player.getEyeLocation(), EntityType.ARROW);
-                                    arrow.setVelocity(player.getLocation().getDirection().multiply(2));
-                                    arrow.setShooter(player);
-                                    arrow.setGravity(false);
+                            Arrow arrow = (Arrow) world.spawnEntity(player.getEyeLocation(), EntityType.ARROW);
+                            arrow.setVelocity(player.getLocation().getDirection().multiply(2));
+                            arrow.setShooter(player);
+                            arrow.setGravity(false);
 //                                    scheduler.runTaskLater(getPlugin(), () -> {
 //                                        arrow.setNoPhysics(true);
 //                                    }, 0);
-                                }
-                            }
-                            else if (classEnumEnchantment == ClassEnum.IMMORTAL_REDEMPTION) {
-                                if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
-                                    if (!player.getInventory().contains(new ItemStack(Material.TOTEM_OF_UNDYING))) {
-                                        if (player.getInventory().getItemInOffHand().getType() == Material.AIR) {
-                                            player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
-                                        }
-                                    }
-                                }
-                            }
-                            else if (classEnumEnchantment == ClassEnum.POTION_MASTER) {
-                                if (currentTick % 200 == 0) {
-                                    PotionMasterClass.applyPotionEffect(player, true);
-                                }
-                            }
-
                         }
+                    }
+                    if (ClassEnum.hasClassEnchantment(player, ClassEnum.IMMORTAL_REDEMPTION)) {
+                        if (currentTick % ImmortalRedemptionClass.TOTEM_REFRESH_CD == 0) {
+                            if (!player.getInventory().contains(new ItemStack(Material.TOTEM_OF_UNDYING))) {
+                                if (player.getInventory().getItemInOffHand().getType() == Material.AIR) {
+                                    player.getInventory().setItemInOffHand(new ItemStack(Material.TOTEM_OF_UNDYING));
+                                }
+                            }
+                        }
+                    }
+                    if (ClassEnum.hasClassEnchantment(player, ClassEnum.POTION_MASTER)) {
+                        if (currentTick % 200 == 0) {
+                            PotionMasterClass.applyPotionEffect(player, true);
+                        }
+                    }
+                }
 
-                        //todo 可以优化  先通过method 如果是直接直接返回1的array，如果是tf直接返回3的array(遍历附魔得到)，然后遍历array甩给下面的
-                        //todo 真正麻烦的是多态，如果直接classEnum.activate，那么在获取的时候就需要动态调整 还要区分是老职业还是新职业决定是否add
+
+                if (ClassEnum.isClassOrTF(player, ClassEnum.BOMBING_MANIAC)) {
+                    if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
+                        player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
+                    }
+                }
+                else if (ClassEnum.isClassOrTF(player, ClassEnum.SKY_MESSENGER)) {
+                    ArrayList<Player> players = MyListener.getNearbyPlayers(player, 4, 114514);
+                    for (Player otherPlayer : players) {
+                        otherPlayer.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 2));
+                    }
+                }
+                else if (ClassEnum.isClassOrTF(player, ClassEnum.STEALTH_ASSASSIN)) {
+                    if (currentTick % 40 == 0) {
+                        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
+                    }
+                }
+
+
+
+                for (ClassEnum classEnumEnchantment : ClassEnum.values()) {
+                    if (classEnumEnchantment.classId > 2000) {
+                        boolean hasClassEnchantment = ClassEnum.hasClassEnchantment(player, classEnumEnchantment);
+                        boolean isClassOrTF = ClassEnum.isClassOrTF(player, classEnumEnchantment);
+
                         if (isClassOrTF) {
-                            if (classEnumEnchantment == ClassEnum.BOMBING_MANIAC) {
-                                if (currentTick % 100 == 0) {  //实际逻辑大概是10秒自动累积，如果5秒内用过雪球那么5秒后会给一个雪球，当然5s内多次使用也是只给一个
-                                    player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
-                                }
-                            }
-                            else if (classEnumEnchantment == ClassEnum.SKY_MESSENGER) {
-                                ArrayList<Player> players = MyListener.getNearbyPlayers(player, 4, 114514);
-                                for (Player otherPlayer : players) {
-                                    otherPlayer.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 2));
-                                }
-                            }
-                            else if (classEnumEnchantment == ClassEnum.STEALTH_ASSASSIN) {
-                                if (currentTick % 40 == 0) {
-                                    player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
-                                }
-                            }
+
                         }
 
 
