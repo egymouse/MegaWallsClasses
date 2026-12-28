@@ -1053,6 +1053,10 @@ public class MyListener implements Listener {
                         }
                     }
                 }
+
+                if (ClassEnum.isClassOrTF(damager, ClassEnum.STEALTH_ASSASSIN)) {
+                    event.setDamage(12.76);  //空手力量5
+                }
             }
 
 
@@ -1281,9 +1285,10 @@ public class MyListener implements Listener {
                     }
 
 
-                    if (ClassEnum.isClassOrTF(damager, ClassEnum.STEALTH_ASSASSIN)) {
-                        event.setDamage(12.76);  //空手力量5
-                    }
+                    //迁移到上面了 药水效果的特点不需要打玩家
+//                    if (ClassEnum.isClassOrTF(damager, ClassEnum.STEALTH_ASSASSIN)) {
+//                        event.setDamage(12.76);  //空手力量5
+//                    }
                 }
             }
             else if (event.getDamager() instanceof Arrow) {
