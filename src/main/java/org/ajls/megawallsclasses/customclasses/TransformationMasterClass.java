@@ -90,6 +90,8 @@ public class TransformationMasterClass extends AbstractCustomClass {
         return itemStack;
     }
 
+    public static int ENCHANTMENT_COUNT = 1; //3，强化后3~5随机
+    public static ClassEnum forcedClassEnum = null;
     @Override
     public void initializePermanentPotionEffects(Player player) {
         player.setMaxHealth(40 * 0.8);
@@ -103,9 +105,16 @@ public class TransformationMasterClass extends AbstractCustomClass {
             }
         }
         ItemStack classSword = getClassSwordInInventory(player);
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < ENCHANTMENT_COUNT; i++) {
             int randomResult =  RandomUtils.getRandom().nextInt(validClassEnums.size());
-            ClassEnum classEnum = validClassEnums.remove(randomResult);
+            ClassEnum classEnum;
+            if (forcedClassEnum != null && forcedClassEnum != ClassEnum.NONE) {
+                classEnum = forcedClassEnum;
+            }
+            else {
+                classEnum = validClassEnums.remove(randomResult);
+            }
+
             classEnum.customClass.modifyClassSword(classSword);
             classEnum.customClass.initializePermanentPotionEffects(player);
             if (classEnum == ClassEnum.LUNAR_REACH) {
@@ -126,6 +135,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
             }
             selectedClassEnums[i] = classEnum;
+            ClassEnum.addClassEnchantment(classSword, classEnum);
         }
 
     }

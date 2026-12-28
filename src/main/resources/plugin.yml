@@ -43,6 +43,7 @@ commands:
   ec:
     description: Opens ender chest
     usage: /<command>
+  tf:
 
 permissions:
   energetic:
