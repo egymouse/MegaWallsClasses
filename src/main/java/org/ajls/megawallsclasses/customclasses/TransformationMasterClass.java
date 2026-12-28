@@ -7,6 +7,7 @@ import org.ajls.megawallsclasses.ClassEnum;
 import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
+import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -106,6 +107,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
             int randomResult =  RandomUtils.getRandom().nextInt(validClassEnums.size());
             ClassEnum classEnum = validClassEnums.remove(randomResult);
             classEnum.customClass.modifyClassSword(classSword);
+            classEnum.customClass.initializePermanentPotionEffects(player);
             if (classEnum == ClassEnum.LUNAR_REACH) {
 //                LunarReachClass.applyLunarReach(getClassSwordInInventory(player));
             }
@@ -114,6 +116,14 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 getClassChestplate(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
                 getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
                 getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+            }
+            else if (classEnum == ClassEnum.HIM) {
+                getClassSwordInInventory(player).setType(Material.NETHERITE_SWORD);
+                getClassHelmet(player).setType(Material.NETHERITE_HELMET);
+                getClassChestplate(player).setType(Material.NETHERITE_CHESTPLATE);
+                getClassLeggings(player).setType(Material.NETHERITE_LEGGINGS);
+                getClassBoots(player).setType(Material.NETHERITE_BOOTS);
+                player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
             }
             selectedClassEnums[i] = classEnum;
         }
@@ -135,6 +145,23 @@ public class TransformationMasterClass extends AbstractCustomClass {
     public ItemStack getClassBoots(Player player) {
         return  player.getInventory().getBoots();
     }
+
+    public ItemStack getClassItemInInventory(Player player, ItemKindI itemKindI) {
+        String itemType = itemKindI.id();
+        PlayerInventory playerInventory = player.getInventory();
+        for (int i2 = 0; i2 < playerInventory.getSize(); i2++) {
+            ItemStack playerItemStack = playerInventory.getItem(i2);
+            String playerItemType = ItemStackU.getStringPersistentData(playerItemStack, NameSpacedKeys.ITEM_TYPE);
+            if (playerItemType != null) {
+                if (playerItemType.equals(itemType)) {
+                    return playerItemStack;
+                }
+            }
+        }
+        Bukkit.broadcastMessage("幻变大师没找到职业物品我绷不住了");
+        return null;
+    }
+
     public ItemStack getClassSwordInInventory(Player player) {
         String itemType = ItemKindE.SWORD.toString();
         PlayerInventory playerInventory = player.getInventory();

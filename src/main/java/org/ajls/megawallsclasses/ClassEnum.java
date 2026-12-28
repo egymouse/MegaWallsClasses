@@ -62,13 +62,13 @@ public enum ClassEnum {
     IMMORTAL_REDEMPTION(2004, new ImmortalRedemptionClass()), //附魔驱动
     BOMBING_MANIAC(2005, new BombingManiacClass()), //老版本职业 tf特判一下
     GRAVITATIONAL_TURBULENCE(2006, new GravitationalTurbulenceClass()), //老版本职业
-    KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()), //todo 求证一下击退超人超能力职业战争有没有附魔
-    BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),
-    STEALTH_ASSASSIN(2009, new StealthAssassinClass()),
-    SUPERMAN(2010, new SupermanClass()),
-    HIM(2011, new HimClass()),
-    POTION_MASTER(2012, new PotionMasterClass()),
-    IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),
+    KNOCKBACK_SUPERMAN(2007, new KnockbackSupermanClass()), //特殊武器(附魔) //done 求证一下击退超人超能力职业战争有没有附魔 没有 只有消失诅咒
+    BLOODSUCKING_GHOST(2008, new BloodsuckingGhostClass()),  //武器耐久检测(附魔)
+    STEALTH_ASSASSIN(2009, new StealthAssassinClass()),  //老职业 药水效果驱动型  其实应该不给武器的但是用mw铁剑手动改伤害也不错  //todo 怎么适配幻变
+    SUPERMAN(2010, new SupermanClass()),  //效果而已(老版本职业)
+    HIM(2011, new HimClass()),  //装备压制而已还有滚木附魔(当前算老版本职业，附魔有用了就附魔驱动)
+    POTION_MASTER(2012, new PotionMasterClass()),  //附魔驱动
+    IMMOBILIZATION_GENE(2013, new ImmobilizationGeneClass()),  //附魔驱动
     SKY_MESSENGER(2014, new SkyMessengerClass()),
     HEART_OF_THE_SEA(2015, new HeartOfTheSeaClass()),
     LASER_EYE(2016, new LaserEyeClass()),
@@ -161,6 +161,7 @@ public enum ClassEnum {
 
 
 
+    //是对应职业或者tf有对应职业的enchant，用于暴力if判断
     public static boolean isClassOrTF(Player player, ClassEnum classEnum) {
         ClassEnum playerClassEnum = getClassEnumByPlayer(player);
         if  (playerClassEnum == classEnum) {return true;}

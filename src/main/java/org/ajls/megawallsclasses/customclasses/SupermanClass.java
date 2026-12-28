@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 public class SupermanClass extends AbstractCustomClass{
     @Override
     public ItemStack createClassSword() {
-        ItemStack classSword = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.IRON_SWORD);
+        ItemStack classSword = ClassItemFactory.superpowerClassSwordDeathDroppable(Material.IRON_SWORD);
         return classSword;
     }
 

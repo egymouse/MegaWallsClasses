@@ -1275,6 +1275,11 @@ public class MyListener implements Listener {
                     }
 
 
+
+                    if (ClassEnum.isClassOrTF(damager, ClassEnum.STEALTH_ASSASSIN)) {
+
+                    }
+
                     if (ClassEnum.getClassEnumByPlayer(damager) == ClassEnum.STEALTH_ASSASSIN) {
                         event.setDamage(12.76);  //空手力量5
                     }

@@ -427,10 +427,15 @@ public final class MegaWallsClasses extends JavaPlugin {
                                     player.getInventory().addItem(BombingManiacClass.explosiveSnowball(1));
                                 }
                             }
-                            if (classEnumEnchantment == ClassEnum.SKY_MESSENGER) {
+                            else if (classEnumEnchantment == ClassEnum.SKY_MESSENGER) {
                                 ArrayList<Player> players = MyListener.getNearbyPlayers(player, 4, 114514);
                                 for (Player otherPlayer : players) {
                                     otherPlayer.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 40, 2));
+                                }
+                            }
+                            else if (classEnumEnchantment == ClassEnum.STEALTH_ASSASSIN) {
+                                if (currentTick % 40 == 0) {
+                                    player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
                                 }
                             }
                         }
@@ -471,11 +476,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                     }
 
                 }
-                else if (classEnumPlayer == ClassEnum.STEALTH_ASSASSIN) {
-                    if (currentTick % 40 == 0) {
-                        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20, 0, false, false));
-                    }
-                }
+
 
 
 //                double health = player.getHealth();
