@@ -1044,6 +1044,19 @@ public class MyListener implements Listener {
                 }
                 tryActiveSkill(damager, ActiveSkillTypeEnum.BOW);
             }
+
+            if (!event.isCancelled()) {
+                if (ClassEnum.hasClassEnchantment(damager, ClassEnum.BLOODSUCKING_GHOST)) {
+                    if (ClassEnum.hasClassEnchantment(damager.getInventory().getItemInMainHand(), ClassEnum.BLOODSUCKING_GHOST)) {
+                        if (damager.getHealth() < 20) {
+                            damager.setHealth(20);
+                        }
+                    }
+                }
+            }
+
+
+
         }
         if (event.getEntity() instanceof Player && !event.isCancelled()) {
             Player owner = SpawnProtectionListener.getOwner(event.getDamager());
@@ -1230,14 +1243,7 @@ public class MyListener implements Listener {
                     }
 
 
-                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.BLOODSUCKING_GHOST)) {
-                        if (ClassEnum.hasClassEnchantment(damager.getInventory().getItemInMainHand(), ClassEnum.BLOODSUCKING_GHOST)) {
-                            if (damager.getHealth() < 20) {
-                                damager.setHealth(20);
-                            }
-                        }
-                    }
-                    else if (ClassEnum.hasClassEnchantment(damager, ClassEnum.POTION_MASTER)) {
+                    if (ClassEnum.hasClassEnchantment(damager, ClassEnum.POTION_MASTER)) {
                         PotionMasterClass.applyPotionEffect(damager, true);
                         PotionMasterClass.applyPotionEffect(victim, false);
                     }
