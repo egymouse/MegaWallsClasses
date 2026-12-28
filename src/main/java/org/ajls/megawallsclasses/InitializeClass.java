@@ -142,6 +142,7 @@ public class InitializeClass {
         World world = player.getWorld();
         //        player.setDisplayName(player.getName());
         player.getInventory().clear();
+        PlayerDataManager.getPlayerData(player).getBackpacks().clear();
 //        player.setMaxHealth(44);
         player.setHealth(player.getMaxHealth());
         player.setExhaustion(0);

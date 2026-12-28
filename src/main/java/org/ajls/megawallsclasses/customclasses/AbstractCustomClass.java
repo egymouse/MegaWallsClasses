@@ -314,11 +314,16 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         ArrayList<Inventory> backpacks = PlayerDataManager.getPlayerData(player).getBackpacks();
         while (list.size() > 0) {
             itemStack = list.remove(0);
-            Inventory inventory = backpacks.get(i);
-            if (inventory == null) {
+
+            Inventory inventory;
+            if (backpacks.size() <= i) {
                 inventory = Bukkit.createInventory(player, 6*9, i + " page");
                 backpacks.add(i, inventory);
             }
+            else {
+                inventory = backpacks.get(i);
+            }
+
             hashMap = inventory.addItem(itemStack);
             list = new ArrayList<>(hashMap.values());
             i++;

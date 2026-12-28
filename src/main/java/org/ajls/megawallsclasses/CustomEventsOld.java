@@ -2,6 +2,8 @@ package org.ajls.megawallsclasses;
 
 import org.ajls.lib.advanced.HaxhMap;
 import org.ajls.lib.utils.ItemStackU;
+import org.ajls.megawallsclasses.playerdata.PlayerData;
+import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.megawallsclasses.rating.Rating;
 import org.ajls.megawallsclasses.utils.VelocityU;
 import org.bukkit.*;
@@ -9,6 +11,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
 //import org.bukkit.material.MaterialData;
 //import org.bukkit.material.Wool;
@@ -34,6 +37,18 @@ public class CustomEventsOld {
         CustomEventsOld.player_deathItems = player_deathItems;
     }
 
+
+    public static void tryDropOnDeath(Player player, Inventory inventory) {
+        for (int i = 0; i < inventory.getSize(); i++) {
+            ItemStack itemStack = inventory.getItem(i);
+            if (itemStack != null) {
+                inventory.clear(i);
+                if (!ItemStackModify.isClassItem(itemStack) || ItemStackModify.isDeathRemoveClassEnchantment(itemStack) || ItemStackModify.isDeathDroppable(itemStack)) {   //!containsLore(itemStack, "classItem")
+                    dropItemStack(player, itemStack);
+                }
+            }
+        }
+    }
     public static void dropItemStack(Player player, ItemStack itemStack) {
         if (ItemStackModify.isDeathDroppable(itemStack)) {
             ItemStackModify.unsetDeathDroppable(itemStack);
@@ -88,16 +103,15 @@ public class CustomEventsOld {
 //        EnergyAccumulate.disableAutoEnergyAccumulation(player);
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_DEATH, 1, 1);  //ENTITY_PLAYER_HURT
 //        player.setHealth(player.getMaxHealth()); health potion exp saturation
-        Inventory inventory = player.getInventory();
-        for (int i = 0; i < inventory.getSize(); i++) {
-            ItemStack itemStack = inventory.getItem(i);
-            if (itemStack != null) {
-                inventory.clear(i);
-                if (!ItemStackModify.isClassItem(itemStack) || ItemStackModify.isDeathRemoveClassEnchantment(itemStack) || ItemStackModify.isDeathDroppable(itemStack)) {   //!containsLore(itemStack, "classItem")
-                    dropItemStack(player, itemStack);
-                }
-            }
+        PlayerInventory playerInventory = player.getInventory();
+        tryDropOnDeath(player, playerInventory);
+
+        PlayerData playerData = PlayerDataManager.getPlayerData(player);
+        ArrayList<Inventory> backpacks = playerData.getBackpacks();
+        for (Inventory inventory :  backpacks) {
+            tryDropOnDeath(player, inventory);
         }
+        backpacks.clear();
         woolOnDeath(player);
         ItemStack player_head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta skullMeta = (SkullMeta) player_head.getItemMeta();
