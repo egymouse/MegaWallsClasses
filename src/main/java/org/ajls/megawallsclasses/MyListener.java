@@ -1061,7 +1061,7 @@ public class MyListener implements Listener {
                             //int maxDurability = Material.IRON_SWORD.getMaxDurability(); // 250
 //                            int desiredRemaining = 100;
 //                            int damageToSet = maxDurability - desiredRemaining; // 150
-                            damageable.setDamage(0);
+                            damageable.setDamage(0);  //其实代码执行在event调用之前，所以结束后还是会掉1耐久
                             ironSword.setItemMeta(meta); // 必须调用，否则不生效
                         }
 

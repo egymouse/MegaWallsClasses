@@ -35,6 +35,7 @@ public class PacketListenerNew {
     public static void registerPacketListener() {
         //Try packetEvents plugin
         ProtocolManager protocolManager = ProtocolLibrary.getProtocolManager();  //this is useless do n
+        protocolManager.addPacketListener(new BarrierVisualizer(MegaWallsClasses.getPlugin()));
         protocolManager.addPacketListener( new PacketAdapter(MegaWallsClasses.getPlugin(), PacketType.Play.Server.ENTITY_EQUIPMENT)
         {
             @Override
