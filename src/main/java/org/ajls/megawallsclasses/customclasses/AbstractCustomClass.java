@@ -42,6 +42,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     public InventoryLayout inventoryLayout = new InventoryLayout();  //直接static，毕竟其他职业以玩家自定义默认物品配置来加载
     public HashMap<ItemKindI, Integer> classItemKind_totalStacks = new HashMap<>();
 
+
     AbstractCustomClass() {
     }
 

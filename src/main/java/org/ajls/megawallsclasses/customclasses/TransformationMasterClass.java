@@ -10,6 +10,7 @@ import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.ajls.megawallsclasses.inventory.key.ItemKindI;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -18,6 +19,8 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
+
+import static org.ajls.megawallsclasses.customclasses.SkyMessengerClass.createCustomFirework;
 
 public class TransformationMasterClass extends AbstractCustomClass {
 
@@ -140,8 +143,27 @@ public class TransformationMasterClass extends AbstractCustomClass {
                 player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
             }
             else if (classEnum == ClassEnum.SKY_MESSENGER) {
-
+                AbstractCustomClass.addItem(player, ClassEnum.SKY_MESSENGER.customClass.creatClassChestplate());
                 player.getInventory().addItem(ClassEnum.HIM.customClass.createClassFood());
+
+
+                //todo 代码重复 看能不能代码复用  比如用包装类包装itemstack itemKind totalStacks什么的
+                {
+                    ItemStack egg = new ItemStack(Material.EGG, 16);
+                    ItemStackU.setStringPersistentData(egg, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
+                    addItem(player, egg); //levi 2 8
+                }
+                {
+                    addItem(player, createCustomFirework(Color.GRAY));
+                    addItem(player, createCustomFirework(Color.BLACK));
+                    addItem(player, createCustomFirework(Color.YELLOW));
+                    addItem(player, createCustomFirework(Color.ORANGE));
+                    addItem(player, createCustomFirework(Color.LIME));
+                }
+
+                getClassHelmet(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassLeggings(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
+                getClassBoots(player).addEnchantment(Enchantment.BLAST_PROTECTION, 4);
             }
             selectedClassEnums[i] = classEnum;
             ClassEnum.addClassEnchantment(classSword, classEnum);

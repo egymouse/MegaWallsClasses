@@ -65,27 +65,18 @@ public class SkyMessengerClass extends AbstractCustomClass{
 
     @Override
     public void initializeClassItems() {
-        addClassItem(() -> {
+        {
             ItemStack egg = new ItemStack(Material.EGG, 16);
             ItemStackU.setStringPersistentData(egg, NameSpacedKeys.ITEM_CATEGORY, AbstractCustomClass.CLASS_DIFF);
-            return egg;  //levi 2 8
-        });
-        addClassItem(() -> {
-            return createCustomFirework(Color.GRAY);
-        });
-        addClassItem(() -> {
-            return createCustomFirework(Color.BLACK);
-        });
-        addClassItem(() -> {
-            return createCustomFirework(Color.YELLOW);
-        });
-        addClassItem(() -> {
-            return createCustomFirework(Color.ORANGE);
-        });
-        addClassItem(() -> {
-            return createCustomFirework(Color.LIME);
-        });
-        //todo 这里itemKind重复了
+            addClassItem(egg); //levi 2 8
+        }
+        {
+            addClassItem(createCustomFirework(Color.GRAY));
+            addClassItem(createCustomFirework(Color.BLACK));
+            addClassItem(createCustomFirework(Color.YELLOW));
+            addClassItem(createCustomFirework(Color.ORANGE));
+            addClassItem(createCustomFirework(Color.LIME));
+        }
     }
 
 
