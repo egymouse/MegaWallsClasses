@@ -43,6 +43,7 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.*;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
@@ -1051,6 +1052,19 @@ public class MyListener implements Listener {
                         if (damager.getHealth() < 20) {
                             damager.setHealth(20);
                         }
+                        ItemStack ironSword = damager.getInventory().getItemInOffHand();
+                        ItemMeta meta = ironSword.getItemMeta();
+
+                        if (meta instanceof org.bukkit.inventory.meta.Damageable) {
+                            org.bukkit.inventory.meta.Damageable damageable = (org.bukkit.inventory.meta.Damageable) meta;
+                            // 设置已损失耐久为 50
+                            //int maxDurability = Material.IRON_SWORD.getMaxDurability(); // 250
+//                            int desiredRemaining = 100;
+//                            int damageToSet = maxDurability - desiredRemaining; // 150
+                            damageable.setDamage(0);
+                            ironSword.setItemMeta(meta); // 必须调用，否则不生效
+                        }
+
                     }
                 }
 
