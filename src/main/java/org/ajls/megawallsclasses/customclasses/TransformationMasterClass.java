@@ -93,7 +93,7 @@ public class TransformationMasterClass extends AbstractCustomClass {
         return itemStack;
     }
 
-    public static int ENCHANTMENT_COUNT = 1; //3，强化后3~5随机
+    public static int ENCHANTMENT_COUNT = 3; //3，强化后3~5随机
     public static ClassEnum forcedClassEnum = null;
     @Override
     public void initializePermanentPotionEffects(Player player) {

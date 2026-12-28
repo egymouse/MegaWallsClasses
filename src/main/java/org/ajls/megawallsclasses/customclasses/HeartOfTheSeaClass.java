@@ -52,7 +52,7 @@ public class HeartOfTheSeaClass extends AbstractCustomClass{
     @Override
     public void initializeClassItems() {
         addClassItem(() -> {
-            ItemStack trident = this.superpowerClassSwordDeathRemoveClassEnchantment(Material.TRIDENT);
+            ItemStack trident = ClassItemFactory.superpowerClassSwordDeathDroppable(Material.TRIDENT);
             ItemStackU.setDisplayName(trident, "下海三叉戟");
             trident.addEnchantment(Enchantment.RIPTIDE, 2);
             trident.addEnchantment(Enchantment.IMPALING, 5);

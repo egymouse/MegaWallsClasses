@@ -106,16 +106,20 @@ public enum ClassEnum {
 
     public static ItemStack addClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
         ItemStackU.addLore(itemStack, getClassEnchantmentString(classEnum));
+        ItemStack classSelectionItemStack = classEnum.customClass.getClassSelectionItemStack();
+        ItemStackU.addLore(itemStack, classSelectionItemStack.getDisplayName());
         return itemStack;
     }
 
     public static ItemStack removeClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
-        return ItemStackU.removeLore(itemStack, getClassEnchantmentString(classEnum), true);
+         ItemStackU.removeLore(itemStack, getClassEnchantmentString(classEnum), true);
+        ItemStack classSelectionItemStack = classEnum.customClass.getClassSelectionItemStack();
+         return ItemStackU.removeLore(itemStack, classSelectionItemStack.getDisplayName(), true);
     }
 
 
     public static boolean hasClassEnchantment(ItemStack itemStack, ClassEnum classEnum) {
-        return ItemStackU.containsLore(itemStack, classEnum.name());
+        return ItemStackU.containsLore(itemStack, getClassEnchantmentString(classEnum));
     }
 
 
