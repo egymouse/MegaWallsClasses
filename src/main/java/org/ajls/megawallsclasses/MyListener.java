@@ -592,35 +592,6 @@ public class MyListener implements Listener {
             Player player = (Player) entity;
             ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
             ClassEnum.getCustomClassByPlayer(player).onEntityShootBow(event);
-            if (getScore(player, "class") == 3 && getScore(player, "energy") >= 100) {
-//                addHealth(player, 7);
-                if (event.getProjectile() instanceof Arrow arrow) {
-//                UUID uuid = arrow.getUniqueId();
-                    blast_arrows.add(arrow.getUniqueId());
-                    BukkitScheduler scheduler = getServer().getScheduler();
-                    BukkitTask task = scheduler.runTaskTimer(getPlugin(), () -> {
-
-                        Particle.DustOptions dustOptions = new Particle.DustOptions(Color.RED, 1.0F);
-                        getWorld("world").spawnParticle(Particle.DUST, arrow.getLocation(), 1, dustOptions);
-
-                        // Do something
-//                    if (arrow.isOnGround() || arrow.isDead() || arrow.isInBlock()) {;
-//                        scheduler.cancelTask(t);
-//                    }
-
-                    }, 0L, 1L);
-                    tasks.put(arrow.getUniqueId(), task);
-//                autoEnergyAccumulation(player, 1, 20);
-                    player.playSound(player, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1, 1);
-
-                    player.sendMessage(ChatColor.RED + "爆炸箭");
-                    addEnergy(player, -100);
-                    if (ClassU.isTransformationMaster(player)) {
-                        transformation_master_active_skill(player);
-                    }
-                    addEnergy(player, 0);
-                }
-            }
 
 
 
@@ -1425,6 +1396,7 @@ public class MyListener implements Listener {
                     }
                 }
                 else if (event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_EXPLOSION)) {
+                    //todo 在onProjectileHit里面不要立刻移除，延迟2tick移除blastArrows然后查表更好
                     Arrow arrow = (Arrow) event.getDamager();
                     Player damager = (Player) arrow.getShooter();
                     registerPlayerHit(victim, damager);
@@ -2140,6 +2112,7 @@ public class MyListener implements Listener {
             }
             else if (DragonClass.arrowNetherFire.contains(arrow.getUniqueId())) {
                 //todo 这里内存泄露，但是onProjectileHit和damagePlayer哪个先跑不知道啊，而且掉落物还会通过活版门二次伤害 可以看看监听arrow despawn
+                //todo  恐惧魔王骷髅头也是
                 DragonClass.arrowFireTask.remove(arrow.getUniqueId());
             }
         }

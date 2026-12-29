@@ -45,7 +45,6 @@ public class SkeletonClass extends AbstractCustomClass {
             this.arrow = arrow;
             tryActiveSkill3((Player) event.getEntity());
         }
-]
     }
 
     @Override
@@ -70,9 +69,6 @@ public class SkeletonClass extends AbstractCustomClass {
 
         player.sendMessage(ChatColor.RED + "爆炸箭");
         addEnergy(player, -100);
-        if (ClassU.isTransformationMaster(player)) {
-            transformation_master_active_skill(player);
-        }
-        addEnergy(player, 0);
+        return true;
     }
 }
