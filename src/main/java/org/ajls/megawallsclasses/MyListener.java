@@ -1036,7 +1036,7 @@ public class MyListener implements Listener {
                         }
                     }
                 }
-                tryActiveSkill(damager, ActiveSkillTypeEnum.BOW);
+                ClassEnum.getClassEnumByPlayer(damager).customClass.tryActiveSkill(damager, ActiveSkillTypeEnum.BOW);
             }
 
             if (!event.isCancelled()) {
@@ -2957,12 +2957,9 @@ public class MyListener implements Listener {
     }
 
     public static boolean activeSkill(Player player) {
-//        int failed = 0;
         boolean activeSuccess = false;
         if (isPlayerPlayable(player)) {
-            //        player.sendMessage("放放你的");
-//        MegaWallsClasses.setScore(player, "energy", 0);
-//        player.setLevel(0);
+            //player.sendMessage("放放你的");  //todo 谨记杨海洋
 
             switch (getScore(player, "class")) {
                 case 1:
@@ -2972,7 +2969,7 @@ public class MyListener implements Listener {
 
                     break;
                 case 4:
-                    enderman_active_skill(player);
+                    activeSuccess = enderman_active_skill(player);
                     break;
                 case 5:
                     ArrayList<Player> nearby_n5ll = new ArrayList<Player>();

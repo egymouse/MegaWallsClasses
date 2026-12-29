@@ -119,7 +119,7 @@ public class ActiveSkills {
     }
 
     //enderman
-    public static void enderman_active_skill(Player player) {
+    public static boolean enderman_active_skill(Player player) {
         //                ArrayList<Player> nearby_enderman = new ArrayList<Player>();
 //                nearby_enderman = getNearbyPlayers(player, 26, 1);
 //                RayTraceResult result = Bukkit.getWorld("world").rayTraceEntities(player.getLocation(),player.getLocation().getDirection(), 26);
@@ -176,6 +176,7 @@ public class ActiveSkills {
             player.sendMessage(ChatColor.LIGHT_PURPLE + "传送 " + ChatColor.WHITE + "速度 " + ChatColor.YELLOW + "III " + ChatColor.AQUA + "5s");
             ScoreboardsAndTeams.setScore(player, "energy", 0);
             player.setLevel(0);
+            return true;
         }
 //                if (nearby_enderman.size() > 0) {
 //                    Player player1 = nearby_enderman.get(0);
@@ -189,6 +190,7 @@ public class ActiveSkills {
         else {
             player.sendMessage(ChatColor.YELLOW + "准心26格内 " + ChatColor.RED + "没有敌人");
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_SNARE, 1, 1);
+            return false;
         }
     }
 

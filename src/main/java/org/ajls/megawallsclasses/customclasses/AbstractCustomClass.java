@@ -609,26 +609,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
     public boolean activeSkill(Player player) {
         boolean activeSuccess = false;
-        if (getScore(player, "energy") >= 100 ) {
-            activeSuccess = activeSkill(player);
-
-        }
-//        else if ((MegaWallsClasses.getScore(player, "energy") < 100 && MegaWallsClasses.getScore(player, "class") == 28)){
-//            player.sendMessage("我知道你是特殊职业可以标记玩家但我不会写代码");
-//            if (getNearbyPlayers(player, 20 ,1).get(0) != null) {
-//                Player player1 = getNearbyPlayers(player, 20 ,1).get(0);
-//                if (skeleton_lord_player.containsKey(player.getUniqueId())) {
-//                    skeleton_lord_player.remove(player.getUniqueId());
-//                }
-//                skeleton_lord_player.put(player.getUniqueId(), player1.getUniqueId());
-//                player.sendMessage("你标记了" + player1.getName());
-//                player1.sendMessage("你被" + player.getName() + "标记了");
-//            }
-//            else {
-//                player.sendMessage("周围没人");
-//            }
-//        }
-
+        activeSuccess = MyListener.activeSkill(player);
         return activeSuccess;
     }
 
