@@ -9,13 +9,13 @@ public class NoneClass extends AbstractCustomClass {
     public void injectDefaultInventoryLayout(ItemKindI itemKIndI, ItemStack itemStack, int... indexes) {
         if (indexes != null && indexes.length > 0) {
             for (int i = 0; i < indexes.length; i++) {
-                defaultInventoryLayout.setSlot(indexes[i], itemKIndI, itemStack.getAmount());
+                defaultInventoryLayout.setSlot(indexes[i], itemKIndI, -1);
             }
         }
         else {
             //say 有bug
             int freeSlot = findFirstFreeSlot(defaultInventoryLayout);
-            defaultInventoryLayout.setSlot(freeSlot, itemKIndI, itemStack.getAmount());
+            defaultInventoryLayout.setSlot(freeSlot, itemKIndI, -1);
         }
     }
 }

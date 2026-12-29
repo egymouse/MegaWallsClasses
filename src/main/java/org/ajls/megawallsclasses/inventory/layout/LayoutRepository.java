@@ -26,7 +26,7 @@ public class LayoutRepository {
         if (commonLayoutOptional.isPresent()) {
             return commonLayoutOptional.get();
         }
-        InventoryLayout defaultInventoryLayout = ClassEnum.NONE.customClass.getDefaultInventoryLayout();
+        InventoryLayout defaultInventoryLayout = AbstractCustomClass.getDefaultInventoryLayout();
         return defaultInventoryLayout;
     }
 
@@ -46,12 +46,6 @@ public class LayoutRepository {
 
         InventoryLayout commonLayout = loadCommonLayout(player).copy();  //2026.10.15的bug 也就是每次编辑物品都会导致commonlayout加入职业物品 修复
         AbstractCustomClass customClass = ClassEnum.getClassEnumByClassID(classId).customClass;
-
-//        InventoryLayout defaultClassLayout = ClassEnum.getClassEnumByClassID(classId).customClass.getDefaultInventoryLayout();
-
-        Map<Integer, ItemCount> commonLayoutMap = commonLayout.asMap();
-//        Map<Integer, ItemCount> classLayoutMap = defaultClassLayout.asMap();
-
 
 
         for (Map.Entry<ItemKindI, Integer> entry : customClass.classItemKind_totalStacks.entrySet()) {
