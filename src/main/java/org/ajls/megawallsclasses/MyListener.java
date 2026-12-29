@@ -2935,41 +2935,7 @@ public class MyListener implements Listener {
 
         UUID playerUUID = player.getUniqueId();
 
-        if (getScore(player, "energy") >= 100 ) {
-//            if (MegaWallsClasses.getScore(player, "energy") >= 100 ) {
-//                BukkitTask task1 = tasks.remove(player.getUniqueId()); // remove from map if exist
-//                if(task1 != null) { // task found
-//                    task1.cancel();
-//                }
-//            }
-            if (getScore(player, "class") == 3) {  //todo 搞一个d服版本骷髅
-                player.sendMessage( ChatColor.AQUA + "射箭自动触发");
-            }
-            else if (getScore(player, "class") != 3) {
-                activeSkill(player);
-            }
 
-        }
-//        else if ((MegaWallsClasses.getScore(player, "energy") < 100 && MegaWallsClasses.getScore(player, "class") == 28)){
-//            player.sendMessage("我知道你是特殊职业可以标记玩家但我不会写代码");
-//            if (getNearbyPlayers(player, 20 ,1).get(0) != null) {
-//                Player player1 = getNearbyPlayers(player, 20 ,1).get(0);
-//                if (skeleton_lord_player.containsKey(player.getUniqueId())) {
-//                    skeleton_lord_player.remove(player.getUniqueId());
-//                }
-//                skeleton_lord_player.put(player.getUniqueId(), player1.getUniqueId());
-//                player.sendMessage("你标记了" + player1.getName());
-//                player1.sendMessage("你被" + player.getName() + "标记了");
-//            }
-//            else {
-//                player.sendMessage("周围没人");
-//            }
-//        }
-        else {
-//            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (100 - getScore(player, "energy")) + ChatColor.RED + " 能量");
-            //注释掉因为abstractCustomClass里面就有了
-            //todo 查查ec会不会添加音效，要不然添加音效会不会很吵
-        }
     }
 
     public static void testSkillReady(Player player) {
@@ -3007,13 +2973,14 @@ public class MyListener implements Listener {
 //        }
     }
 
-    public static void activeSkill(Player player) {
+    public static boolean activeSkill(Player player) {
 //        int failed = 0;
+        boolean activeSuccess = false;
         if (isPlayerPlayable(player)) {
             //        player.sendMessage("放放你的");
 //        MegaWallsClasses.setScore(player, "energy", 0);
 //        player.setLevel(0);
-            boolean activeSuccess = false;
+
             switch (getScore(player, "class")) {
                 case 1:
 //                double health = player.getHealth();
@@ -3132,9 +3099,8 @@ public class MyListener implements Listener {
 
             }
 //            initializeAutoEnergyAccumulation(player);
-            if (ClassU.isTransformationMaster(player) && (EnergyAccumulate.getEnergy(player) == 0 || activeSuccess) ) { // snowman should use return boolean to judge
-                transformation_master_active_skill(player);
-            }
+
+
             addEnergy(player, 0);  //自动刷新能量状态 1 反正放大招都要扣能量 当然不排除有职业附近没有敌人释放失败 但是这样省心
         }
         else {
@@ -3146,6 +3112,7 @@ public class MyListener implements Listener {
                 task.cancel();
             }
         }
+        return activeSuccess;
     }
 
     void blast_arrow(Arrow arrow) {
