@@ -2,6 +2,8 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
+import org.ajls.megawallsclasses.classdata.AbstractClassData;
+import org.ajls.megawallsclasses.classdata.NoneClassData;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
@@ -43,6 +45,10 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     public HashMap<ItemKindI, Integer> classItemKind_totalStacks = new HashMap<>();
 
 
+    public AbstractClassData getClassData(){
+        return new NoneClassData();
+    }
+
     AbstractCustomClass() {
     }
 
@@ -72,14 +78,8 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         ItemStack itemStack = itemStackProvider.getItemStack();
         if (itemStack != null && itemStack.getType() != Material.AIR) {
             ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
-            //todo asn的速度药是空的，没有meta，setPDC怎么解决
+            itemKind_itemStack.put(itemKindE, itemStack);
         }
-        else {
-//            throw new RuntimeException("物品别扔air，扔brick");
-        }
-        itemKind_itemStack.put(itemKindE, itemStack);
-
-
 
         injectDefaultInventoryLayout(itemKindE, itemStack, indexes);
 
@@ -588,7 +588,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         if (isPlayerPlayable(player)) {
             boolean activeSuccess = false;
 
-            activeSuccess = ClassEnum.getCustomClassByPlayer(player).activeSkill(player);
+            activeSuccess = activeSkill(player);
             if (ClassU.isTransformationMaster(player) && (EnergyAccumulate.getEnergy(player) == 0 || activeSuccess) ) { // snowman should use return boolean to judge
                 transformation_master_active_skill(player);
             }

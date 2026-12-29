@@ -50,6 +50,7 @@ public class LayoutRepository {
 
 
         Iterator<Map.Entry<Integer, ItemCount>> iterator = commonLayoutMap.entrySet().iterator();
+        //todo 到时候如果保存了自定义物品栏的食物拆分了，超能力职业战争的食物就固定为总量64了怎么办，要想一个办法动态调整不匹配的数量 这里就要探查class的itemKind_itemStack的量的多少然后调整
         while (iterator.hasNext()) {
             Map.Entry<Integer, ItemCount> entry = iterator.next();
             ItemCount itemCount = entry.getValue();

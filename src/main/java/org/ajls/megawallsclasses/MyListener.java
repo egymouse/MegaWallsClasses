@@ -2926,13 +2926,15 @@ public class MyListener implements Listener {
 
 
     void tryActiveSkill(Player player, ActiveSkillTypeEnum activeSkillTypeEnum) {
+        if (Energetic.energeticPlayers.contains(player.getUniqueId())) {
+            addEnergy(player,114514);
+        }
+
         AbstractCustomClass abstractCustomClass = ClassEnum.getCustomClassByPlayer(player);
         abstractCustomClass.tryActiveSkill(player, activeSkillTypeEnum);
 
         UUID playerUUID = player.getUniqueId();
-        if (Energetic.energeticPlayers.contains(player.getUniqueId())) {
-            addEnergy(player,114514);
-        }
+
         if (getScore(player, "energy") >= 100 ) {
 //            if (MegaWallsClasses.getScore(player, "energy") >= 100 ) {
 //                BukkitTask task1 = tasks.remove(player.getUniqueId()); // remove from map if exist
@@ -2964,7 +2966,8 @@ public class MyListener implements Listener {
 //            }
 //        }
         else {
-            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (100 - getScore(player, "energy")) + ChatColor.RED + " 能量");
+//            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (100 - getScore(player, "energy")) + ChatColor.RED + " 能量");
+            //注释掉因为abstractCustomClass里面就有了
             //todo 查查ec会不会添加音效，要不然添加音效会不会很吵
         }
     }

@@ -3,6 +3,7 @@ package org.ajls.megawallsclasses.playerdata;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.ajls.lib.Lib;
 import org.ajls.megawallsclasses.MegaWallsClasses;
+import org.ajls.megawallsclasses.classdata.AbstractClassData;
 import org.ajls.megawallsclasses.customclasses.AbstractCustomClass;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -16,6 +17,17 @@ public class PlayerData {
     private UUID uuid;
     private AbstractCustomClass customClass;
 
+    public AbstractClassData getClassData() {
+        return classData;
+    }
+
+    public void setClassData(AbstractClassData classData) {
+        this.classData = classData;
+    }
+
+    private AbstractClassData classData;
+
+
     public ArrayList<Inventory> getBackpacks() {
         return backpacks;
     }
@@ -25,6 +37,17 @@ public class PlayerData {
     }
 
     ArrayList<Inventory> backpacks = new ArrayList<Inventory>();
+
+    public int getMaxEnergy() {
+        return maxEnergy;
+    }
+
+    public void setMaxEnergy(int maxEnergy) {
+        this.maxEnergy = maxEnergy;
+    }
+
+    int maxEnergy = 100;
+
 
 
     public void setPlayer(Player player) {
