@@ -107,7 +107,7 @@ public class MyListener implements Listener {
     public static HashMap<UUID, Integer> elaina_switchHotbarTimes = new HashMap<>();
     public static HashManyToOneMap<UUID, UUID> skeleton_skeleton_lord = new HashManyToOneMap<>(); // find the skeleton lord of that skeleton
     public static HashManyToOneMap<UUID, UUID> skeleton_general_skeleton_lord = new HashManyToOneMap<>(); // skeleton general
-    static HashMap<UUID, UUID> skeleton_lord_player= new HashMap<>(); // find the player that skeleton lord marked
+    public static HashMap<UUID, UUID> skeleton_lord_player= new HashMap<>(); // find the player that skeleton lord marked
 //    HashMap<Player, ArrayList> skeleton_lord_player = new HashMap<>();
     ArrayList<UUID> attacked = new ArrayList<>(); // player attacked by others and invincible
     HashMap<UUID, Location> player_deathLocation = new HashMap<>();
@@ -546,20 +546,9 @@ public class MyListener implements Listener {
                 Player clickedPlayer =(Player) entity;
                 if (isPlayerPlayableEnemy(clickedPlayer, player) && getScore(player, "class") == 28 && getScore(player, "energy") < 100) {
                     if (itemInHandMaterial == Material.IRON_SWORD || itemInHandMaterial == Material.DIAMOND_SWORD || itemInHandMaterial == Material.NETHERITE_SWORD || itemInHandMaterial == Material.STICK) {
-//                        player.sendMessage("我知道你是特殊职业可以标记玩家但我不会写代码");
                         skeleton_lord_player.put(player.getUniqueId(), clickedPlayer.getUniqueId());
                         player.sendMessage("你标记了" + clickedPlayer.getName());
                         clickedPlayer.sendMessage("你被" + player.getName() + "标记了");
-//                        if (getNearbyPlayers(player, 20 ,1).get(0) != null) {
-//                            Player player1 = getNearbyPlayers(player, 20 ,1).get(0);
-////                            if (skeleton_lord_player.containsKey(player.getUniqueId())) {
-////                                skeleton_lord_player.remove(player.getUniqueId());
-////                            }
-//
-//                        }
-//                        else {
-//                            player.sendMessage("周围没人");
-//                        }
                     }
                 }
             }
@@ -2928,16 +2917,8 @@ public class MyListener implements Listener {
 
 
     void tryActiveSkill(Player player, ActiveSkillTypeEnum activeSkillTypeEnum) {
-        if (Energetic.energeticPlayers.contains(player.getUniqueId())) {
-            addEnergy(player,114514);
-        }
-
         AbstractCustomClass abstractCustomClass = ClassEnum.getCustomClassByPlayer(player);
         abstractCustomClass.tryActiveSkill(player, activeSkillTypeEnum);
-
-        UUID playerUUID = player.getUniqueId();
-
-
     }
 
     public static void testSkillReady(Player player) {

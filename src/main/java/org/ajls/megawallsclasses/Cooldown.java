@@ -457,7 +457,7 @@ public class Cooldown {
     public static String getCooldownTime(Player player, int cooldown, boolean tick_or_cross, ChatColor defaultColor, boolean isActive, boolean isDefaultColorForced) {
         String p1n;
         if (isActive) {
-            tick_or_cross = EnergyAccumulate.isFullEnergy(player);
+            tick_or_cross = EnergyAccumulate.canActivateSkill(player);
         }
         if (tick_or_cross) {  //对应死灵这种冷却好了才能用的，所以默认是tick，但是也有黑军这种需要客制化的
             p1n = ChatColor.GREEN + " ✔";

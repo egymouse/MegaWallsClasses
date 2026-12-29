@@ -3,7 +3,6 @@ package org.ajls.megawallsclasses.customclasses;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
-import org.ajls.megawallsclasses.inventory.key.ItemKind;
 import org.ajls.megawallsclasses.inventory.key.ItemKindE;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -12,11 +11,9 @@ import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
-import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.scheduler.BukkitScheduler;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -55,7 +52,7 @@ public class DrownkingClass extends AbstractCustomClass {
         if (Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
             Cooldown.player_activeSkillCooldown.remove(playerUUID);
             ActiveSkills.activeTridents.add(tridentUUID);
-        } else if (EnergyAccumulate.isFullEnergy(player)) {
+        } else if (EnergyAccumulate.canActivateSkill(player)) {
             MyListener.activeSkill(player); // 调用你的主动技能，等价于你先开了主动再扔的三叉戟
             Cooldown.player_activeSkillCooldown.remove(playerUUID);
             ActiveSkills.activeTridents.add(tridentUUID);

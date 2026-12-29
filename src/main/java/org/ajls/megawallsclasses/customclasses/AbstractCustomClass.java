@@ -554,37 +554,41 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 //    }
 
     public void tryActiveSkill(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
+        if (Energetic.energeticPlayers.contains(player.getUniqueId())) {
+            addEnergy(player,114514);
+        }
         if (tryActiveSkillJudge(player, activeSkillType)) {
             tryActiveSkill2(player, activeSkillType);
         }
     }
 
-    public boolean tryActiveSkillJudge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {  // //处理左键弓这些是不是activeskill而不是恶灵骑士
+    // //处理左键弓这些是不是activeskill而不是恶灵骑士
+    public boolean tryActiveSkillJudge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
         return true;
     }
 
+
+
     public void tryActiveSkill2(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {   //
-        if (Energetic.energeticPlayers.contains(player.getUniqueId())) {
-            addEnergy(player,114514);
-        }
-        if (tryActiveSkill2Judge(player, activeSkillType)) {
+        int energyRequired = getEnergyRequired();
+        int energy = EnergyAccumulate.getEnergy(player);
+        if (energy >= energyRequired) {
             tryActiveSkill3(player, activeSkillType);
         }
         else {
-            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (100 - getScore(player, "energy")) + ChatColor.RED + " 能量");
+            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (energyRequired - energy) + ChatColor.RED + " 能量");
+            //todo 查查ec会不会添加音效，要不然添加音效会不会很吵
         }
     }
 
-    public boolean tryActiveSkill2Judge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {  //处理能量问题,直接搞一个config处理能量问题也行,特殊职业直接Override，默认就读config的能量上限就好了
 
-        if (getScore(player, "energy") >= 100 ) {
-            return true;
-        }
-        return false;
-
+    //处理能量问题,直接搞一个config处理能量问题也行,特殊职业直接Override，默认就读config的能量上限就好了
+    public int getEnergyRequired() {
+        return 100;
     }
 
 
+    //最后的一些通用判断,不需要judge
     public void tryActiveSkill3(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
         if (isPlayerPlayable(player)) {
             boolean activeSuccess = false;
@@ -601,29 +605,12 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         else {
             player.sendMessage("死了还想通灵?");
         }
-        if (getScore(player, "energy") < 100) {
-            BukkitTask task = MyListener.player_activeSkillReady.remove(player.getUniqueId());
-            if (task != null) {
-                task.cancel();
-            }
-        }
     }
 
     public boolean activeSkill(Player player) {
         boolean activeSuccess = false;
         if (getScore(player, "energy") >= 100 ) {
-//            if (MegaWallsClasses.getScore(player, "energy") >= 100 ) {
-//                BukkitTask task1 = tasks.remove(player.getUniqueId()); // remove from map if exist
-//                if(task1 != null) { // task found
-//                    task1.cancel();
-//                }
-//            }
-            if (getScore(player, "class") == 3) {  //todo 搞一个d服版本骷髅
-                player.sendMessage( ChatColor.AQUA + "射箭自动触发");
-            }
-            else if (getScore(player, "class") != 3) {
-                activeSuccess = activeSkill(player);
-            }
+            activeSuccess = activeSkill(player);
 
         }
 //        else if ((MegaWallsClasses.getScore(player, "energy") < 100 && MegaWallsClasses.getScore(player, "class") == 28)){
@@ -641,11 +628,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 //                player.sendMessage("周围没人");
 //            }
 //        }
-        else {
-//            player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (100 - getScore(player, "energy")) + ChatColor.RED + " 能量");
-            //注释掉因为abstractCustomClass里面就有了
-            //todo 查查ec会不会添加音效，要不然添加音效会不会很吵
-        }
+
         return activeSuccess;
     }
 
