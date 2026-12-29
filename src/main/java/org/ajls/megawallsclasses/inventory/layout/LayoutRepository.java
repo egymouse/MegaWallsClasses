@@ -12,6 +12,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 
@@ -44,18 +45,22 @@ public class LayoutRepository {
         }
 
         InventoryLayout commonLayout = loadCommonLayout(player).copy();  //2026.10.15的bug 也就是每次编辑物品都会导致commonlayout加入职业物品 修复
-        Map<Integer, ItemCount> commonLayoutMap = commonLayout.asMap();
+        Map<Integer, ItemCount> commonLayoutMap = commonLayout.getMap();
         AbstractCustomClass customClass = ClassEnum.getClassEnumByClassID(classId).customClass;
 
-        for (Map.Entry<Integer, ItemCount> entry : commonLayoutMap.entrySet()) {
+
+        Iterator<Map.Entry<Integer, ItemCount>> iterator = commonLayoutMap.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<Integer, ItemCount> entry = iterator.next();
             ItemCount itemCount = entry.getValue();
             int slot = entry.getKey();
             int amount = itemCount.getCount();
             ItemKindI itemKindI = itemCount.getKind();
             if (customClass.itemKind_itemStack.get(itemKindI) == null) {  //刺客终于可以给个null了
-                commonLayout.removeSlot(slot);
+                iterator.remove();
             }
         }
+
 
 
         for (Map.Entry<ItemKindI, Integer> entry : customClass.classItemKind_totalStacks.entrySet()) {

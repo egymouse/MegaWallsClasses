@@ -52,6 +52,10 @@ public class InventoryLayout {
         return Collections.unmodifiableMap(slots);
     }
 
+    public Map<Integer, ItemCount> getMap() {
+        return slots;
+    }
+
     public InventoryLayout copy() {
         return new InventoryLayout(this);
     }
