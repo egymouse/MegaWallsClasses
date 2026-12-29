@@ -70,12 +70,12 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     public void addCommonItem(ItemKindE itemKindE, ItemStackProvider itemStackProvider, int... indexes) {  //如果没indexes就默认加入第一个空位
         //传入的只能是一维数组 要实现指定位置+数量很麻烦
         ItemStack itemStack = itemStackProvider.getItemStack();
-        if (itemStack.getType() != Material.AIR) {
+        if (itemStack != null && itemStack.getType() != Material.AIR) {
             ItemStackU.setStringPersistentData(itemStack, NameSpacedKeys.ITEM_TYPE, itemKindE.id());  //注入pdc为了重编辑物品栏时能知道什么在什么位上
             //todo asn的速度药是空的，没有meta，setPDC怎么解决
         }
         else {
-            throw new RuntimeException("物品别扔air，扔brick");
+//            throw new RuntimeException("物品别扔air，扔brick");
         }
         itemKind_itemStack.put(itemKindE, itemStack);
 

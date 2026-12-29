@@ -46,6 +46,7 @@ public class AssassinClass extends AbstractCustomClass{
 
     @Override
     public ItemStack createSpeedPotion() {
+        if (true) return null;
         return ItemStackU.setDisplayName(new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE, 1), "滚木");
         //todo 只是占位符，主要是air太多问题了，比如没有pdc，还有注册进哈希表和后面职业物品添加占air位置逻辑混合
 //        return ClassItemFactory.speedPotion(

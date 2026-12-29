@@ -310,6 +310,7 @@ public final class MegaWallsClasses extends JavaPlugin {
 
         if (world.getBlockAt(0, 38, 0).getType() == Material.RED_TERRACOTTA) {
             CrazyWallsManager.fillAir();
+            CrazyWallsManager.fillBarrier();
         }
 
 

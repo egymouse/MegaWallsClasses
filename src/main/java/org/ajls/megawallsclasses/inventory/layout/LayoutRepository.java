@@ -33,7 +33,6 @@ public class LayoutRepository {
     public static InventoryLayout loadClassLayout(Player player, int classId) {
 
 
-        //todo 如果commonLayout的速度药（刺客）在这里其实是空气需要特判，让它加载一个寂寞
         String path = "inventory_layouts.players." + player.getUniqueId() + ".classes." + classId;
         path = "class_inventory_order."  + player.getName() + "." + classId;
 
@@ -45,7 +44,18 @@ public class LayoutRepository {
         }
 
         InventoryLayout commonLayout = loadCommonLayout(player).copy();  //2026.10.15的bug 也就是每次编辑物品都会导致commonlayout加入职业物品 修复
+        Map<Integer, ItemCount> commonLayoutMap = commonLayout.asMap();
         AbstractCustomClass customClass = ClassEnum.getClassEnumByClassID(classId).customClass;
+
+        for (Map.Entry<Integer, ItemCount> entry : commonLayoutMap.entrySet()) {
+            ItemCount itemCount = entry.getValue();
+            int slot = entry.getKey();
+            int amount = itemCount.getCount();
+            ItemKindI itemKindI = itemCount.getKind();
+            if (customClass.itemKind_itemStack.get(itemKindI) == null) {  //刺客终于可以给个null了
+                commonLayout.removeSlot(slot);
+            }
+        }
 
 
         for (Map.Entry<ItemKindI, Integer> entry : customClass.classItemKind_totalStacks.entrySet()) {
