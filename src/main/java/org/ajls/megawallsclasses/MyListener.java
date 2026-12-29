@@ -89,7 +89,7 @@ import static org.ajls.trackercompass.MyListener.*;
 import static org.bukkit.Bukkit.*;
 
 public class MyListener implements Listener {
-    HashMap<Arrow, Player> blast_arrows = new HashMap<Arrow, Player>();
+    public static HashSet<UUID> blast_arrows = new HashSet<>();
     public static HashMap<UUID, BukkitTask> tasks = new HashMap<>();
 //    public static HashMap<UUID, Integer> n5ll_invisibility = new HashMap<UUID, Integer>();
     public static HashMapInteger<UUID> n5ll_invisibility = new HashMapInteger<>();
@@ -596,7 +596,7 @@ public class MyListener implements Listener {
 //                addHealth(player, 7);
                 if (event.getProjectile() instanceof Arrow arrow) {
 //                UUID uuid = arrow.getUniqueId();
-                    blast_arrows.put(arrow, player);
+                    blast_arrows.add(arrow.getUniqueId());
                     BukkitScheduler scheduler = getServer().getScheduler();
                     BukkitTask task = scheduler.runTaskTimer(getPlugin(), () -> {
 
@@ -614,8 +614,7 @@ public class MyListener implements Listener {
                     player.playSound(player, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1, 1);
 
                     player.sendMessage(ChatColor.RED + "爆炸箭");
-                    setScore(player, "energy", 0);
-                    player.setLevel(0);
+                    addEnergy(player, -100);
                     if (ClassU.isTransformationMaster(player)) {
                         transformation_master_active_skill(player);
                     }
@@ -2136,11 +2135,11 @@ public class MyListener implements Listener {
         if (event.getEntity() instanceof Arrow ) {
 //            event.setCancelled(true);
             Arrow arrow = (Arrow) event.getEntity();
-            if (blast_arrows.get(arrow) != null) {
+            if (blast_arrows.remove(arrow.getUniqueId())) {
                 blast_arrow(arrow);
-//                blast_arrows.remove(arrow);
             }
             else if (DragonClass.arrowNetherFire.contains(arrow.getUniqueId())) {
+                //todo 这里内存泄露，但是onProjectileHit和damagePlayer哪个先跑不知道啊，而且掉落物还会通过活版门二次伤害 可以看看监听arrow despawn
                 DragonClass.arrowFireTask.remove(arrow.getUniqueId());
             }
         }
@@ -2925,14 +2924,14 @@ public class MyListener implements Listener {
         if (player == null) return;
         levelEqualsEnergy(player);
         UUID playerUUID = player.getUniqueId();
-        if (getScore(player, "energy") >= 100 ) {
-
+        //ClassEnum.getClassEnumByPlayer(player).customClass.getEnergyRequired()
+        if (EnergyAccumulate.getEnergy(player) >= 100) {  //todo 雪人看看怎么显示
             if (!player_activeSkillReady.containsKey(playerUUID)) {
-//                disableAutoEnergyAccumulation(player);
                 BukkitScheduler scheduler = getServer().getScheduler();
                 BukkitTask task = scheduler.runTaskTimer(plugin, () -> {
                     player.setExp(1);
                     scheduler.scheduleSyncDelayedTask(plugin, () -> {
+                        //todo 你就算cancel了，他那个2s delay后也会重置能量条的比例，这样你在2s空挡期同步的能量比例会被覆盖
                         player.setExp(0);
                     }, 10);
                 },0 ,20);
@@ -2951,142 +2950,125 @@ public class MyListener implements Listener {
             }
 
         }
-//        else {
-//            levelEqualsEnergy(player);
-//        }
     }
 
     public static boolean activeSkill(Player player) {
         boolean activeSuccess = false;
-        if (isPlayerPlayable(player)) {
-            //player.sendMessage("放放你的");  //todo 谨记杨海洋
+        switch (getScore(player, "class")) {
+            case 1:
 
-            switch (getScore(player, "class")) {
-                case 1:
+                break;
+            case 2:
 
-                    break;
-                case 2:
-
-                    break;
-                case 4:
-                    activeSuccess = enderman_active_skill(player);
-                    break;
-                case 5:
-                    ArrayList<Player> nearby_n5ll = new ArrayList<Player>();
-                    nearby_n5ll = getNearbyPlayers(player, 5, 114514);
-                    if (nearby_n5ll.size() > 0) {
-                        for (int i = 1; i <= nearby_n5ll.size(); i++) {
-                            Player player2 = nearby_n5ll.get(i-1);
-                            player2.addPotionEffect((new PotionEffect(PotionEffectType.BLINDNESS, 90, 0, false, false)));
-                            player2.addPotionEffect((new PotionEffect(PotionEffectType.SLOWNESS, 100, 2, false, false)));
-                            player2.sendMessage(ChatColor.RED + "!湮灭之力! " + ChatColor.GRAY + "失明 " + ChatColor.YELLOW + "I " + ChatColor.AQUA + "4.5s");
-                            player2.sendMessage(ChatColor.RED + "!湮灭之力! " + ChatColor.GRAY + "缓慢 " + ChatColor.YELLOW + "III " + ChatColor.AQUA + "5s");
+                break;
+            case 4:
+                activeSuccess = enderman_active_skill(player);
+                break;
+            case 5:
+                ArrayList<Player> nearby_n5ll = new ArrayList<Player>();
+                nearby_n5ll = getNearbyPlayers(player, 5, 114514);
+                if (nearby_n5ll.size() > 0) {
+                    for (int i = 1; i <= nearby_n5ll.size(); i++) {
+                        Player player2 = nearby_n5ll.get(i-1);
+                        player2.addPotionEffect((new PotionEffect(PotionEffectType.BLINDNESS, 90, 0, false, false)));
+                        player2.addPotionEffect((new PotionEffect(PotionEffectType.SLOWNESS, 100, 2, false, false)));
+                        player2.sendMessage(ChatColor.RED + "!湮灭之力! " + ChatColor.GRAY + "失明 " + ChatColor.YELLOW + "I " + ChatColor.AQUA + "4.5s");
+                        player2.sendMessage(ChatColor.RED + "!湮灭之力! " + ChatColor.GRAY + "缓慢 " + ChatColor.YELLOW + "III " + ChatColor.AQUA + "5s");
 //                        player2.damage(0.0000000000000000000000000000000000000000000007006492321625, player);
 //                        addHealth(player2, -5);
-                            player2.playSound(player2, Sound.ENTITY_EVOKER_PREPARE_WOLOLO, 1F, 1F);
+                        player2.playSound(player2, Sound.ENTITY_EVOKER_PREPARE_WOLOLO, 1F, 1F);
 //                        player2.getWorld().strikeLightningEffect(player2.getLocation());
+                        activeSuccess = true;
 
-                        }
-                        player.sendMessage(ChatColor.DARK_GRAY + "湮灭之力");
-                        setScore(player, "energy", 0);
-                        player.setLevel(0);
                     }
-                    else {
-                        player.sendMessage(ChatColor.YELLOW + "5格内" + ChatColor.RED + "没有敌人");
-                        player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_SNARE, 1, 1);
-                    }
-                    break;
-                case 6:
-                    dread_lord_active_skill(player, 2);
+                    player.sendMessage(ChatColor.DARK_GRAY + "湮灭之力");
+                    setScore(player, "energy", 0);
+                    player.setLevel(0);
+                }
+                else {
+                    player.sendMessage(ChatColor.YELLOW + "5格内" + ChatColor.RED + "没有敌人");
+                    player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_SNARE, 1, 1);
+                    activeSuccess = false;
+                }
+                break;
+            case 6:
+                dread_lord_active_skill(player, 2);
 //                ArrayList<Object> firstBlockOrEntity = rayTraceFirstBlockOrEntity(player, 0.5, 114514);
 //                player.sendMessage(firstBlockOrEntity.get(0).toString());
 //                player.sendMessage(firstBlockOrEntity.get(1).toString());
-                    break;
-                case 7:
-                    addEnergy(player, -100);
+                break;
+            case 7:
+                addEnergy(player, -100);
+                entity_303_active_skill(player);
+                BukkitScheduler scheduler = getServer().getScheduler();
+                scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
                     entity_303_active_skill(player);
-                    BukkitScheduler scheduler = getServer().getScheduler();
-                    scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
-                        entity_303_active_skill(player);
-                    }, 12L);
-                    scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
-                        entity_303_active_skill(player);
-                    }, 24L);
+                }, 12L);
+                scheduler.scheduleSyncDelayedTask(getPlugin(), () -> {
+                    entity_303_active_skill(player);
+                }, 24L);
 //                    autoEnergyAccumulation(player, 1, 20);
-                    player.sendMessage(ChatColor.RED + "303主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
+                player.sendMessage(ChatColor.RED + "303主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
 //                    MegaWallsClasses.setScore(player, "energy", 0);
 //                    player.setLevel(0);
-                    activeSuccess = true;
-                    break;
-                case 8:
-                    creeper_active_skill(player);
-                    break;
-                case 9:
-                    undead_knight_active_skill(player);
-                    break;
-                case 10:
-                    drownking_active_skill(player);
-                    break;
-                case 11:
-                    spider_active_skill(player);
-                    break;
-                case 12:
-                    shaman_active_skill(player);
-                    activeSuccess = true; //tornado will give energy
-                    break;
-                case 13:
-                    addEnergy(player, -100);
-                    break;
-                case 14:
-                    mole_active_skill(player);
-                    break;
-                case 15:
-                    addEnergy(player, -100);
-                    break;
-                case 18:
-                    squid_active_skill(player);
-                    break;
-                case 28:
-                    int number = 0;
-                    UUID skeleton_lord_uuid = player.getUniqueId();
-                    for (UUID uuid : skeleton_skeleton_lord.values()) {
-                        if (uuid.equals(skeleton_lord_uuid)) {
-                            number ++;
-                        }
+                activeSuccess = true;
+                break;
+            case 8:
+                creeper_active_skill(player);
+                break;
+            case 9:
+                undead_knight_active_skill(player);
+                break;
+            case 10:
+                drownking_active_skill(player);
+                break;
+            case 11:
+                spider_active_skill(player);
+                break;
+            case 12:
+                shaman_active_skill(player);
+                activeSuccess = true; //tornado will give energy
+                break;
+            case 13:
+                addEnergy(player, -100);
+                break;
+            case 14:
+                mole_active_skill(player);
+                break;
+            case 15:
+                addEnergy(player, -100);
+                break;
+            case 18:
+                squid_active_skill(player);
+                break;
+            case 28:
+                int number = 0;
+                UUID skeleton_lord_uuid = player.getUniqueId();
+                for (UUID uuid : skeleton_skeleton_lord.values()) {
+                    if (uuid.equals(skeleton_lord_uuid)) {
+                        number ++;
                     }
-                    if (number >= 3) {
+                }
+                if (number >= 3) {
 //                        skeleton_lord_active_skill_1(player, 1);
 //                        skeleton_lord_active_skill_1(player, 1);
-                        skeleton_lord_active_skill_2(player);
-                    }
-                    else if (number <= 2) {
-                        skeleton_lord_active_skill_1(player, 1);
-                    }
+                    skeleton_lord_active_skill_2(player);
+                }
+                else if (number <= 2) {
+                    skeleton_lord_active_skill_1(player, 1);
+                }
 //                    else if (number >= 4) {
 ////                        if (player.getHealth() > 20) {
 //                        skeleton_lord_active_skill_2(player);
 ////                        }
 //                    }
-                    break;
-                case 30:
-                    warden_active_skill(player);
-                    break;
+                break;
+            case 30:
+                warden_active_skill(player);
+                break;
 
-            }
-//            initializeAutoEnergyAccumulation(player);
+        }
 
-
-            addEnergy(player, 0);  //自动刷新能量状态 1 反正放大招都要扣能量 当然不排除有职业附近没有敌人释放失败 但是这样省心
-        }
-        else {
-            player.sendMessage("死了还想通灵?");
-        }
-        if (getScore(player, "energy") == 0) {
-            BukkitTask task = player_activeSkillReady.remove(player.getUniqueId());
-            if (task != null) {
-                task.cancel();
-            }
-        }
         return activeSuccess;
     }
 
@@ -3095,12 +3077,12 @@ public class MyListener implements Listener {
 //        player.sendMessage("你的箭爆炸了");
         World world = arrow.getWorld();
         world.createExplosion(arrow.getLocation(), 3, false, true, arrow);  //todo 研究一下原版逻辑为什么同一个队伍爆炸箭的爆炸不会造成伤害 看我的世界源代码
+        //todo 这里爆炸威力是不是4啊
         BukkitTask task = tasks.remove(arrow.getUniqueId()); // remove from map if exist
         if(task != null) { // task found
             task.cancel();
         }
-        arrow.remove();
-        blast_arrows.remove(arrow);
+//        arrow.remove();  //todo 看看ec会不会remove,尤其是projectileHit和damagePlayer的时序，要不然爆炸了就射不到人了
     }
 
     public static HashMap<EntityDamageEvent, DamageType> damage_context = new HashMap<>();  //如果EntityDamageEvent.DamageCause.CUSTOM，直接来这里查找真正的伤害原因

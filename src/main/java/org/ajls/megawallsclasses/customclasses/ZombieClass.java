@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import org.ajls.megawallsclasses.EnergyAccumulate;
 import org.ajls.megawallsclasses.MyListener;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
@@ -17,8 +18,7 @@ public class ZombieClass extends AbstractCustomClass {
         MyListener.addHealth(player, 7);
         getWorld("world").playSound(player, Sound.ENTITY_ZOMBIE_HURT, 1, 1);
         player.sendMessage(ChatColor.RED + "治疗之环 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        setScore(player, "energy", 0);
-        player.setLevel(0);
+        removeEnergyRequired(player);
         return true;
     }
 }

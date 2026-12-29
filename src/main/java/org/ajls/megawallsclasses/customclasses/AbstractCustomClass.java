@@ -573,7 +573,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         int energyRequired = getEnergyRequired();
         int energy = EnergyAccumulate.getEnergy(player);
         if (energy >= energyRequired) {
-            tryActiveSkill3(player, activeSkillType);
+            tryActiveSkill3(player);
         }
         else {
             player.sendMessage(ChatColor.RED + "差 " + ChatColor.YELLOW + (energyRequired - energy) + ChatColor.RED + " 能量");
@@ -587,18 +587,20 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
         return 100;
     }
 
-
+    public void removeEnergyRequired(Player player) {
+        EnergyAccumulate.addEnergy(player, -getEnergyRequired());
+    }
     //最后的一些通用判断,不需要judge
-    public void tryActiveSkill3(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
+    public void tryActiveSkill3(Player player) {
         if (isPlayerPlayable(player)) {
-            boolean activeSuccess = false;
-
-            activeSuccess = activeSkill(player);
+            boolean activeSuccess = activeSkill(player);
             if (activeSuccess) {
+                //player.sendMessage("放放你的");  //todo 谨记杨海洋
                 disableAutoEnergyAccumulation(player);
-            }
-            if (ClassU.isTransformationMaster(player) && activeSuccess) { // snowman should use return boolean to judge
-                transformation_master_active_skill(player);
+                //todo 微时序问题，比如自动能量累积但是60能量可以触发，你60能量过了0.5应该积攒了0.5但是却取消重新启动后0.5就没了，所以需要区分全局自动的能量累积和打两下给的能量累积
+                if (ClassU.isTransformationMaster(player)) {
+                    transformation_master_active_skill(player);
+                }
             }
             addEnergy(player, 0);  //自动刷新能量状态 1 反正放大招都要扣能量 当然不排除有职业附近没有敌人释放失败 但是这样省心
         }
@@ -608,9 +610,7 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
     }
 
     public boolean activeSkill(Player player) {
-        boolean activeSuccess = false;
-        activeSuccess = MyListener.activeSkill(player);
-        return activeSuccess;
+        return MyListener.activeSkill(player);
     }
 
     // ===================== 新增：三叉戟发射事件方法 =====================

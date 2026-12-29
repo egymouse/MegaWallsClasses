@@ -78,8 +78,7 @@ public class ActiveSkills {
                 }
             }
             player.sendMessage(ChatColor.WHITE + "天谴");
-            ScoreboardsAndTeams.setScore(player, "energy", 0);
-            player.setLevel(0);
+            EnergyAccumulate.addEnergy(player, -100);
             return true;
         }
         else {
@@ -174,8 +173,7 @@ public class ActiveSkills {
             }
             getWorld("world").playSound(player, Sound.ENTITY_ENDERMAN_TELEPORT, 1, 1);
             player.sendMessage(ChatColor.LIGHT_PURPLE + "传送 " + ChatColor.WHITE + "速度 " + ChatColor.YELLOW + "III " + ChatColor.AQUA + "5s");
-            ScoreboardsAndTeams.setScore(player, "energy", 0);
-            player.setLevel(0);
+            EnergyAccumulate.addEnergy(player, -100);
             return true;
         }
 //                if (nearby_enderman.size() > 0) {

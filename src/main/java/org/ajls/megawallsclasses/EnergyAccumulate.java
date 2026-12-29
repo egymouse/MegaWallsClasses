@@ -26,11 +26,15 @@ public class EnergyAccumulate {
             testSkillReady(player);  //包含了levelEqualsEnergy了
         }
         else if (amount < 0){
-            BukkitTaskUtils.cancelTask(player, player_activeSkillReady);  //todo 你就算cancel了，他那个2s delay后也会重置能量条的比例，这样你在2s空挡期同步的能量比例会被覆盖
-            //if energy == 100 initialize auto energy accumulation
             MegaWallsClasses.addScore(player, "energy", amount);
+            if (getEnergy(player) < PlayerDataManager.getPlayerData(player).getMaxEnergy()) {
+                BukkitTaskUtils.cancelTask(player, player_activeSkillReady);
+            }
 
-            InitializeClass.initializeAutoEnergyAccumulationFlexible(player);
+            //之前如果是满能量取消能量累积，这里需要重新启动能量累积 同时testSkillReady如果可以也要启动，activeSuccess的取消能量累积就没必要了
+
+
+            //之前>0的时候已经testSkillReady了，不需要再检擦
             levelEqualsEnergy(player);
 
         }
