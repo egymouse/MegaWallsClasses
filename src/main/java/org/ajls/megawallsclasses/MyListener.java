@@ -7,6 +7,7 @@ import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.*;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
+import org.ajls.megawallsclasses.classsystem.ConfigManager;
 import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.commands.PlayerUtils;
 import org.ajls.megawallsclasses.container.WardenDarknessTargetTimestamp;
@@ -236,7 +237,7 @@ public class MyListener implements Listener {
         }
 
 
-
+        MegaWallsClasses.getPlugin().getConfig().set("player-data." + uuid.toString() + ".namee", playerName);
         DisplayNameManager.refresh(player);
         PlayerDataManager.register(player);
 

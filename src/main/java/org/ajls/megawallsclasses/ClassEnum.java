@@ -90,11 +90,6 @@ public enum ClassEnum {
     TF(3077, new TransfigurationMasterClass());
 
 
-//    static {  //todo 研究为什么不能这样
-//        for (ClassEnum ce : values()) {
-//            ce.customClass.initializeCommonItems();  //等enum全部初始化后再执行
-//        }
-//    }
 
     public final int classId;
     public final AbstractCustomClass customClass;
@@ -198,6 +193,10 @@ public enum ClassEnum {
                         job -> job.classId,   // Key：职业ID
                         job -> job          // Value：枚举对象
                 ));
+
+        for (ClassEnum ce : ClassEnum.values()) {
+            ce.customClass.initializeCommonItems();  //等enum的map全部初始化后再执行
+        }
     }
 
     /**
