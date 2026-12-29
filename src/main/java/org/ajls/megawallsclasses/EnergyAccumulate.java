@@ -3,6 +3,8 @@ package org.ajls.megawallsclasses;
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.megawallsclasses.advanced.SpiderEnergy;
+import org.ajls.megawallsclasses.playerdata.PlayerData;
+import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -37,7 +39,7 @@ public class EnergyAccumulate {
         }
         else {
             // refresh
-            if (getScore(player, "energy") < 100) {
+            if (getScore(player, "energy") < PlayerDataManager.getPlayerData(player).getMaxEnergy()) {
                 BukkitTaskUtils.cancelTask(player, player_activeSkillReady);
                 InitializeClass.initializeAutoEnergyAccumulationFlexible(player);
             }

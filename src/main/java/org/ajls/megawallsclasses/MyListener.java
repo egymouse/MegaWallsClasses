@@ -2907,8 +2907,9 @@ public class MyListener implements Listener {
 //        event.getP
 //    }
     static void levelEqualsEnergy(Player player) {
-        if (getScore(player, "energy") >100) {
-            setScore(player, "energy", 100);
+        int maxEnergy = PlayerDataManager.getPlayerData(player).getMaxEnergy();
+        if (getScore(player, "energy") >maxEnergy) {
+            setScore(player, "energy", maxEnergy);
         }
         else if(getScore(player, "energy" )<0) {
             setScore(player, "energy", 0);
