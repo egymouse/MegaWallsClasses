@@ -39,7 +39,7 @@ import static org.bukkit.Bukkit.getWorld;
 public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象类implement之前那个接口的，但算了反正一样
     private ClassEnum classEnum = null;  // 存储注入的枚举
     public Map<ItemKindI, ItemStack> itemKind_itemStack = new HashMap<>();  //不同的职业 同类物品对应不同的itemStack
-    public InventoryLayout inventoryLayout = new InventoryLayout();  //直接static，毕竟其他职业以玩家自定义默认物品配置来加载
+    public static InventoryLayout defaultInventoryLayout = new InventoryLayout();  //直接static，毕竟其他职业以玩家自定义默认物品配置来加载
     public HashMap<ItemKindI, Integer> classItemKind_totalStacks = new HashMap<>();
 
 
@@ -81,20 +81,12 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
 
 
-        if (this.classEnum == ClassEnum.NONE) {
-            if (indexes != null && indexes.length > 0) {
-                for (int i = 0; i < indexes.length; i++) {
-                    inventoryLayout.setSlot(indexes[i], itemKindE, itemStack.getAmount());
-                }
-            }
-            else {
-                //say 有bug
-                int freeSlot = findFirstFreeSlot(inventoryLayout);
-                inventoryLayout.setSlot(freeSlot, itemKindE, itemStack.getAmount());
-            }
+        injectDefaultInventoryLayout(itemKindE, itemStack, indexes);
 
-        }
 
+    }
+
+    public void injectDefaultInventoryLayout(ItemKindI itemKIndI, ItemStack itemStack, int... indexes) {
 
     }
 
@@ -196,8 +188,8 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
 
 
 
-    public InventoryLayout getDefaultInventoryLayout() {
-        return inventoryLayout;
+    public static InventoryLayout getDefaultInventoryLayout() {
+        return defaultInventoryLayout;
     }
 
 //    List<LayoutKey> getDefaultLayoutKeys() {
