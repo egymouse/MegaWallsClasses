@@ -187,6 +187,7 @@ public class MyListener implements Listener {
         if (firstPlayedSinceServerStart.add(uuid)) {
             ClassEnum.getClassEnumByPlayer(player).customClass.initializePermanentPotionEffects(player);
         }
+        PlayerDataManager.register(player);
         if (!player_finalKills.containsKey(player.getUniqueId())) {
             player_finalKills.put(player.getUniqueId(), 0);
         }
@@ -239,7 +240,7 @@ public class MyListener implements Listener {
 
         MegaWallsClasses.getPlugin().getConfig().set("player-data." + uuid.toString() + ".namee", playerName);
         DisplayNameManager.refresh(player);
-        PlayerDataManager.register(player);
+
 
     }
 
@@ -2984,15 +2985,10 @@ public class MyListener implements Listener {
 
             switch (getScore(player, "class")) {
                 case 1:
-//                double health = player.getHealth();
-                    addHealth(player, 7);
-                    getWorld("world").playSound(player, Sound.ENTITY_ZOMBIE_HURT, 1, 1);
-                    player.sendMessage(ChatColor.RED + "治疗之环 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-                    setScore(player, "energy", 0);
-                    player.setLevel(0);
+
                     break;
                 case 2:
-                    herobrine_active_skill(player);
+
                     break;
                 case 4:
                     enderman_active_skill(player);

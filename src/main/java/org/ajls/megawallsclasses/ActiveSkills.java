@@ -53,7 +53,7 @@ public class ActiveSkills {
 
     //herobrine
 
-    public static void herobrine_active_skill(Player player) {
+    public static boolean herobrine_active_skill(Player player) {
         ArrayList<Player> nearby = new ArrayList<Player>();
         nearby = herobrineGetNearbyPlayers(player, 5, 1);
 //                player.sendMessage("test");
@@ -80,10 +80,12 @@ public class ActiveSkills {
             player.sendMessage(ChatColor.WHITE + "天谴");
             ScoreboardsAndTeams.setScore(player, "energy", 0);
             player.setLevel(0);
+            return true;
         }
         else {
             player.sendMessage(ChatColor.YELLOW + "5格内 " + ChatColor.RED + "没有敌人");
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_SNARE, 1, 1);
+            return false;
         }
     }
 
