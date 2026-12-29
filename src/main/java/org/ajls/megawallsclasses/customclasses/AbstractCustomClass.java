@@ -32,6 +32,7 @@ import java.util.*;
 
 import static org.ajls.megawallsclasses.ActiveSkills.transformation_master_active_skill;
 import static org.ajls.megawallsclasses.EnergyAccumulate.addEnergy;
+import static org.ajls.megawallsclasses.EnergyAccumulate.disableAutoEnergyAccumulation;
 import static org.ajls.megawallsclasses.GamemodeUtils.isPlayerPlayable;
 import static org.ajls.megawallsclasses.ItemStackModify.*;
 import static org.ajls.megawallsclasses.MegaWallsClasses.getPlugin;
@@ -589,6 +590,9 @@ public abstract class AbstractCustomClass {  //emmm其实可以把这个抽象�
             boolean activeSuccess = false;
 
             activeSuccess = activeSkill(player);
+            if (activeSuccess) {
+                disableAutoEnergyAccumulation(player);
+            }
             if (ClassU.isTransformationMaster(player) && activeSuccess) { // snowman should use return boolean to judge
                 transformation_master_active_skill(player);
             }

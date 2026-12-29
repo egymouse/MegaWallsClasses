@@ -41,8 +41,8 @@ public class EnergyAccumulate {
             // refresh
             if (getScore(player, "energy") < PlayerDataManager.getPlayerData(player).getMaxEnergy()) {
                 BukkitTaskUtils.cancelTask(player, player_activeSkillReady);
-                InitializeClass.initializeAutoEnergyAccumulationFlexible(player);
             }
+            InitializeClass.initializeAutoEnergyAccumulationFlexible(player);
             testSkillReady(player);
 
         }

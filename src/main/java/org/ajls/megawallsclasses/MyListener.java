@@ -2946,7 +2946,7 @@ public class MyListener implements Listener {
         if (getScore(player, "energy") >= 100 ) {
 
             if (!player_activeSkillReady.containsKey(playerUUID)) {
-                disableAutoEnergyAccumulation(player);
+//                disableAutoEnergyAccumulation(player);
                 BukkitScheduler scheduler = getServer().getScheduler();
                 BukkitTask task = scheduler.runTaskTimer(plugin, () -> {
                     player.setExp(1);
