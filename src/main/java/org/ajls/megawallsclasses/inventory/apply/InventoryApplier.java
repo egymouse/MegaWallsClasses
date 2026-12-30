@@ -36,6 +36,7 @@ public class InventoryApplier {
         boolean TFImitate = isTF && customClass.getClassEnum() != ClassEnum.TRANSFIGURATION_MASTER;
         if (TFImitate) {  //todo 区分职业的魔女药和鱿鱼药 与 杀人的魔女药和自带鱿鱼药
             for (int i2 = 0; i2 < playerInventory.getSize(); i2++) {
+                //清理上一个职业的特殊物品
                 ItemStack playerItemStack = playerInventory.getItem(i2);
                 String itemCategory = ItemStackU.getStringPersistentData(playerItemStack, NameSpacedKeys.ITEM_CATEGORY);
                 if (itemCategory != null) {
@@ -56,6 +57,7 @@ public class InventoryApplier {
             String itemCategory = ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_CATEGORY);
             if (TFImitate) {
                 if (AbstractCustomClass.CLASS_SAME.equals(itemCategory)) {
+                    //职业相同的物品替换
                     boolean findSameItemType = false;
                     for (int i2 = 0; i2 < playerInventory.getSize(); i2++) {
                         ItemStack playerItemStack = playerInventory.getItem(i2);
@@ -74,6 +76,7 @@ public class InventoryApplier {
 
                 }
                 else if (AbstractCustomClass.CLASS_DIFF.equals(itemCategory)) {
+                    //职业不同的物品直接添加
                     addItemToSlot(player, itemStack, slot);
                 }
             }

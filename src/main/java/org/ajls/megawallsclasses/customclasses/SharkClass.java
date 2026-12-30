@@ -1,21 +1,20 @@
 package org.ajls.megawallsclasses.customclasses;
 
+import io.papermc.paper.math.FinePosition;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.lib.collection.NestedMap;
+import org.ajls.lib.scheduler.LibScheduler;
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
-import org.ajls.megawallsclasses.MegaWallsClasses;
-import org.ajls.megawallsclasses.MyListener;
-import org.ajls.megawallsclasses.NameSpacedKeys;
-import org.ajls.megawallsclasses.ScoreboardsAndTeams;
+import org.ajls.megawallsclasses.*;
 import org.ajls.megawallsclasses.inventory.item.ClassItemFactory;
 import org.bukkit.Bukkit;
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
@@ -24,6 +23,8 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class SharkClass extends AbstractCustomClass{
+
+    public static NestedMap<Location, UUID, WaterDataTask> waterPlayerWaterDataTaskMap = new NestedMap<>();
 
     @Override
     public ItemStack createClassSword() {
@@ -49,15 +50,49 @@ public class SharkClass extends AbstractCustomClass{
     }
 
     @Override
+    public ItemStack getClassSelectionItemStack() {
+        ItemStack itemStack = new ItemStack(Material.WATER_BUCKET, 1);
+        ItemStackU.setDisplayName(itemStack, "鲨鱼");
+        return itemStack;
+    }
+
+    @Override
     public ItemStack createSpeedPotion() {
         return getWaterBucket();
     }
 
+    public static String SHARK_WATER_BUCKET = "shark_water_bucket";
 
     public static ItemStack getWaterBucket() {
        ItemStack waterBucket = new ItemStack(Material.WATER_BUCKET);
        ItemStackU.setStringPersistentData(waterBucket, NameSpacedKeys.ITEM_CATEGORY, CLASS_DIFF);
+       ItemStackU.setStringPersistentData(waterBucket, NameSpacedKeys.ITEM_MARK, SHARK_WATER_BUCKET);
+       ItemStackModify.setClassItem(waterBucket);
        return waterBucket;
+    }
+
+    // //处理左键弓这些是不是activeskill而不是恶灵骑士
+    public boolean tryActiveSkillJudge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
+        if (activeSkillType == MyListener.ActiveSkillTypeEnum.BOW) {
+            if (!Cooldown.hasCooldown(player, ClassEnum.SHARK, Cooldown.CooldownType.ACTIVE_1)) {
+                if (waterPlayerWaterDataTaskMap.containsKey(player.getLocation(), player.getUniqueId())) {
+                    player.setVelocity(player.getLocation().getDirection().multiply(0.5));
+                    Cooldown.setCooldown(player, ClassEnum.SHARK, Cooldown.CooldownType.ACTIVE_1, 15*20);
+                }
+            }
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    @Override
+    public boolean activeSkill(Player player) {
+        removeEnergyRequired(player);
+        fillWater(player, true);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 5, 1, true, true));
+        return true;
     }
 
     public static HashMapInteger<UUID> bloodRageCount = new HashMapInteger<>();
@@ -71,6 +106,12 @@ public class SharkClass extends AbstractCustomClass{
         int count = nearby.size();
         bloodRageCount.put(player.getUniqueId(), count);
 
+
+        if (player.getLocation().getBlock().getType() == Material.WATER) {
+            player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 100, 0, true, true));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0, true, true));
+        }
+
     }
 
     public static double getBloodRagePercentage(Player player){
@@ -80,28 +121,80 @@ public class SharkClass extends AbstractCustomClass{
     }
 
 
-    public static void fillWater(Player player, int length){
-        length = 7;
+    public static void fillWater(Player player, boolean isActive){
+        int length = 3;
+        if (isActive){
+            length=7;
+        }
+
         Location location = player.getLocation();
+        Location blockLocation = location.toBlockLocation();
         BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
+        UUID uuid = player.getUniqueId();
+        int currentTick = Bukkit.getCurrentTick();
         int radius = length/2;
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
-                location.clone().offset(x,0,z);
-                if (location.getBlock().getType() == Material.AIR) {
-                    location.getBlock().setType(Material.WATER);
-                    for (Player p : Bukkit.getOnlinePlayers()) {
-                        if (PlayerU.isPlayer2PlayableEnemy(player, p)) {
-                            MyListener.addHealth(p, player, -1);
+                Location detectLocation = blockLocation.clone().add(x,0,z);
+
+                if (detectLocation.getBlock().getType() == Material.AIR) {
+                    for (int y = 0; y >= -radius; y--) {
+                        if (detectLocation.clone().add(0, -1, 0).getBlock().getType() != Material.AIR) {
+                            setWater(player, detectLocation, isActive);
+                            break;
+                        }
+                        detectLocation.add(0, -1, 0);
+                    }
+                }
+                else {
+                    for (int y = 1; y <= -radius; y++) {
+                        detectLocation.add(0, 1, 0);
+                        if (detectLocation.getBlock().getType() == Material.AIR) {
+                            setWater(player, detectLocation, isActive);
+                            break;
                         }
                     }
-                    scheduler.runTaskLater(MegaWallsClasses.getPlugin(), () -> {
-                        location.getBlock().setType(Material.AIR);
-                    }, 5*20);
                 }
             }
         }
-        player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 5, 1, true, true));
+    }
+
+
+    public static void setWater(Player player, Location blockLocation, boolean doDamage){
+        blockLocation.getBlock().setType(Material.WATER);
+        WaterDataTask waterDataTask = new WaterDataTask(blockLocation, player.getUniqueId());
+
+        //todo 这里会覆盖，需要识别敌人什么的
+        waterPlayerWaterDataTaskMap.put(blockLocation, player.getUniqueId(), waterDataTask);
+
+        if (doDamage){
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (PlayerU.isPlayer2PlayableEnemy(player, p)) {
+                    if (p.getLocation().toBlockLocation().equals(blockLocation)) {
+                        MyListener.addHealth(p, player, -1);
+                    }
+                }
+            }
+        }
+    }
+
+
+    public static class WaterDataTask extends MergedLibTask {
+        UUID sharkUUID;
+        Location location;
+        WaterDataTask(Location location, UUID sharkUUID) {
+            this.sharkUUID = sharkUUID;
+            this.location = location;
+            setInt(Bukkit.getCurrentTick()+100);
+            LibScheduler.registerTask(this);
+        }
+
+        @Override
+        public void run() {
+            LibScheduler.unregisterTask(this);
+            waterPlayerWaterDataTaskMap.remove(location, sharkUUID);
+            location.getBlock().setType(Material.AIR);
+        }
     }
 
 }

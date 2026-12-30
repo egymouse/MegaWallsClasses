@@ -71,7 +71,19 @@ public class Cooldown {
     }
 
     public static void setCooldown(Player player, ClassEnum classEnum, CooldownType cooldownType, int cooldown) {
+        HashMap<UUID, Integer> cooldownMap = getCooldownMap(cooldownType);
+        if (cooldown > 0) {
+            cooldownMap.put(player.getUniqueId(), cooldown);
+        }
+    }
 
+    public static int getCooldown(Player player, ClassEnum classEnum, CooldownType cooldownType) {
+        HashMap<UUID, Integer> cooldownMap = getCooldownMap(cooldownType);
+        return cooldownMap.getOrDefault(player.getUniqueId(), 0);
+    }
+
+    public static boolean hasCooldown(Player player, ClassEnum classEnum, CooldownType cooldownType) {
+        return getCooldown(player, classEnum, cooldownType) > 0;
     }
 
     public static NestedMap<UUID, ClassEnum, Integer> activeSkill1Cooldown = new NestedMap<>();

@@ -162,7 +162,12 @@ public class EnergyAccumulate {
         else if (classEnum == ClassEnum.ASSASSIN) {
             SpiderEnergy.increment(damager, 2, 4, 20);
         }
-        testSkillReady(damager); //todo 代码设计太屎山了 全部改成addEnergy什么的，最好直接interface 直接用最爽了，implement的override好还是直接对Enum使用hashmap好呢？
+        else if (classEnum == ClassEnum.SHARK) {
+            addEnergy(damager, 17);
+        }
+        testSkillReady(damager);
+        //todo 代码设计太屎山了 全部改成addEnergy什么的，最好直接interface 直接用最爽了，implement的override好还是直接对Enum使用hashmap好呢？
+        //todo 把能量写config里面，开局直接读取能量缓存到customClass内存里面，然后getEnergy什么的直接返回缓存的能量值，当然也可以直接override
     }
 
     //attacked by others
@@ -278,6 +283,9 @@ public class EnergyAccumulate {
         }
         else if (classEnum == ClassEnum.ASSASSIN) {
             SpiderEnergy.increment(damager, 2, 4, 20);
+        }
+        else if (classEnum == ClassEnum.SHARK) {
+            addEnergy(damager, 17);
         }
 
         testSkillReady(damager);

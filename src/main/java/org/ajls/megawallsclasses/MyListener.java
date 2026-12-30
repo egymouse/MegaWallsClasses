@@ -413,6 +413,7 @@ public class MyListener implements Listener {
             player_offHandRightClickItem.put(playerUUID, itemStack);
         }
         if (itemStack != null) {
+            ClassEnum classEnum = ClassEnum.getClassEnumByPlayer(player);
             if (itemStack.getType().isEdible()) {
                 if (ClassU.getClass(player) == 14) {
                     if (containsLore(itemStack, "junk_food")) {
@@ -434,6 +435,17 @@ public class MyListener implements Listener {
 //                    player.setFoodLevel(20);
 
                         }
+                    }
+                }
+            }
+
+
+            if (classEnum == ClassEnum.SHARK) {
+                if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
+                    event.setCancelled(true);
+                    if (itemStack.getType() == Material.WATER_BUCKET) {
+                        itemStack.setType(Material.BUCKET);
+                        SharkClass.fillWater(player, false);
                     }
                 }
             }

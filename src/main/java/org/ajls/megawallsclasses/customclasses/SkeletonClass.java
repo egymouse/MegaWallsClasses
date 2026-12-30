@@ -15,7 +15,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 
-import static org.ajls.megawallsclasses.ActiveSkills.transformation_master_active_skill;
 import static org.ajls.megawallsclasses.EnergyAccumulate.addEnergy;
 import static org.ajls.megawallsclasses.MegaWallsClasses.getPlugin;
 import static org.ajls.megawallsclasses.ScoreboardsAndTeams.getScore;

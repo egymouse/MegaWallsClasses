@@ -33,10 +33,10 @@ public class SkillBlockManager {
         }
 
 
-        boolean success = appearData.add(skillBlockApplier, player, skillBlockType, priority);
-        if (success) {
-            skillBlockApplier.applyBlock(appearBlock);
-        }
+        boolean success = appearData.add(appearBlock, skillBlockApplier, player, skillBlockType, priority);
+//        if (success) {
+//            skillBlockApplier.applyBlock(appearBlock);
+//        }
 
 
 
@@ -51,11 +51,13 @@ public class SkillBlockManager {
     public static class AppearData {
         NestedMap<UUID, SkillBlockType, Integer> playerTypePriorityMap = new NestedMap<>();
 
-        public boolean add(SkillBlockApplier skillBlockApplier, Player player, SkillBlockType skillBlockType, int priority) {
+        public boolean add(Block block, SkillBlockApplier skillBlockApplier, Player player, SkillBlockType skillBlockType, int priority) {
             UUID playerUUID = player.getUniqueId();
             Integer oldPriority = playerTypePriorityMap.get(playerUUID, skillBlockType);
             if (oldPriority == null || oldPriority < priority) {
                 playerTypePriorityMap.put(playerUUID, skillBlockType, priority);
+                skillBlockApplier.applyBlock(block);
+                BlockState newState = block.getState();
                 return true;
             }
             return false;

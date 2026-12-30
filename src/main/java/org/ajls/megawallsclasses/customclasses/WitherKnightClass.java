@@ -259,9 +259,17 @@ public class WitherKnightClass extends AbstractCustomClass{
     public static void applyWitherTouch(Player damager, Player victim) {
         UUID damagerUUID = damager.getUniqueId();
         UUID victimUUID = victim.getUniqueId();
-        WitherTouchMergedLibTask witherTouchInfoNode = new WitherTouchMergedLibTask(victimUUID, damagerUUID, getWitherTouchTimestamp());
-        WitherKnightClass.witherTouchVictim_wkt_task.put(victimUUID, damagerUUID, witherTouchInfoNode);
-        LibScheduler.registerTask(witherTouchInfoNode);
+
+        WitherTouchMergedLibTask priorTask = witherTouchVictim_wkt_task.get(victimUUID, damagerUUID);
+        if (priorTask != null) {
+            priorTask.setInt(getWitherTouchTimestamp());
+        }
+        else {
+            WitherTouchMergedLibTask witherTouchMergedLibTask = new WitherTouchMergedLibTask(victimUUID, damagerUUID, getWitherTouchTimestamp());
+            WitherKnightClass.witherTouchVictim_wkt_task.put(victimUUID, damagerUUID, witherTouchMergedLibTask);
+            LibScheduler.registerTask(witherTouchMergedLibTask);
+        }
+
     }
     public static void witherTouchIncrement(Player damager, Player victim, boolean applySpeed) {
         UUID damagerUUID = damager.getUniqueId();

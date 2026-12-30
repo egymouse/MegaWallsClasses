@@ -23,6 +23,10 @@ public class NameSpacedKeys {
 
 
     public static NamespacedKey ITEM_CATEGORY = new NamespacedKey(MegaWallsClasses.getPlugin(), "ItemCategory");  //存储tf same 还是diff
+
+
+    //标记鲨鱼水桶，warden sensor的
+    public static NamespacedKey ITEM_MARK = new NamespacedKey(MegaWallsClasses.getPlugin(), "ItemMark");
     //same表示要更新 diff表示要回收 没有表示别动
     //那怎么表示加载新职业的血药，鱿鱼药那些不要加载，可能还需要一个tf don't load标签来表示不要加载\
     //todo 在注册物品的时候再加入这个鬼东西ITEM_CATEGORY
