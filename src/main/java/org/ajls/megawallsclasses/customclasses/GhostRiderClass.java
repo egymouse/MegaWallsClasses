@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collection.HashBiMap;
+import org.ajls.lib.collection.NestedMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
@@ -334,6 +335,8 @@ public class GhostRiderClass extends AbstractCustomClass{
     public static class GhostRiderBlockData {
         //todo 维护一个stack 增加每个玩家入度/出度来方便valid区分有没有玩家
         ArrayList<GhostRiderPlayerSkill> ghostRiderPlayerSkills = new ArrayList<>();
+
+//        NestedMap<>
 
 
 
