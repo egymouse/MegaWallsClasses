@@ -216,7 +216,7 @@ public class SharkClass extends AbstractCustomClass{
             LibScheduler.unregisterTask(this);
             waterPlayerWaterDataTaskMap.remove(location, sharkUUID);
             if (!waterPlayerWaterDataTaskMap.containsKey(location)) {
-                location.getBlock().setType(Material.AIR, false);
+                location.getBlock().setType(Material.AIR, false);  //todo 放水收到更新会流走，不得已才这样的
             }
         }
     }

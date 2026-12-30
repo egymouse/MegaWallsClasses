@@ -476,7 +476,7 @@ public final class MegaWallsClasses extends JavaPlugin {
                     UUID key = entry.getKey();
                     Player other = Bukkit.getPlayer(key);
                     if (PlayerU.isPlayer2PlayableEnemy(other, player)) {
-                        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 0, true, true));
+                        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
                     }
                 }
 
