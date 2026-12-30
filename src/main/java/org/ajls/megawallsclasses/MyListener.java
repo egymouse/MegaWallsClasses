@@ -2945,6 +2945,26 @@ public class MyListener implements Listener {
         }
     }
 
+    @EventHandler
+    public void onLiquidFlow(BlockFromToEvent event) {
+        // 获取水流的目标方块
+        Block toBlock = event.getToBlock();
+        Block fromBlock = event.getBlock();
+        Location toLoc = toBlock.getLocation();
+        Location fromLocation = fromBlock.getLocation();
+        if (SharkClass.waterPlayerWaterDataTaskMap.containsKey(fromLocation)) {
+            event.setCancelled(true);
+        }
+//        World world = toLoc.getWorld();
+//        if (world == null) return;
+//
+//        // 假设你的“指定区域”是一个世界边界 (WorldBorder) 的范围内
+//        // 如果水流目标是边界之外，则取消事件
+//        if (!isInProtectedRegion(world, toLoc)) {
+//            event.setCancelled(true);
+//        }
+    }
+
 //    @EventHandler
 //    public void onChunkLoad(Chunk event) {
 //        event.getP
