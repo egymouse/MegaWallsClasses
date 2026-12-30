@@ -230,8 +230,7 @@ public class ActiveSkills {
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_WITHER_SHOOT, 1, 1);
 //        Bukkit.broadcastMessage(witherSkull.getShooter().toString());
         player.sendMessage(ChatColor.RED + "dre主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
     }
 
     //303
@@ -374,8 +373,7 @@ public class ActiveSkills {
         }, 0, 1);
         tnt_explode_task.put(tntPrimedUUID, task);
         player.sendMessage(ChatColor.RED + "creeper主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
 //        autoEnergyAccumulation(player, 7, 20);
     }
 
@@ -484,8 +482,7 @@ public class ActiveSkills {
         tasks.put(skeletonHorse.getUniqueId(), task);
         */
         player.sendMessage(ChatColor.RED + "死灵主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
 //        autoEnergyAccumulation(player, 1, 20);
     }
 
@@ -546,8 +543,7 @@ public class ActiveSkills {
 //            }
 //        }, 120);
         player.sendMessage(ChatColor.RED + "drownking主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
 //        if (GameManager.gameStage >= 0) { // 决战
 //            autoEnergyAccumulation(player, 1, 20);
 //        }
@@ -584,8 +580,7 @@ public class ActiveSkills {
         Vector vector = location.getDirection();
         player.setVelocity(vector.multiply(2).setY(1.2));  //1.75
         player.sendMessage(ChatColor.RED + "spider主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
     }
 
 
@@ -891,7 +886,7 @@ public class ActiveSkills {
 //        player.damage(1, );
     }
 
-    public static void squid_active_skill(Player player) {
+    public static boolean squid_active_skill(Player player) {
         player.sendMessage(ChatColor.RED + "squid主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
 //        player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 140, 0));
         ArrayList<Player> affected_players = herobrineGetNearbyPlayers(player, 5, 114514);
@@ -905,9 +900,11 @@ public class ActiveSkills {
                 affectedPlayer.setVelocity(player.getLocation().toVector().subtract(affectedPlayer.getLocation().toVector()).multiply(0.4));  //normalize  //0.2
             }
             addEnergy(player, -100);
+            return true;
         }
         else {
             player.sendMessage(ChatColor.YELLOW + "5格内 " + ChatColor.RED + "没有敌人");
+            return false;
         }
 
     }
@@ -956,8 +953,7 @@ public class ActiveSkills {
         skeleton_lord_create_skeleton_general(player);
         getWorld("world").playSound(player, Sound.ENTITY_ZOMBIE_HURT, 1, 1);
         player.sendMessage(ChatColor.RED + "治疗之环 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
-        ScoreboardsAndTeams.setScore(player, "energy", 0);
-        player.setLevel(0);
+        addEnergy(player, -100);
 //        skeleton_lord_active_skill_1(player, 1);
 //        autoEnergyAccumulation(player, 1, 20);
     }

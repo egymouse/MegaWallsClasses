@@ -446,6 +446,7 @@ public class MyListener implements Listener {
                 Material itemInHand = player.getInventory().getItemInMainHand().getType();
                 if (itemInHand != null) {
                     Action action = event.getAction();
+                    //todo 这里幻变替换手中物品会导致大招触发两次，所以幻变要延迟1tick替换
                     if ((action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK)) { // || action == Action.RIGHT_CLICK_BLOCK
 //                    player.sendMessage("right clicked");
                         if (itemInHand == Material.STONE_SWORD
@@ -2929,10 +2930,8 @@ public class MyListener implements Listener {
         boolean activeSuccess = false;
         switch (getScore(player, "class")) {
             case 1:
-
                 break;
             case 2:
-
                 break;
             case 4:
                 activeSuccess = enderman_active_skill(player);
@@ -2955,8 +2954,7 @@ public class MyListener implements Listener {
 
                     }
                     player.sendMessage(ChatColor.DARK_GRAY + "湮灭之力");
-                    setScore(player, "energy", 0);
-                    player.setLevel(0);
+                    addEnergy(player, -100);
                 }
                 else {
                     player.sendMessage(ChatColor.YELLOW + "5格内" + ChatColor.RED + "没有敌人");
@@ -2966,6 +2964,7 @@ public class MyListener implements Listener {
                 break;
             case 6:
                 dread_lord_active_skill(player, 2);
+                activeSuccess = true;
 //                ArrayList<Object> firstBlockOrEntity = rayTraceFirstBlockOrEntity(player, 0.5, 114514);
 //                player.sendMessage(firstBlockOrEntity.get(0).toString());
 //                player.sendMessage(firstBlockOrEntity.get(1).toString());
@@ -2988,31 +2987,38 @@ public class MyListener implements Listener {
                 break;
             case 8:
                 creeper_active_skill(player);
+                activeSuccess = true;
                 break;
             case 9:
                 undead_knight_active_skill(player);
+                activeSuccess = true;
                 break;
             case 10:
                 drownking_active_skill(player);
+                activeSuccess = true;
                 break;
             case 11:
                 spider_active_skill(player);
+                activeSuccess = true;
                 break;
             case 12:
                 shaman_active_skill(player);
                 activeSuccess = true; //tornado will give energy
                 break;
             case 13:
-                addEnergy(player, -100);
+                addEnergy(player, -60);
+                activeSuccess = true;
                 break;
             case 14:
                 mole_active_skill(player);
+                activeSuccess = true;
                 break;
             case 15:
                 addEnergy(player, -100);
+                activeSuccess = true;
                 break;
             case 18:
-                squid_active_skill(player);
+                activeSuccess = squid_active_skill(player);
                 break;
             case 28:
                 int number = 0;
@@ -3035,9 +3041,11 @@ public class MyListener implements Listener {
 //                        skeleton_lord_active_skill_2(player);
 ////                        }
 //                    }
+
+                activeSuccess = true;
                 break;
             case 30:
-                warden_active_skill(player);
+                activeSuccess = warden_active_skill(player);
                 break;
 
         }

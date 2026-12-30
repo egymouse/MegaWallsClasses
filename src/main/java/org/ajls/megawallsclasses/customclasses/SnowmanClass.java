@@ -36,4 +36,9 @@ public class SnowmanClass extends AbstractCustomClass {
 
     }
 
+    @Override
+    public int getEnergyRequired() {
+        return 60;
+    }
+
 }

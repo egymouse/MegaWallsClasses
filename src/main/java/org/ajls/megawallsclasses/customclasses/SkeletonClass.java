@@ -68,7 +68,7 @@ public class SkeletonClass extends AbstractCustomClass {
         player.playSound(player, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1, 1);
 
         player.sendMessage(ChatColor.RED + "爆炸箭");
-        addEnergy(player, -100);
+        removeEnergyRequired(player);
         return true;
     }
 }
