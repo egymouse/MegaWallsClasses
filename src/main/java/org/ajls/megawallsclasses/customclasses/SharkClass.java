@@ -178,10 +178,16 @@ public class SharkClass extends AbstractCustomClass{
 
     public static void setWater(Player player, Location blockLocation, boolean doDamage){
         blockLocation.getBlock().setType(Material.WATER, false);
-        WaterDataTask waterDataTask = new WaterDataTask(blockLocation, player.getUniqueId());
 
-        //todo 这里会覆盖，需要识别敌人什么的
-        waterPlayerWaterDataTaskMap.put(blockLocation, player.getUniqueId(), waterDataTask);
+        if (waterPlayerWaterDataTaskMap.containsKey(blockLocation, player.getUniqueId())) {
+            waterPlayerWaterDataTaskMap.get(blockLocation, player.getUniqueId()).setInt(Bukkit.getCurrentTick() + 100);
+        }
+        else {
+            WaterDataTask waterDataTask = new WaterDataTask(blockLocation, player.getUniqueId());
+            waterPlayerWaterDataTaskMap.put(blockLocation, player.getUniqueId(), waterDataTask);
+        }
+
+
 
         if (doDamage){
             for (Player p : Bukkit.getOnlinePlayers()) {
@@ -209,7 +215,9 @@ public class SharkClass extends AbstractCustomClass{
         public void run() {
             LibScheduler.unregisterTask(this);
             waterPlayerWaterDataTaskMap.remove(location, sharkUUID);
-            location.getBlock().setType(Material.AIR, false);
+            if (!waterPlayerWaterDataTaskMap.containsKey(location)) {
+                location.getBlock().setType(Material.AIR, false);
+            }
         }
     }
 
