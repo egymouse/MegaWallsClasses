@@ -2,6 +2,7 @@ package org.ajls.megawallsclasses;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import org.ajls.cactusgenerator.cosmetics.Bloody;
+import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.classsystem.ClassConfigManager;
 import org.ajls.megawallsclasses.commands.*;
@@ -467,6 +468,16 @@ public final class MegaWallsClasses extends JavaPlugin {
                 GhostRiderClass.GhostRiderBlockData  ghostRiderBlockData = GhostRiderClass.location_GhostRiderBlockData.get(blockLocation);
                 if (ghostRiderBlockData != null) {
                     ghostRiderBlockData.apply(player);
+                }
+
+
+                Map <UUID, SharkClass.WaterDataTask> inner = SharkClass.waterPlayerWaterDataTaskMap.inner(blockLocation);
+                for (Map.Entry<UUID, SharkClass.WaterDataTask> entry : inner.entrySet()) {
+                    UUID key = entry.getKey();
+                    Player other = Bukkit.getPlayer(key);
+                    if (PlayerU.isPlayer2PlayableEnemy(other, player)) {
+                        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 0, true, true));
+                    }
                 }
 
 

@@ -441,13 +441,17 @@ public class MyListener implements Listener {
 
 
             if (classEnum == ClassEnum.SHARK) {
-                if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
-                    event.setCancelled(true);
-                    if (itemStack.getType() == Material.WATER_BUCKET) {
-                        itemStack.setType(Material.BUCKET);
-                        SharkClass.fillWater(player, false);
+                if (event.getAction()  == Action.RIGHT_CLICK_BLOCK) {
+                    Block block = event.getClickedBlock();
+                    if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
+                        event.setCancelled(true);
+                        if (itemStack.getType() == Material.WATER_BUCKET) {
+                            itemStack.setType(Material.BUCKET);
+                            SharkClass.fillWater(player, false, block.getLocation().add(0,1,0));
+                        }
                     }
                 }
+
             }
         }
 
@@ -565,6 +569,55 @@ public class MyListener implements Listener {
                     }
                 }
             }
+        }
+    }
+
+    // 监听玩家放水（或倒岩浆）
+    @EventHandler
+    public void onBucketEmpty(PlayerBucketEmptyEvent event) {
+        Player player = event.getPlayer();
+        Material bucket = event.getBucket(); // 获取使用的桶类型，如 WATER_BUCKET 或 LAVA_BUCKET
+        ItemStack itemStack = event.getItemStack();
+
+
+        if (ClassEnum.getClassEnumByPlayer(player) == ClassEnum.SHARK) {
+            event.setCancelled(true);
+        }
+
+        //todo 这里的桶是行为之后的桶，数据会丢失
+//        if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
+//            event.setCancelled(true);
+//        }
+
+        // 仅处理水桶的情况
+        if (bucket == Material.WATER_BUCKET) {
+//            player.sendMessage("你放置了水。");
+
+//            event.setCancelled(true);
+            // 在这里执行你的逻辑，例如记录位置、限制放置等
+            // 若要取消放水: event.setCancelled(true);
+        }
+    }
+
+    // 监听玩家舀水（或装岩浆）
+    @EventHandler
+    public void onBucketFill(PlayerBucketFillEvent event) {
+        Player player = event.getPlayer();
+        Material bucket = event.getBucket();
+        ItemStack itemStack = event.getItemStack();
+
+        if (ClassEnum.getClassEnumByPlayer(player) == ClassEnum.SHARK) {
+            event.setCancelled(true);
+        }
+//        if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
+//            event.setCancelled(true);
+//        }
+
+        if (bucket == Material.WATER_BUCKET) {
+//            player.sendMessage("你舀起了水。");
+//            event.setCancelled(true);
+            // 在这里执行你的逻辑
+            // 若要取消舀水: event.setCancelled(true);
         }
     }
     @EventHandler

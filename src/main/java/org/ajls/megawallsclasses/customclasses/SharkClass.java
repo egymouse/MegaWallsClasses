@@ -18,6 +18,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitScheduler;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -75,8 +76,13 @@ public class SharkClass extends AbstractCustomClass{
     public boolean tryActiveSkillJudge(Player player, MyListener.ActiveSkillTypeEnum activeSkillType) {
         if (activeSkillType == MyListener.ActiveSkillTypeEnum.BOW) {
             if (!Cooldown.hasCooldown(player, ClassEnum.SHARK, Cooldown.CooldownType.ACTIVE_1)) {
-                if (waterPlayerWaterDataTaskMap.containsKey(player.getLocation(), player.getUniqueId())) {
-                    player.setVelocity(player.getLocation().getDirection().multiply(0.5));
+                Location blockLocation = player.getLocation().toBlockLocation();
+                blockLocation.setYaw(0);
+                blockLocation.setPitch(0);
+                if (waterPlayerWaterDataTaskMap.containsKey(blockLocation, player.getUniqueId())) {
+                    Vector vector = player.getLocation().getDirection().multiply(2);
+                    vector.setY(Math.abs(vector.getY()));
+                    player.setVelocity(vector);
                     Cooldown.setCooldown(player, ClassEnum.SHARK, Cooldown.CooldownType.ACTIVE_1, 15*20);
                 }
             }
@@ -90,8 +96,17 @@ public class SharkClass extends AbstractCustomClass{
     @Override
     public boolean activeSkill(Player player) {
         removeEnergyRequired(player);
-        fillWater(player, true);
+        fillWater(player, true, player.getLocation());
         player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 5, 1, true, true));
+
+        for (int i = 0 ; i < player.getInventory().getSize(); i ++) {
+            ItemStack itemStack = player.getInventory().getItem(i);
+            if (SharkClass.SHARK_WATER_BUCKET.equals(ItemStackU.getStringPersistentData(itemStack, NameSpacedKeys.ITEM_MARK))) {
+                itemStack.setType(Material.WATER_BUCKET);
+                break;
+            }
+        }
+
         return true;
     }
 
@@ -121,14 +136,15 @@ public class SharkClass extends AbstractCustomClass{
     }
 
 
-    public static void fillWater(Player player, boolean isActive){
+    public static void fillWater(Player player, boolean isActive, Location location){
         int length = 3;
         if (isActive){
             length=7;
         }
 
-        Location location = player.getLocation();
         Location blockLocation = location.toBlockLocation();
+        blockLocation.setYaw(0);
+        blockLocation.setPitch(0);
         BukkitScheduler scheduler = Bukkit.getServer().getScheduler();
         UUID uuid = player.getUniqueId();
         int currentTick = Bukkit.getCurrentTick();
@@ -147,7 +163,7 @@ public class SharkClass extends AbstractCustomClass{
                     }
                 }
                 else {
-                    for (int y = 1; y <= -radius; y++) {
+                    for (int y = 1; y <= radius; y++) {
                         detectLocation.add(0, 1, 0);
                         if (detectLocation.getBlock().getType() == Material.AIR) {
                             setWater(player, detectLocation, isActive);
@@ -161,7 +177,7 @@ public class SharkClass extends AbstractCustomClass{
 
 
     public static void setWater(Player player, Location blockLocation, boolean doDamage){
-        blockLocation.getBlock().setType(Material.WATER);
+        blockLocation.getBlock().setType(Material.WATER, false);
         WaterDataTask waterDataTask = new WaterDataTask(blockLocation, player.getUniqueId());
 
         //todo 这里会覆盖，需要识别敌人什么的
@@ -193,7 +209,7 @@ public class SharkClass extends AbstractCustomClass{
         public void run() {
             LibScheduler.unregisterTask(this);
             waterPlayerWaterDataTaskMap.remove(location, sharkUUID);
-            location.getBlock().setType(Material.AIR);
+            location.getBlock().setType(Material.AIR, false);
         }
     }
 
