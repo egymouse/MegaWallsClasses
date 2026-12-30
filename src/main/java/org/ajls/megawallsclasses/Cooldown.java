@@ -359,7 +359,8 @@ public class Cooldown {
             p2c = ChatColor.RED + " 大师酿造";
         }
         else if (staticClassEnum == ClassEnum.SHARK)  {
-
+            a1c = ChatColor.DARK_BLUE + "深海来者";
+            p1c = ChatColor.RED + " 血怒";
         }
         String finalP1c = p1c;
         String finalP2c = p2c;
@@ -476,7 +477,7 @@ public class Cooldown {
                 else if (playerClassEnum == ClassEnum.BLIGHT) {
                     a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.RED, true, false);
                 }
-                else if (staticClassEnum == ClassEnum.ASSASSIN) {
+                else if (playerClassEnum == ClassEnum.ASSASSIN) {
                     a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.GREEN, true, false);
                     p11 = getCooldownTime(player, player_passiveSkill1Cooldown, true, ChatColor.RED, false, false);
                     if (player_passiveSkill2Cooldown.containsKey(uuid)) {
@@ -497,6 +498,10 @@ public class Cooldown {
                         p21 =   " " + defaultColor + damageString + ChatColor.DARK_GRAY + "/" + ChatColor.GREEN + "6";
                     }
 
+                }
+                else if (playerClassEnum == ClassEnum.SHARK) {
+                    a11 = getCooldownTime(player, ClassEnum.SHARK, CooldownType.ACTIVE_1);
+                    p11 = getCooldownAmount(player, SharkClass.bloodRageCount, 4, -1);
                 }
 
                 //todo 用list来存储这些吧，这样也好分辨什么时候需要空格，未设置的c就跳过，相邻两个自动加空格
@@ -565,6 +570,11 @@ public class Cooldown {
         return getCooldownTime(player, cooldown, tick_or_cross, defaultColor, isActive, isDefaultColorForced);
     }
 
+
+    public static String getCooldownTime(Player player, ClassEnum classEnum, CooldownType cooldownType) {
+        HashMap<UUID, Integer> cooldownMap = getCooldownMap(cooldownType);
+        return getCooldownTime(player, cooldownMap);
+    }
     public static String getCooldownTime(Player player, HashMap<UUID, Integer> player_cooldown) {
         return getCooldownTime(player, player_cooldown, true, ChatColor.RED, false);
     }

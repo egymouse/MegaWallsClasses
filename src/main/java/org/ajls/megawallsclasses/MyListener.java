@@ -3428,7 +3428,9 @@ public class MyListener implements Listener {
         Location center = player.getLocation();
         HashMap<Double, Player> distancelist = new HashMap<Double, Player>();
         ArrayList<Player> nearby = new ArrayList<Player>();
-        for (Entity e : player.getNearbyEntities(range, range, range)) {
+        List<Entity> entities = player.getNearbyEntities(range, range, range);
+        entities.add(player);
+        for (Entity e : entities) {
             if (e instanceof Player){
                 Player player1 = (Player) e;
                 if (nearbyJudge.judge(player, player1)) {
