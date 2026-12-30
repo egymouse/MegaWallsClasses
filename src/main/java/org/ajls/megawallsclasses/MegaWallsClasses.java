@@ -381,6 +381,7 @@ public final class MegaWallsClasses extends JavaPlugin {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 UUID playerUUID = player.getUniqueId();
                 ClassEnum classEnumPlayer = ClassEnum.getClassEnumByPlayer(player);
+                classEnumPlayer.customClass.tick(player);
                 {
                     if (ClassEnum.hasClassEnchantment(player, ClassEnum.WITHER_GUARDIAN)) {
                         if (Bukkit.getCurrentTick() % 20 == 0) {

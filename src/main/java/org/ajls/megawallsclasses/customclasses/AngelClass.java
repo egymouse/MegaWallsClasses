@@ -64,7 +64,7 @@ public class AngelClass extends AbstractCustomClass{
     public boolean activeSkill(Player player) {
         EnergyAccumulate.addEnergy(player, -100);
         player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 120, 0, true, true));
-        Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 120);
+        Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), 120);
         player.sendMessage(ChatColor.GOLD + "神圣干预");
         return true;
     }

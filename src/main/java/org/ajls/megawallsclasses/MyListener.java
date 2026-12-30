@@ -7,8 +7,6 @@ import org.ajls.lib.collection.HashManyToOneMap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.utils.*;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
-import org.ajls.megawallsclasses.classsystem.ConfigManager;
-import org.ajls.megawallsclasses.commands.Energetic;
 import org.ajls.megawallsclasses.commands.PlayerUtils;
 import org.ajls.megawallsclasses.container.WardenDarknessTargetTimestamp;
 import org.ajls.megawallsclasses.customclasses.*;
@@ -20,6 +18,7 @@ import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListen
 import org.ajls.megawallsclasses.nmsmodify.SnowGolemShoot;
 import org.ajls.megawallsclasses.nmsmodify.TamedTeleport;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
+import org.ajls.megawallsclasses.provider.NearbyJudge;
 import org.ajls.megawallsclasses.rating.Rating;
 import org.ajls.megawallsclasses.types.DamageType;
 import org.ajls.megawallsclasses.utils.EventU;
@@ -57,6 +56,7 @@ import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 import org.bukkit.util.BlockIterator;
+import org.checkerframework.checker.units.qual.C;
 import org.geysermc.floodgate.api.FloodgateApi;
 import org.jetbrains.annotations.NotNull;
 
@@ -1111,21 +1111,24 @@ public class MyListener implements Listener {
                             else if (damagerClassEnum == ClassEnum.BLIGHT) {
                                 if (BlightClass.dash.contains(damagerUUID)) {
                                     event.setDamage(event.getDamage() * 2);
-                                    Cooldown.player_activeSkillCooldown.put(damagerUUID, 60);
+                                    Cooldown.player_activeSkill1Cooldown.put(damagerUUID, 60);
                                     BlightClass.dash.remove(damagerUUID);
                                     damager.removePotionEffect(PotionEffectType.SPEED);
                                     damager.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
                                 }
                             }
                             else if (damagerClassEnum == ClassEnum.ASSASSIN) {
-                                if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
-                                    int cd = Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                                if (Cooldown.player_activeSkill1Cooldown.containsKey(damagerUUID)) {
+                                    int cd = Cooldown.player_activeSkill1Cooldown.remove(damagerUUID);
                                     addHealth(victim, damager, Math.min((victim.getHealth() - victim.getMaxHealth())*0.125, -1) );
                                     PassiveSkills.refreshEquipmentPacket(damager);
                                     damager.removePotionEffect(PotionEffectType.INVISIBILITY);
                                     EnergyAccumulate.addEnergy(damager, cd/5);
                                 }
 
+                            }
+                            else if (damagerClassEnum == ClassEnum.SHARK) {
+                                event.setDamage(event.getDamage() * SharkClass.getBloodRagePercentage(damager));
                             }
 
 
@@ -1165,7 +1168,7 @@ public class MyListener implements Listener {
                                     }
                                     break;
                                 case 31:
-                                    if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
+                                    if (Cooldown.player_activeSkill1Cooldown.containsKey(damagerUUID)) {
                                         int venom = GhostRiderClass.ghostRiderVenom.get(damagerUUID);
                                         if (venom > 0) {
 //                                        GhostRiderClass.ghostRiderVenom.decrement(damagerUUID);
@@ -1214,7 +1217,7 @@ public class MyListener implements Listener {
                             else if (victimClassEnum == ClassEnum.ASSASSIN) {
                                 if (victim.isSneaking()) {
                                     if (!Cooldown.player_passiveSkill1Cooldown.containsKey(victimUUID)) {
-                                        if (!Cooldown.player_activeSkillCooldown.containsKey(victimUUID)) {
+                                        if (!Cooldown.player_activeSkill1Cooldown.containsKey(victimUUID)) {
                                             Cooldown.player_passiveSkill1Cooldown.put(victimUUID, 10*20);
                                             victim.teleport(damager.getLocation());
                                         }
@@ -1306,14 +1309,17 @@ public class MyListener implements Listener {
                                 addHealth(damager, Math.min(finalDamage*0.11, 1));
                             }
                             else if (damagerClassEnum == ClassEnum.ASSASSIN) {
-                                if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {
-                                    int cd = Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                                if (Cooldown.player_activeSkill1Cooldown.containsKey(damagerUUID)) {
+                                    int cd = Cooldown.player_activeSkill1Cooldown.remove(damagerUUID);
                                     addHealth(victim, damager, Math.min((victim.getHealth() - victim.getMaxHealth())*0.125, -1) );
                                     addHealth(victim, damager, -2);
                                     PassiveSkills.refreshEquipmentPacket(damager);
                                     damager.removePotionEffect(PotionEffectType.INVISIBILITY);
                                     EnergyAccumulate.addEnergy(damager, cd/5);
                                 }
+                            }
+                            else if (damagerClassEnum == ClassEnum.SHARK) {
+                                event.setDamage(event.getDamage() * SharkClass.getBloodRagePercentage(damager));
                             }
 
                             if (getScore(damager, "class") == 9) {
@@ -1382,7 +1388,7 @@ public class MyListener implements Listener {
                             if (victimClassEnum == ClassEnum.ASSASSIN) {
                                 if (victim.isSneaking()) {
                                     if (!Cooldown.player_passiveSkill1Cooldown.containsKey(victimUUID)) {
-                                        if (!Cooldown.player_activeSkillCooldown.containsKey(victimUUID)) {
+                                        if (!Cooldown.player_activeSkill1Cooldown.containsKey(victimUUID)) {
                                             if (victim.getLocation().distanceSquared(damager.getLocation()) < 25*25) {
                                                 Cooldown.player_passiveSkill1Cooldown.put(victimUUID, 10*20);
                                                 victim.teleport(damager.getLocation());
@@ -2104,11 +2110,15 @@ public class MyListener implements Listener {
     disable dread lord break blocks
     */
     public void onProjectileHit(ProjectileHitEvent event) {
+        BukkitScheduler scheduler = getServer().getScheduler();
 //        event.setCancelled(true);
         if (event.getEntity() instanceof Arrow ) {
 //            event.setCancelled(true);
             Arrow arrow = (Arrow) event.getEntity();
-            if (blast_arrows.remove(arrow.getUniqueId())) {
+            if (blast_arrows.contains(arrow.getUniqueId())) {
+                scheduler.runTaskLater(getPlugin(), () -> {
+                    blast_arrows.remove(arrow.getUniqueId());
+                }, 1);
                 blast_arrow(arrow);
             }
             else if (DragonClass.arrowNetherFire.contains(arrow.getUniqueId())) {
@@ -2120,17 +2130,17 @@ public class MyListener implements Listener {
         else if(event.getEntity() instanceof WitherSkull) {
             WitherSkull witherSkull = (WitherSkull) event.getEntity();
             UUID witherSkullUUID = witherSkull.getUniqueId();
-            BukkitScheduler scheduler = getServer().getScheduler();
+
             if (dread_lord_witherSkulls.contains(witherSkullUUID)) {
                 scheduler.scheduleSyncDelayedTask(getPlugin(), () ->{
                     dread_lord_witherSkulls.remove(witherSkullUUID);
                     //event getHitEntity can see whether fly pass or damage
-                }, 2L);
+                }, 1L);
             }
             else if (witherSkulls.contains(witherSkullUUID)) {
                 scheduler.scheduleSyncDelayedTask(getPlugin(), () ->{
                     witherSkulls.remove(witherSkullUUID);
-                }, 2L);
+                }, 1L);
             }
         }
         else if (event.getEntity() instanceof Trident) {
@@ -2295,7 +2305,7 @@ public class MyListener implements Listener {
                 death = false;
             }
             else {
-                if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+                if (!AngelClass.divineInterventionCooldown.containsKey(playerUUID) && Cooldown.player_activeSkill1Cooldown.containsKey(playerUUID)) {
                     player.sendMessage(ChatColor.DARK_RED + "搏命挣扎");
                     player.sendTitle(ChatColor.DARK_RED + "搏命挣扎", "");
                     player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 80, 0, false, false));
@@ -2578,7 +2588,7 @@ public class MyListener implements Listener {
             }
 
             Player joseph = Bukkit.getPlayer(josephUUID);
-            Cooldown.player_activeSkillCooldown.remove(josephUUID);
+            Cooldown.player_activeSkill1Cooldown.remove(josephUUID);
 
             if (joseph != null) {
                 ItemStackU.setLeatherArmorColor(joseph.getInventory().getChestplate(), Color.GRAY);
@@ -3344,14 +3354,19 @@ public class MyListener implements Listener {
 
 
 
-    public static ArrayList<Player> getNearbyPlayers(Player player, double range, int count){
+    public static ArrayList<Player> getNearbyPlayers(Player player, double range, int count) {
+        return getNearbyPlayers(player, range, count, (main, other) -> {
+            return isPlayerPlayableEnemy(main, other);
+        });
+    }
+    public static ArrayList<Player> getNearbyPlayers(Player player, double range, int count, NearbyJudge nearbyJudge){
         Location center = player.getLocation();
         HashMap<Double, Player> distancelist = new HashMap<Double, Player>();
         ArrayList<Player> nearby = new ArrayList<Player>();
         for (Entity e : player.getNearbyEntities(range, range, range)) {
             if (e instanceof Player){
                 Player player1 = (Player) e;
-                if (isPlayerPlayableEnemy(player, player1)) {
+                if (nearbyJudge.judge(player, player1)) {
                     Location loc = e.getLocation();
                     double distance = Math.pow(loc.getX()-center.getX(), 2) + Math.pow(loc.getY()-center.getY(), 2) + Math.pow(loc.getZ()-center.getZ(), 2);
                     if (distance <= Math.pow(range, 2)){

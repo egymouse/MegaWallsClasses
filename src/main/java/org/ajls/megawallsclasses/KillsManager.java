@@ -91,7 +91,7 @@ public class KillsManager {
             PhotographerClass.PhotographInfo photographInfo = PhotographerClass.husk_photo.remove(huskUUID);
             UUID josephUUID = photographInfo.getJosephUUID();
 
-            Cooldown.player_activeSkillCooldown.remove(josephUUID);
+            Cooldown.player_activeSkill1Cooldown.remove(josephUUID);
             PhotographerClass.joseph_husk.remove(josephUUID);
 
             Skeleton skeleton = (Skeleton) Bukkit.getEntity(huskUUID);
@@ -161,6 +161,10 @@ public class KillsManager {
                     MyListener.addHealth(killer, 2);
                     FoodAndSaturation.addSaturation(killer, 3);
                 }
+                case SHARK -> {
+                    FoodAndSaturation.addFoodLevel(killer, 4);
+                    MyListener.addHealth(killer, 3);
+                }
 
             }
             //strength end
@@ -197,22 +201,26 @@ public class KillsManager {
 
 
             damagersSet.remove(killerUUID);  //killer don't count as assist
-            if (damagersSet.size() > 0) {
-                if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
-                    for (UUID uuid : damagersSet) {
-                        addFinalAssist(getPlayer(uuid));
+            for (UUID uuid : damagersSet) {
+                Player assister = getPlayer(uuid);
+
+
+                switch (ClassU.getClassEnum(killer)) {
+                    case SHARK -> {
+                        FoodAndSaturation.addFoodLevel(killer, 2);
+                        MyListener.addHealth(killer, 4);
                     }
+
+                }
+
+                if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
+                    addFinalAssist(assister);
                 }
                 else {
-                    for (UUID uuid : damagersSet) {
-                        addAssist(uuid);
-                    }
+                    addAssist(uuid);
                 }
             }
-//            ArrayList<UUID> nullDamagers = new ArrayList<>();
-//            for (int i = 0 ; i < damagers.size() ; i++) {
-//                nullDamagers.add(null);
-//            }
+
             if (witherDeadTeams.contains(teamName) || MegaWallsClasses.speedMode) {
                 Bukkit.broadcastMessage(getPlayerTeamColor(player)+player.getDisplayName() + ChatColor.DARK_AQUA + " has been killed by " + getPlayerTeamColor(killer) + killer.getDisplayName() + ChatColor.RED + " FINAL KILL!");
             }

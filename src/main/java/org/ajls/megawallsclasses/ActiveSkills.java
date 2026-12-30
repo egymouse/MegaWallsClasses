@@ -31,7 +31,6 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static java.lang.Math.*;
-import static org.ajls.megawallsclasses.BlocksModify.isInBounds;
 import static org.ajls.megawallsclasses.EnergyAccumulate.*;
 import static org.ajls.megawallsclasses.GamemodeUtils.*;
 import static org.ajls.megawallsclasses.ItemStackModify.setUnbreakable;
@@ -532,7 +531,7 @@ public class ActiveSkills {
         UUID playerUUID = player.getUniqueId();
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 60 , 2, true, true));
         player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 60 , 1, true, true));
-        Cooldown.player_activeSkillCooldown.put(playerUUID, 120);
+        Cooldown.player_activeSkill1Cooldown.put(playerUUID, 120);
 //        int activeSkillTimes = HashMapUtils.hashMapIncrease(playerUUID, drownking_activeSkillTimes);
 //        BukkitScheduler scheduler = Bukkit.getScheduler();
 //        scheduler.scheduleSyncDelayedTask(plugin, () -> {
@@ -1108,7 +1107,7 @@ public class ActiveSkills {
 
     public static boolean warden_active_skill(Player player) {
         UUID playerUUID = player.getUniqueId();
-        if (Cooldown.player_activeSkillCooldown.containsKey(player)) {
+        if (Cooldown.player_activeSkill1Cooldown.containsKey(player)) {
             player.sendMessage(ChatColor.RED + "冷却还没好");
             return false;
         }
@@ -1121,7 +1120,7 @@ public class ActiveSkills {
 //                world.spawnParticle(Particle.SONIC_BOOM, hitPlayer.getLocation(), 1);
             }
             addEnergy(player, -100);
-            Cooldown.player_activeSkillCooldown.put(playerUUID, WardenClass.WARDEN_ACTIVE_SKILL_COOLDOWN);
+            Cooldown.player_activeSkill1Cooldown.put(playerUUID, WardenClass.WARDEN_ACTIVE_SKILL_COOLDOWN);
 
             player.sendMessage(ChatColor.RED + "warden主动名字忘记了 " + ChatColor.RED + "HP " + ChatColor.GREEN + "+7");
             world.playSound( player.getLocation(), Sound.ENTITY_WARDEN_SONIC_BOOM, 1, 1);

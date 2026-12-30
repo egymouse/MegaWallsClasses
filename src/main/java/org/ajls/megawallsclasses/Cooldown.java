@@ -4,6 +4,7 @@ import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.ajls.lib.advanced.BukkitTaskMap;
 import org.ajls.lib.advanced.HashMapInteger;
+import org.ajls.lib.collection.NestedMap;
 import org.ajls.lib.collection.TimestampMap;
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.customclasses.*;
@@ -26,10 +27,63 @@ import static org.ajls.megawallsclasses.MyListener.n5ll_invisibility;
 import static org.ajls.megawallsclasses.MyListener.warden_sensorAmount;
 
 public class Cooldown {
+    public static enum CooldownType {
+        ACTIVE_1,
+        PASSIVE_1,
+        PASSIVE_2,
+        GATHERING_1,
+    }
+
+    public static NestedMap<UUID, ClassEnum, Integer> getCooldown(CooldownType cooldownType){
+        switch (cooldownType){
+            case ACTIVE_1 -> {
+                return activeSkill1Cooldown;
+            }
+            case PASSIVE_1 -> {
+                return passiveSkill1Cooldown;
+            }
+            case PASSIVE_2 -> {
+                return passiveSkill2Cooldown;
+            }
+            case GATHERING_1 -> {
+                return gatheringSkill1Cooldown;
+            }
+        }
+        return null;
+    }
+
+    public static HashMap<UUID, Integer> getCooldownMap(CooldownType cooldownType){
+        switch (cooldownType){
+            case ACTIVE_1 -> {
+                return player_activeSkill1Cooldown;
+            }
+            case PASSIVE_1 -> {
+                return player_passiveSkill1Cooldown;
+            }
+            case PASSIVE_2 -> {
+                return player_passiveSkill2Cooldown;
+            }
+            case GATHERING_1 -> {
+                return player_gatheringSkill1Cooldown;
+            }
+        }
+        return null;
+    }
+
+    public static void setCooldown(Player player, ClassEnum classEnum, CooldownType cooldownType, int cooldown) {
+
+    }
+
+    public static NestedMap<UUID, ClassEnum, Integer> activeSkill1Cooldown = new NestedMap<>();
+    public static NestedMap<UUID, ClassEnum, Integer> passiveSkill1Cooldown = new NestedMap<>();
+    public static NestedMap<UUID, ClassEnum, Integer> passiveSkill2Cooldown = new NestedMap<>();
+    public static NestedMap<UUID, ClassEnum, Integer> gatheringSkill1Cooldown = new NestedMap<>();
+
+    public static HashMap<UUID, Integer> player_activeSkill1Cooldown = new HashMap<>();
     public static HashMap<UUID, Integer> player_passiveSkill1Cooldown = new HashMap<>();
     public static HashMap<UUID, Integer> player_passiveSkill2Cooldown = new HashMap<>();
     public static HashMap<UUID, Integer> player_gatheringSkill1Cooldown = new HashMap<>();
-    public static HashMap<UUID, Integer> player_activeSkillCooldown = new HashMap<>();
+
     public static ArrayList<HashMap<UUID, Integer>> playerCooldowns = new ArrayList<>();//Arrays.asList(player_passiveSkill1Cooldown, player_passiveSkill2Cooldown) // {{
 //        add(player_passiveSkill1Cooldown);
 //        add(player_passiveSkill2Cooldown);
@@ -41,7 +95,7 @@ public class Cooldown {
 //    }
 
     public static void registerCooldowns() {
-        Cooldown.playerCooldowns.add(Cooldown.player_activeSkillCooldown);
+        Cooldown.playerCooldowns.add(Cooldown.player_activeSkill1Cooldown);
         Cooldown.playerCooldowns.add(Cooldown.player_passiveSkill1Cooldown);
         Cooldown.playerCooldowns.add(Cooldown.player_passiveSkill2Cooldown);
         Cooldown.playerCooldowns.add(Cooldown.player_gatheringSkill1Cooldown);
@@ -292,6 +346,9 @@ public class Cooldown {
             p1c = ChatColor.GRAY + " 暗影步伐";
             p2c = ChatColor.RED + " 大师酿造";
         }
+        else if (staticClassEnum == ClassEnum.SHARK)  {
+
+        }
         String finalP1c = p1c;
         String finalP2c = p2c;
         String finalA1c = a1c;
@@ -323,7 +380,7 @@ public class Cooldown {
 //                class_cooldowns.add(player_passiveSkill1Cooldown);
                         break;
                     case 10:
-                        a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true);// active skill 1 first word
+                        a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.GREEN, true);// active skill 1 first word
                         break;
                     case 12:
                         p11 = getCooldownAmount(player, PassiveSkills.shaman_heroism, 5);
@@ -342,12 +399,12 @@ public class Cooldown {
                         p21 = getCooldownTime(player, player_passiveSkill2Cooldown);
                         break;
                     case 30:
-                        a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.RED, true);
+                        a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.RED, true);
                         p21 = getCooldownTime(player, player_passiveSkill2Cooldown) + ChatColor.DARK_GRAY+"/"+ChatColor.AQUA+ warden_sensorAmount.get(player.getUniqueId());
                         break;
                     case 31:
                         p11 = getCooldownTime(player, player_passiveSkill1Cooldown);
-                        a11 = getCooldownTime(player, player_activeSkillCooldown, false, ChatColor.GREEN, false) + ChatColor.DARK_GRAY+"/"+ChatColor.AQUA+ GhostRiderClass.ghostRiderVenom.get(player.getUniqueId());
+                        a11 = getCooldownTime(player, player_activeSkill1Cooldown, false, ChatColor.GREEN, false) + ChatColor.DARK_GRAY+"/"+ChatColor.AQUA+ GhostRiderClass.ghostRiderVenom.get(player.getUniqueId());
 //                        a12 = getCooldownAmount(player, GhostRiderClass.ghostRiderVenom, GhostRiderClass.GHOST_RIDER_VENOM_MAX, -1);
                         break;
                     case 216:
@@ -371,7 +428,7 @@ public class Cooldown {
                         else {
 
 
-                            if (Cooldown.player_activeSkillCooldown.containsKey(uuid)) {
+                            if (Cooldown.player_activeSkill1Cooldown.containsKey(uuid)) {
                                 //开启大招不显示干预冷却，通过颜色区分
                                 if (AngelClass.divineInterventionCooldown.containsKey(uuid)) {
                                     defaultColor = ChatColor.GOLD;
@@ -379,7 +436,7 @@ public class Cooldown {
                                 else {
                                     defaultColor = ChatColor.GREEN;
                                 }
-                                a11 = getCooldownTime(player, player_activeSkillCooldown, true, defaultColor, false, false);
+                                a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, defaultColor, false, false);
                             }
                             else {
                                 a11 = getCooldownTime(player, AngelClass.divineInterventionCooldown, true, ChatColor.RED, true, false);
@@ -402,13 +459,13 @@ public class Cooldown {
                 }
 
                 if (playerClassEnum == ClassEnum.PHOTOGRAPHER) {
-                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true, false);
+                    a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.GREEN, true, false);
                 }
                 else if (playerClassEnum == ClassEnum.BLIGHT) {
-                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.RED, true, false);
+                    a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.RED, true, false);
                 }
                 else if (staticClassEnum == ClassEnum.ASSASSIN) {
-                    a11 = getCooldownTime(player, player_activeSkillCooldown, true, ChatColor.GREEN, true, false);
+                    a11 = getCooldownTime(player, player_activeSkill1Cooldown, true, ChatColor.GREEN, true, false);
                     p11 = getCooldownTime(player, player_passiveSkill1Cooldown, true, ChatColor.RED, false, false);
                     if (player_passiveSkill2Cooldown.containsKey(uuid)) {
                         p21 = getCooldownTime(player, player_passiveSkill2Cooldown, true, ChatColor.RED, false, false);

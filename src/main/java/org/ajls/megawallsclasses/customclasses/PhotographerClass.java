@@ -105,11 +105,11 @@ public class PhotographerClass extends AbstractCustomClass{
             joseph_husk.put(player.getUniqueId(), husk.getUniqueId());
             husk_enemy.put(husk.getUniqueId(), enemy.getUniqueId());
 
-            if (!Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId())) {
-                Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 200);
+            if (!Cooldown.player_activeSkill1Cooldown.containsKey(player.getUniqueId())) {
+                Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), 200);
             }
             else {
-                Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), Cooldown.player_activeSkillCooldown.get(player.getUniqueId()) + 200);
+                Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), Cooldown.player_activeSkill1Cooldown.get(player.getUniqueId()) + 200);
             }
 
 

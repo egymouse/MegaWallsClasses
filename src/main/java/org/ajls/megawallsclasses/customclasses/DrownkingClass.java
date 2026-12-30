@@ -49,12 +49,12 @@ public class DrownkingClass extends AbstractCustomClass {
         UUID playerUUID = player.getUniqueId();
 
         // 原代码：冷却 & 能量判断
-        if (Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
-            Cooldown.player_activeSkillCooldown.remove(playerUUID);
+        if (Cooldown.player_activeSkill1Cooldown.containsKey(playerUUID)) {
+            Cooldown.player_activeSkill1Cooldown.remove(playerUUID);
             ActiveSkills.activeTridents.add(tridentUUID);
         } else if (EnergyAccumulate.canActivateSkill(player)) {
             MyListener.activeSkill(player); // 调用你的主动技能，等价于你先开了主动再扔的三叉戟
-            Cooldown.player_activeSkillCooldown.remove(playerUUID);
+            Cooldown.player_activeSkill1Cooldown.remove(playerUUID);
             ActiveSkills.activeTridents.add(tridentUUID);
         }
 

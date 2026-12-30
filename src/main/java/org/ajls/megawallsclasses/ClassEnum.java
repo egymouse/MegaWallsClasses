@@ -42,8 +42,9 @@ public enum ClassEnum {
 //    NAC, //not a class
 
 
-    WITHER_KNIGHT(216, new WitherKnightClass()),
+    SHARK(209, new SharkClass()),
 
+    WITHER_KNIGHT(216, new WitherKnightClass()),
     CAVE_SPIDER(217, new CaveSpiderClass()),
 
 

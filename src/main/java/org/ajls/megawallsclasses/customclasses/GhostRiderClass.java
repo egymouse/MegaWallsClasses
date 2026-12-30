@@ -84,7 +84,7 @@ public class GhostRiderClass extends AbstractCustomClass{
         if (ghostRiderHorse_player.containsValue(playerUUID)) return false;
         AbstractHorse abstractHorse;
         World world = player.getWorld();
-        if (Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+        if (Cooldown.player_activeSkill1Cooldown.containsKey(playerUUID)) {
             ghostRider_activeSkillTaskMap.remove(playerUUID);
             fusion(player);
             abstractHorse = getHorse(player, true);
@@ -116,7 +116,7 @@ public class GhostRiderClass extends AbstractCustomClass{
 
     @Override
     public boolean activeSkill(Player player) {
-        Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), GHOST_RIDER_ACTIVE_SKILL_TIME);
+        Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), GHOST_RIDER_ACTIVE_SKILL_TIME);
 
         UUID playerUUID = player.getUniqueId();
         boolean isFusion = ghostRiderHorse_player.containsValue(player.getUniqueId());
@@ -254,7 +254,7 @@ public class GhostRiderClass extends AbstractCustomClass{
 
         if (player == null) return;
         player.removePotionEffect(PotionEffectType.REGENERATION);
-        if (!Cooldown.player_activeSkillCooldown.containsKey(playerUUID)) {
+        if (!Cooldown.player_activeSkill1Cooldown.containsKey(playerUUID)) {
             player.getInventory().setHelmet(ClassItemFactory.ghostRiderPumpkin());
         }
         else {
@@ -268,7 +268,7 @@ public class GhostRiderClass extends AbstractCustomClass{
         player.sendMessage(ChatColor.DARK_PURPLE + " bruhbruh" + ChatColor.RED + "生命回复I 5s " +  ChatColor.GOLD + "伤害吸收I 5s");
         UUID playerUUID = player.getUniqueId();
 
-        Cooldown.player_activeSkillCooldown.put(playerUUID, Cooldown.player_activeSkillCooldown.getOrDefault((playerUUID), 0) + GHOST_RIDER_FUSION_EXTRA_TIME);
+        Cooldown.player_activeSkill1Cooldown.put(playerUUID, Cooldown.player_activeSkill1Cooldown.getOrDefault((playerUUID), 0) + GHOST_RIDER_FUSION_EXTRA_TIME);
         player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 12*5, 2));
 //        player.getActivePotionEffects()
         player.getWorld().strikeLightningEffect(player.getLocation());
@@ -308,7 +308,7 @@ public class GhostRiderClass extends AbstractCustomClass{
                         if (block.isPassable()) continue;  //todo 调成更精细的判断 包括洪水填充，snowman，末影人tp穿墙，龙下界岩石
 
                         //  //todo 这里fusion可以根据set的马是什么类型来判断
-                        boolean isFusion = ghostRiderHorse_player.containsValue(player.getUniqueId()) && Cooldown.player_activeSkillCooldown.containsKey(player.getUniqueId());
+                        boolean isFusion = ghostRiderHorse_player.containsValue(player.getUniqueId()) && Cooldown.player_activeSkill1Cooldown.containsKey(player.getUniqueId());
                         Material blockMaterial = Material.NETHERITE_BLOCK;
                         GhostRiderSkillType ghostRiderSkillType = GhostRiderSkillType.NETHERRACK;
                         if (isFusion) {

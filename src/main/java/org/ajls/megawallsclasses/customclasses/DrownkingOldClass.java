@@ -2,16 +2,11 @@ package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.utils.ItemStackU;
 import org.ajls.megawallsclasses.*;
-import org.ajls.megawallsclasses.inventory.key.ItemKindE;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.*;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
-import org.bukkit.event.entity.TridentLoyaltyReturnEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
@@ -121,7 +116,7 @@ public class DrownkingOldClass extends AbstractCustomClass{
             //把下面的改成上面注释的这样
 
 
-            if (Cooldown.player_activeSkillCooldown.containsKey(damagerUUID)) {  //老职业特有的砸到才判断6s过没，而且6s内无论叉多少，叉到人才消失效果
+            if (Cooldown.player_activeSkill1Cooldown.containsKey(damagerUUID)) {  //老职业特有的砸到才判断6s过没，而且6s内无论叉多少，叉到人才消失效果
 //                        activeSkill(damager);
                 double playerHealth = player.getHealth();
                 playerHealth = playerHealth - event.getFinalDamage();  // use EventU to get final health
@@ -130,7 +125,7 @@ public class DrownkingOldClass extends AbstractCustomClass{
                 world.strikeLightningEffect(player.getLocation());
 //                        HashMapUtils.hashMapIncrease(damagerUUID, drownking_activeSkillTimes); // prevent reset when skill is already used // don't need to because the next time active skill will add times thus remove function won't work
 //                drownking_activeSkillTimes.remove(damagerUUID);
-                Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                Cooldown.player_activeSkill1Cooldown.remove(damagerUUID);
                 addEnergy(damager, 30);
                 broadcastMessage(player.getName() + " was impaled by " + damager.getName() + " damage: " + (player.getMaxHealth() - playerHealth) * -0.38);
             }
@@ -144,7 +139,7 @@ public class DrownkingOldClass extends AbstractCustomClass{
                 world.strikeLightningEffect(player.getLocation());
 //                        HashMapUtils.hashMapIncrease(damagerUUID, drownking_activeSkillTimes); // prevent reset when skill is already used // don't need to because the next time active skill will add times thus remove function won't work
 //                drownking_activeSkillTimes.remove(damagerUUID);
-                Cooldown.player_activeSkillCooldown.remove(damagerUUID);
+                Cooldown.player_activeSkill1Cooldown.remove(damagerUUID);
                 addEnergy(damager, 30);
                 broadcastMessage(player.getName() + " was impaled by " + damager.getName() + " damage: " + (player.getMaxHealth() - playerHealth) * -0.38);
             }

@@ -80,7 +80,7 @@ public class AssassinClass extends AbstractCustomClass{
     public boolean activeSkill(Player player) {
         EnergyAccumulate.addEnergy(player, -100);
         UUID uuid = player.getUniqueId();
-        Cooldown.player_activeSkillCooldown.put(uuid, 12*20);
+        Cooldown.player_activeSkill1Cooldown.put(uuid, 12*20);
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 12*20, 0, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 12*20, 0, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 12*20, 0, false, false));

@@ -73,7 +73,7 @@ public class BlightClass extends AbstractCustomClass{
         if (dash.remove(player.getUniqueId()) != null) {
             player.removePotionEffect(PotionEffectType.SPEED);
             player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 50, 0, true, true));
-            Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 50);
+            Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), 50);
             return false;
         }
         return true;
@@ -81,7 +81,7 @@ public class BlightClass extends AbstractCustomClass{
 
     @Override
     public boolean activeSkill(Player player) {
-        if (Cooldown.player_activeSkillCooldown.containsKey(player)) { return false; }
+        if (Cooldown.player_activeSkill1Cooldown.containsKey(player)) { return false; }
 
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 114514, 4, true, true));
         BukkitTask bukkitTask = Bukkit.getScheduler().runTaskTimer(MegaWallsClasses.getPlugin(), () -> {
@@ -93,7 +93,7 @@ public class BlightClass extends AbstractCustomClass{
                 dash.remove(player.getUniqueId());
                 player.removePotionEffect(PotionEffectType.SPEED);
                 player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 50, 0, true, true));
-                Cooldown.player_activeSkillCooldown.put(player.getUniqueId(), 50);
+                Cooldown.player_activeSkill1Cooldown.put(player.getUniqueId(), 50);
             }
         }, 0, 1);  //3
         dash.put(player.getUniqueId(), bukkitTask);
