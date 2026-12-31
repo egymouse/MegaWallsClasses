@@ -262,7 +262,7 @@ public class WitherKnightClass extends AbstractCustomClass{
 
         WitherTouchMergedLibTask priorTask = witherTouchVictim_wkt_task.get(victimUUID, damagerUUID);
         if (priorTask != null) {
-            priorTask.setInt(getWitherTouchTimestamp());
+            LibScheduler.updateTask(priorTask, getWitherTouchTimestamp());
         }
         else {
             WitherTouchMergedLibTask witherTouchMergedLibTask = new WitherTouchMergedLibTask(victimUUID, damagerUUID, getWitherTouchTimestamp());

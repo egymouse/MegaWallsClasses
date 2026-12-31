@@ -4,7 +4,10 @@ import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import org.ajls.lib.advanced.HashMapInteger;
 import org.ajls.lib.collection.HandleStore;
 import org.ajls.lib.collection.HashManyToOneMap;
+import org.ajls.lib.queue.MergedLibTaskHeap;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
+import org.ajls.lib.scheduler.LibScheduler;
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.*;
 import org.ajls.megawallsclasses.classsystem.ClassConfigKeys;
 import org.ajls.megawallsclasses.commands.PlayerUtils;
@@ -1883,17 +1886,20 @@ public class MyListener implements Listener {
             else if (playerClassEnum == ClassEnum.ASSASSIN) {
                 if (realFinalDamage != 0) {
                     if (!Cooldown.player_passiveSkill2Cooldown.containsKey(playerUUID)) {
-                        HandleStore<AssassinClass.AssassinMergedLibTask> handleStore;
-                        if (!AssassinClass.master_brewing.containsKey(playerUUID)) {
-                            handleStore = new HandleStore<>(8);
-                            AssassinClass.master_brewing.put(playerUUID, handleStore);
+                        AssassinClass.AssassinMergedLibTask assassinMergedLibTask = new AssassinClass.AssassinMergedLibTask(playerUUID, realFinalDamage);
+
+                        MergedLibTaskHeap<MergedLibTask> heap;
+                        if (AssassinClass.player_damageHeap.containsKey(player.getUniqueId())) {
+                            heap = new MergedLibTaskHeap<>();
+                            AssassinClass.player_damageHeap.put(player.getUniqueId(), heap);
+                            LibScheduler.registerTask(heap);
                         }
                         else {
-                            handleStore = AssassinClass.master_brewing.get(playerUUID);
+                            heap = AssassinClass.player_damageHeap.get(player.getUniqueId());
+
                         }
-                        AssassinClass.AssassinMergedLibTask assassinMergedLibTask = new AssassinClass.AssassinMergedLibTask(playerUUID, realFinalDamage);
-                        int handle = handleStore.add(assassinMergedLibTask);
-                        assassinMergedLibTask.setHandle(handle);
+                        heap.insert(assassinMergedLibTask);
+
                     }
                 }
             }

@@ -180,7 +180,8 @@ public class SharkClass extends AbstractCustomClass{
         blockLocation.getBlock().setType(Material.WATER, false);
 
         if (waterPlayerWaterDataTaskMap.containsKey(blockLocation, player.getUniqueId())) {
-            waterPlayerWaterDataTaskMap.get(blockLocation, player.getUniqueId()).setInt(Bukkit.getCurrentTick() + 100);
+            WaterDataTask waterDataTask = waterPlayerWaterDataTaskMap.get(blockLocation, player.getUniqueId());
+            LibScheduler.updateTask(waterDataTask, Bukkit.getCurrentTick() + 100);
         }
         else {
             WaterDataTask waterDataTask = new WaterDataTask(blockLocation, player.getUniqueId());

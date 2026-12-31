@@ -1,6 +1,7 @@
 package org.ajls.megawallsclasses.customclasses;
 
 import org.ajls.lib.collection.HandleStore;
+import org.ajls.lib.queue.MergedLibTaskHeap;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.ajls.lib.utils.ItemStackU;
@@ -25,6 +26,7 @@ public class AssassinClass extends AbstractCustomClass{
 
 
     public static HashMap<UUID, HandleStore<AssassinMergedLibTask>> master_brewing = new HashMap<>();
+    public static HashMap<UUID, MergedLibTaskHeap<MergedLibTask>> player_damageHeap = new HashMap<>();
     public static HashMap<UUID, Double> master_brewing_damage = new HashMap<>();
 
     @Override
@@ -95,25 +97,15 @@ public class AssassinClass extends AbstractCustomClass{
     public static class AssassinMergedLibTask extends MergedLibTask {
         public UUID assassinUUID;
 
-        public int getHandle() {
-            return handle;
-        }
-
-        public void setHandle(int handle) {
-            this.handle = handle;
-        }
 
         public void setDamage(double damage) {
             this.damage = damage;
         }
 
-        public int handle;
-
         public AssassinMergedLibTask(UUID assassinUUID, double damage) {
             this.damage = damage;
             this.assassinUUID = assassinUUID;
             setInt(Bukkit.getCurrentTick() + 20);
-            LibScheduler.registerTask(this);
             double totalDamage = master_brewing_damage.getOrDefault(assassinUUID, 0d) + damage;
             master_brewing_damage.put(assassinUUID, totalDamage);
 
@@ -136,9 +128,17 @@ public class AssassinClass extends AbstractCustomClass{
 
         @Override
         public void run() {
-            LibScheduler.unregisterTask(this);
-            HandleStore<AssassinMergedLibTask> handleStore = master_brewing.get(assassinUUID);
-            handleStore.remove(handle);
+
+            player_damageHeap.get(assassinUUID).remove(this.getIndex());
+            if (player_damageHeap.get(assassinUUID).isEmpty()) {
+                player_damageHeap.remove(assassinUUID).cancel();
+            }
+
+            //todo 这里嵌套heap是想可以直接遍历堆来获取总伤害，但是貌似动态更新master_brewing_damage更好(虽然会丢精度)
+
+
+
+
             //todo java.lang.NullPointerException: Cannot invoke "java.lang.Double.doubleValue()" because the return value of "java.util.HashMap.get(Object)" is null
             //	at MegaWallsClasses.jar//org.ajls.megawallsclasses.customclasses.AssassinClass$AssassinMergedLibTask.run(AssassinClass.java:142) ~[?:?]
             //	at lib.jar//org.ajls.lib.scheduler.LibScheduler.tick(LibScheduler.java:85) ~[?:?]
