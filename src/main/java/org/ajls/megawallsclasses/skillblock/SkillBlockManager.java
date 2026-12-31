@@ -112,7 +112,7 @@ public class SkillBlockManager {
             while (appearData != null) {
                 if (currentTick >= appearData.getTimestamp()) {
                     blockState = appearData.getOriginalBlockState();
-                    appearData.cancelWithoutUpdate();  //其实在activeData那里也过期了，没必要那么紧急
+//                    appearData.cancelWithoutUpdate();  //其实在activeData那里也过期了，没必要那么紧急
                     appearData = appearData.getPreviousAppearData();;
                 }
                 else {
@@ -352,6 +352,7 @@ public class SkillBlockManager {
             SkillBlockType skillBlockType = activeEntry.getActiveData().getSkillBlockType();
             activeTriMap.remove(location, uuid, skillBlockType).priorityQueue.remove(activeEntry.getIndex());
             removeAppearPlayerBasedMap(uuid, skillBlockType, getPriority(), this);
+            Bukkit.broadcastMessage(getLocation() + " " + getUUID() + " " + getSkillBlockType() + "在显示被取消");
             return originalBlockState;
         }
 
@@ -384,8 +385,9 @@ public class SkillBlockManager {
             int currentTick = Bukkit.getCurrentTick();
             while (!priorityQueue.isEmpty()) {
                 ActiveEntry activeEntry = priorityQueue.get(0);
-                if (activeEntry.getInt() <= currentTick) {
+                if (activeEntry.getTimestamp() <= currentTick) {
                     priorityQueue.pop();
+                    Bukkit.broadcastMessage(getLocation() + " " + getUuid() + " " + getSkillBlockType() + "在主动被取消");
                 }
                 else {
                     activeEntry.getSkillBlockActiveApplier().apply(player);
@@ -399,8 +401,8 @@ public class SkillBlockManager {
         public ActiveEntry add(int priority, int timestamp, SkillBlockActiveApplier skillBlockActiveApplier) {
             ActiveEntry activeEntry = new ActiveEntry();
             activeEntry.setPriority(priority);
-            activeEntry.setInt(timestamp);
             activeEntry.setSkillBlockActiveApplier(skillBlockActiveApplier);
+            activeEntry.setTimestamp(timestamp);
             activeEntry.setActiveData(this);
             priorityQueue.insert(activeEntry);
             return activeEntry;
@@ -475,6 +477,14 @@ public class SkillBlockManager {
             @Override
             public void setInt(int intValue) {
                 this.priority = intValue;
+            }
+
+            int timestamp = -1;
+            public int getTimestamp() {
+                return timestamp;
+            }
+            public void setTimestamp(int timestamp) {
+                this.timestamp = timestamp;
             }
         }
 
