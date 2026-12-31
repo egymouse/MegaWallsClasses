@@ -7,6 +7,8 @@ import org.ajls.megawallsclasses.NameSpacedKeys;
 import org.ajls.megawallsclasses.PassiveSkills;
 import org.ajls.megawallsclasses.custommusic.ClaudeMusic;
 import org.ajls.megawallsclasses.custommusic.MidiMusicPlayer;
+import org.ajls.megawallsclasses.skillblock.SkillBlockManager;
+import org.ajls.megawallsclasses.skillblock.SkillBlockType;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.command.Command;
@@ -37,15 +39,28 @@ import static org.ajls.megawallsclasses.MegaWallsClasses.plugin;
 
 public class Test implements CommandExecutor {
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (sender instanceof Player) {
-            Player player = (Player) sender;
-            Warden warden = player.getLocation().getWorld().spawn(player.getLocation(), Warden.class);
-            warden.addPassenger(player);
+    public boolean onCommand(CommandSender CommandSender, Command command, String label, String[] args) {
+        if (CommandSender instanceof Player) {
+            Player player = (Player) CommandSender;
+
+            SkillBlockManager.register(player.getLocation(),
+                    player.getLocation(),
+                    (other) -> other.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20, 0)),
+                    (block -> block.setType(Material.WATER)),
+                    100,
+                    player,
+                    SkillBlockType.TEST,
+                    0
+            );
 
         }
 
         return true;
+    }
+
+    private void spawnWarden(Player player) {
+        Warden warden = player.getLocation().getWorld().spawn(player.getLocation(), Warden.class);
+        warden.addPassenger(player);
     }
 
     private TextDisplay spawnPixel(Color color, Location location, double pixelSize) {  //todo 用textdisplay制作血液效果

@@ -16,6 +16,7 @@ import org.ajls.megawallsclasses.listeners.spawnprotection.SpawnProtectionListen
 import org.ajls.megawallsclasses.packetlisteners.PacketListener;
 import org.ajls.megawallsclasses.packetlisteners.PacketListenerNew;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
+import org.ajls.megawallsclasses.skillblock.SkillBlockManager;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
@@ -479,6 +480,9 @@ public final class MegaWallsClasses extends JavaPlugin {
                         player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, true));
                     }
                 }
+
+                SkillBlockManager.tick();
+                SkillBlockManager.apply(player);
 
 
                 if (classEnumPlayer == ClassEnum.SKELETON_LORD) {

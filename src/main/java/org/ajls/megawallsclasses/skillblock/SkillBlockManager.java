@@ -53,7 +53,9 @@ public class SkillBlockManager {
         appearData2.setTimestamp(currentTimestamp);
         appearData2.setPriority(priority);
         appearData2.setPreviousAppearData(previousAppearData);
-        previousAppearData.setNextAppearData(appearData2);
+        if (previousAppearData != null) {
+            previousAppearData.setNextAppearData(appearData2);
+        }
         if (!appearData2.swap()) {
             previousAppearData = appearData2;
             skillBlockAppearanceApplier.apply(appearLocation.getBlock());
@@ -66,7 +68,9 @@ public class SkillBlockManager {
     }
 
     public static void tick() {
-        previousAppearData.tick();
+        if (previousAppearData != null) {
+            previousAppearData.tick();
+        }
     }
 
 
@@ -192,9 +196,11 @@ public class SkillBlockManager {
         Location location = player.getLocation();
         Location blockLocation = toBlockLocation(location);
         Map<UUID, Map<SkillBlockType, ActiveData>> map = activeTriMap.get(location);
-        for (Map<SkillBlockType, ActiveData> inner : map.values()) {
-            for (ActiveData activeData : inner.values()) {
-                activeData.apply(player);
+        if (map != null) {
+            for (Map<SkillBlockType, ActiveData> inner : map.values()) {
+                for (ActiveData activeData : inner.values()) {
+                    activeData.apply(player);
+                }
             }
         }
     }
