@@ -25,7 +25,6 @@ import java.util.UUID;
 public class AssassinClass extends AbstractCustomClass{
 
 
-    public static HashMap<UUID, HandleStore<AssassinMergedLibTask>> master_brewing = new HashMap<>();
     public static HashMap<UUID, MergedLibTaskHeap<MergedLibTask>> player_damageHeap = new HashMap<>();
     public static HashMap<UUID, Double> master_brewing_damage = new HashMap<>();
 
