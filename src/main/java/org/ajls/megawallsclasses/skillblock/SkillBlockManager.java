@@ -18,9 +18,6 @@ import java.util.UUID;
 
 public class SkillBlockManager {
     //location, uuid, type, 获取全局heap中的扎啤data
-    public static HashMap<Location, AppearData> appearDataMap = new HashMap<>();
-    public static HashMap<Location, ActiveData> activeDataMap = new HashMap<>();
-
     public static TripleHashMap<Location, UUID, SkillBlockType, ActiveData> activeTriMap = new TripleHashMap<>();
 
     public static AppearData previousAppearData;
@@ -34,29 +31,7 @@ public class SkillBlockManager {
                                 SkillBlockType skillBlockType,
                                 int priority) {
 
-        /*
-        Block appearBlock = activeLocation.getBlock();
-        AppearData appearData;
-        if (!appearDataMap.containsKey(appearLocation)) {
-            BlockState blockState = appearBlock.getState();
-            appearData = new AppearData();
-            appearData.setOriginalBlockState(blockState);
-            appearDataMap.put(appearLocation, appearData);
-        }
-        else {
-            appearData = appearDataMap.get(appearLocation);
-        }
-
-
-        boolean success = appearData.add(appearBlock, skillBlockApplier, player, skillBlockType, priority);
-//        if (success) {
-//            skillBlockApplier.applyBlock(appearBlock);
-//        }
-
-         */
-
-
-
+        Block appearBlock = appearLocation.getBlock();
 
         int currentTimestamp = Bukkit.getCurrentTick() + offset;
 
@@ -66,25 +41,10 @@ public class SkillBlockManager {
             activeData = new ActiveData();
             activeData.setLocation(activeLocation);
             activeData.setUuid(player.getUniqueId());
-            activeData.setSkillBlockType(skillBlockType);
             activeTriMap.put(activeLocation, player.getUniqueId(), skillBlockType, activeData);
         }
-        else {
-//            int activePriority = activeData.getPriority();
-//            int activeTimestamp = activeData.getInt();
-//
-//            if (activeData.getPriority() < priority) {
-//
-//            }
-//            else if (activeData.getPriority() == priority) {
-//                if (currentTimestamp > activeTimestamp) {
-//                    activeData.setInt(currentTimestamp);
-//                }
-//            }
-//            else {
-//
-//            }
-        }
+
+
         activeData.add(priority, currentTimestamp, skillBlockActiveApplier);
 
 
@@ -111,6 +71,61 @@ public class SkillBlockManager {
 
 
     public static class AppearData {
+
+        SkillBlockType skillBlockType;
+        public SkillBlockType getSkillBlockType() {
+            return skillBlockType;
+        }
+        public void setSkillBlockType(SkillBlockType skillBlockType) {
+            this.skillBlockType = skillBlockType;
+        }
+
+
+        int priority;
+        public int getPriority() {
+            return priority;
+        }
+
+        public void setPriority(int priority) {
+            this.priority = priority;
+        }
+
+        AppearData previousAppearData;
+        AppearData nextAppearData;
+        public AppearData getPreviousAppearData() {
+            return previousAppearData;
+        }
+        public void setPreviousAppearData(AppearData previousAppearData) {
+            this.previousAppearData = previousAppearData;
+        }
+        public AppearData getNextAppearData() {
+            return nextAppearData;
+        }
+        public void setNextAppearData(AppearData nextAppearData) {
+            this.nextAppearData = nextAppearData;
+        }
+
+
+        BlockState originalBlockState;
+        public BlockState getOriginalBlockState() {
+            return originalBlockState;
+        }
+        public void setOriginalBlockState(BlockState originalBlockState) {
+            this.originalBlockState = originalBlockState;
+        }
+
+        int timestamp;
+        //todo 可以优化掉，只要activeData不要懒删除，方块被破坏也要调用appearData去除
+        //todo 直接让appear来主导最好了，appear锁定active然后直接再见
+        public int getTimestamp() {
+            return timestamp;
+        }
+        public void setTimestamp(int timestamp) {
+            this.timestamp = timestamp;
+        }
+
+
+
 
         public void tick() {
             int currentTick = Bukkit.getCurrentTick();
@@ -162,84 +177,8 @@ public class SkillBlockManager {
 
             return true;
         }
-        public SkillBlockType getSkillBlockType() {
-            return skillBlockType;
-        }
-
-        public void setSkillBlockType(SkillBlockType skillBlockType) {
-            this.skillBlockType = skillBlockType;
-        }
-
-        SkillBlockType skillBlockType;
-        public int getPriority() {
-            return priority;
-        }
-
-        public void setPriority(int priority) {
-            this.priority = priority;
-        }
-
-        int priority;
-        AppearData previousAppearData;
-
-        public AppearData getNextAppearData() {
-            return nextAppearData;
-        }
-
-        public void setNextAppearData(AppearData nextAppearData) {
-            this.nextAppearData = nextAppearData;
-        }
-
-        public AppearData getPreviousAppearData() {
-            return previousAppearData;
-        }
-
-        public void setPreviousAppearData(AppearData previousAppearData) {
-            this.previousAppearData = previousAppearData;
-        }
-
-        AppearData nextAppearData;
-        BlockState originalBlockState;
-
-        public int getTimestamp() {
-            return timestamp;
-        }
-
-        public void setTimestamp(int timestamp) {
-            this.timestamp = timestamp;
-        }
-
-        int timestamp;
-        NestedMap<UUID, SkillBlockType, Integer> playerTypePriorityMap = new NestedMap<>();
-
-        public boolean add(Block block, SkillBlockApplier skillBlockApplier, Player player, SkillBlockType skillBlockType, int priority) {
-            UUID playerUUID = player.getUniqueId();
-            Integer oldPriority = playerTypePriorityMap.get(playerUUID, skillBlockType);
-            if (oldPriority == null || oldPriority < priority) {
-                playerTypePriorityMap.put(playerUUID, skillBlockType, priority);
-                skillBlockApplier.applyBlock(block);
-                BlockState newState = block.getState();
-                return true;
-            }
-            return false;
-
-        }
 
 
-
-
-        public BlockState getOriginalBlockState() {
-            return originalBlockState;
-        }
-
-        public void setOriginalBlockState(BlockState originalBlockState) {
-            this.originalBlockState = originalBlockState;
-        }
-
-
-        public AppearData() {
-
-        }
     }
 
     public static Location toBlockLocation(Location location) {
@@ -344,16 +283,8 @@ public class SkillBlockManager {
             this.location = location;
         }
 
-        public SkillBlockType getSkillBlockType() {
-            return skillBlockType;
-        }
-
-        public void setSkillBlockType(SkillBlockType skillBlockType) {
-            this.skillBlockType = skillBlockType;
-        }
 
         UUID uuid;
-        SkillBlockType skillBlockType;
 
     }
 
