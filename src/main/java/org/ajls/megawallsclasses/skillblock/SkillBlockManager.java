@@ -1,9 +1,6 @@
 package org.ajls.megawallsclasses.skillblock;
 
-import com.mojang.datafixers.kinds.App;
-import org.ajls.lib.collection.NestedMap;
 import org.ajls.lib.collection.TripleHashMap;
-import org.ajls.lib.queue.IndexedBinaryHeap;
 import org.ajls.lib.queue.IndexedIntBinaryHeap;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.MergedLibNotifyTask;
@@ -45,21 +42,22 @@ public class SkillBlockManager {
             activeData = new ActiveData();
             activeData.setLocation(activeLocation);
             activeData.setUuid(player.getUniqueId());
+            activeData.setSkillBlockType(skillBlockType);
             activeTriMap.put(activeLocation, player.getUniqueId(), skillBlockType, activeData);
         }
 
 
-        activeData.add(priority, currentTimestamp, skillBlockActiveApplier);
+        ActiveData.ActiveEntry activeEntry = activeData.add(priority, currentTimestamp, skillBlockActiveApplier);
 
 
         AppearDataBig appearDataBig = appearMap.get(appearLocation);
         if (appearDataBig == null) {
             appearDataBig = new AppearDataBig();
-            appearDataBig.setLocation(activeLocation);
+            appearDataBig.setLocation(appearLocation);
             appearMap.put(appearLocation, appearDataBig);
             LibScheduler.registerTask(appearDataBig);
         }
-        appearDataBig.add(appearBlock, currentTimestamp, priority, skillBlockAppearanceApplier);
+        appearDataBig.add(appearBlock, currentTimestamp, priority, skillBlockAppearanceApplier, activeEntry);
 
 
 
@@ -71,6 +69,9 @@ public class SkillBlockManager {
 
     public static class AppearDataBig extends MergedLibNotifyTask{
 
+//        public static void recoverBlockState(BlockState blockState) {
+//
+//        }
         AppearDataBig() {
 
         }
@@ -78,7 +79,7 @@ public class SkillBlockManager {
         public void run() {
             int currentTick = Bukkit.getCurrentTick();
             BlockState blockState = null;
-            AppearData appearData = previousAppearData;
+            AppearData appearData = lastAppearData;
             while (appearData != null) {
                 if (currentTick >= appearData.getTimestamp()) {
                     blockState = appearData.getOriginalBlockState();
@@ -90,7 +91,7 @@ public class SkillBlockManager {
             }
             if (blockState != null) {
                 blockState.update(true, false);
-                previousAppearData = appearData;
+                lastAppearData = appearData;
 
                 if (appearData != null) {
                     appearData.setNextAppearData(null);
@@ -104,8 +105,8 @@ public class SkillBlockManager {
 
         @Override
         public int getInt() {
-            if (previousAppearData != null) {
-                return previousAppearData.getTimestamp();
+            if (lastAppearData != null) {
+                return lastAppearData.getTimestamp();
             }
             else {
                 return -1;
@@ -129,18 +130,20 @@ public class SkillBlockManager {
 
 
 
-        public AppearData previousAppearData;
-        public void add(Block block, int timeStamp, int priority, SkillBlockAppearanceApplier skillBlockAppearanceApplier) {
+        public AppearData lastAppearData;
+        public void add(Block block, int timeStamp, int priority, SkillBlockAppearanceApplier skillBlockAppearanceApplier, ActiveData.ActiveEntry activeEntry) {
             AppearData appearData2 = new AppearData();
             appearData2.setOriginalBlockState(block.getState());
             appearData2.setTimestamp(timeStamp);
             appearData2.setPriority(priority);
-            appearData2.setPreviousAppearData(previousAppearData);
-            if (previousAppearData != null) {
-                previousAppearData.setNextAppearData(appearData2);
+            appearData2.setPreviousAppearData(lastAppearData);
+            appearData2.setActiveEntry(activeEntry);
+            appearData2.setAppearDataBig(this);
+            if (lastAppearData != null) {
+                lastAppearData.setNextAppearData(appearData2);
             }
             if (!appearData2.swap()) {
-                previousAppearData = appearData2;
+                lastAppearData = appearData2;
                 skillBlockAppearanceApplier.apply(block);
                 notifyHeap();
             }
@@ -153,6 +156,36 @@ public class SkillBlockManager {
 
 
     public static class AppearData {
+
+
+        public ActiveData.ActiveEntry getActiveEntry() {
+            return activeEntry;
+        }
+
+        public void setActiveEntry(ActiveData.ActiveEntry activeEntry) {
+            this.activeEntry = activeEntry;
+        }
+
+        //        Location activeLocation;
+//        public Location getActiveLocation() {
+//            return activeLocation;
+//        }
+//        public void setActiveLocation(Location activeLocation) {
+//            this.activeLocation = activeLocation;
+//        }
+        ActiveData.ActiveEntry activeEntry;
+
+
+
+
+        AppearDataBig appearDataBig;
+        public AppearDataBig getAppearDataBig() {
+            return appearDataBig;
+        }
+        public void setAppearDataBig(AppearDataBig appearDataBig) {
+            this.appearDataBig = appearDataBig;
+        }
+
 
         SkillBlockType skillBlockType;
         public SkillBlockType getSkillBlockType() {
@@ -216,11 +249,6 @@ public class SkillBlockManager {
             if (skillBlockType != previousAppearData.getSkillBlockType()) { return false; }
             if (priority >= previousAppearData.getPriority()) { return false; }
 
-
-
-
-
-
             BlockState blockState1 = previousAppearData.getOriginalBlockState();
             BlockState blockState2 = getOriginalBlockState();
             previousAppearData.setOriginalBlockState(blockState2);
@@ -235,6 +263,35 @@ public class SkillBlockManager {
             swap();
 
             return true;
+        }
+
+        public void cancel() {
+            if (nextAppearData != null) {
+                nextAppearData.setOriginalBlockState(originalBlockState);
+                nextAppearData.setPreviousAppearData(previousAppearData);
+            }
+            else {
+                //这个就是最后的了
+                appearDataBig.lastAppearData = previousAppearData;
+
+                if (originalBlockState != null) {
+                    originalBlockState.update(true, false);
+
+                }
+            }
+
+            if (previousAppearData != null) {
+                previousAppearData.setNextAppearData(nextAppearData);
+            }
+            else {
+                appearDataBig.cancel();
+            }
+
+
+            Location location = activeEntry.getActiveData().getLocation();
+            UUID uuid = activeEntry.getActiveData().getUuid();
+            SkillBlockType skillBlockType = activeEntry.getActiveData().getSkillBlockType();
+            activeTriMap.remove(location, uuid, skillBlockType).priorityQueue.remove(activeEntry.getIndex());
         }
 
 
@@ -265,7 +322,7 @@ public class SkillBlockManager {
         public void apply(Player player) {
             int currentTick = Bukkit.getCurrentTick();
             while (!priorityQueue.isEmpty()) {
-                ActiveEntry activeEntry = (ActiveEntry) priorityQueue.get(0);
+                ActiveEntry activeEntry = priorityQueue.get(0);
                 if (activeEntry.getInt() <= currentTick) {
                     priorityQueue.pop();
                 }
@@ -278,6 +335,48 @@ public class SkillBlockManager {
 
         }
 
+        public ActiveEntry add(int priority, int timestamp, SkillBlockActiveApplier skillBlockActiveApplier) {
+            ActiveEntry activeEntry = new ActiveEntry();
+            activeEntry.setPriority(priority);
+            activeEntry.setInt(timestamp);
+            activeEntry.setSkillBlockActiveApplier(skillBlockActiveApplier);
+            activeEntry.setActiveData(this);
+            priorityQueue.insert(activeEntry);
+            return activeEntry;
+            //todo 注册到全局任务清除而不是懒删除
+//            LibScheduler.registerTask(activeEntry);
+        }
+
+
+        IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap();
+
+        Location location;
+        public Location getLocation() {
+            return location;
+        }
+        public void setLocation(Location location) {
+            this.location = location;
+        }
+
+
+        UUID uuid;
+        public UUID getUuid() {
+            return uuid;
+        }
+        public void setUuid(UUID uuid) {
+            this.uuid = uuid;
+        }
+
+
+        SkillBlockType skillBlockType;
+        public SkillBlockType getSkillBlockType() {
+            return skillBlockType;
+        }
+        public void setSkillBlockType(SkillBlockType skillBlockType) {
+            this.skillBlockType = skillBlockType;
+        }
+
+
         public static class ActiveEntry extends MergedLibNotifyTask{
             public SkillBlockActiveApplier getSkillBlockActiveApplier() {
                 return skillBlockActiveApplier;
@@ -289,63 +388,25 @@ public class SkillBlockManager {
 
             SkillBlockActiveApplier skillBlockActiveApplier;
 
+
+            int priority;
             public int getPriority() {
                 return priority;
             }
-
             public void setPriority(int priority) {
                 this.priority = priority;
             }
 
-            int priority;
 
+            ActiveData activeData;
             public ActiveData getActiveData() {
                 return activeData;
             }
-
             public void setActiveData(ActiveData activeData) {
                 this.activeData = activeData;
             }
 
-            ActiveData activeData;
-
-
         }
-
-        public void add(int priority, int timestamp, SkillBlockActiveApplier skillBlockActiveApplier) {
-            ActiveEntry activeEntry = new ActiveEntry();
-            activeEntry.setPriority(priority);
-            activeEntry.setInt(timestamp);
-            activeEntry.setSkillBlockActiveApplier(skillBlockActiveApplier);
-            activeEntry.setActiveData(this);
-            priorityQueue.insert(activeEntry);
-            //todo 注册到全局任务清除而不是懒删除
-//            LibScheduler.registerTask(activeEntry);
-        }
-
-
-        IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap();
-
-        Location location;
-
-        public UUID getUuid() {
-            return uuid;
-        }
-
-        public void setUuid(UUID uuid) {
-            this.uuid = uuid;
-        }
-
-        public Location getLocation() {
-            return location;
-        }
-
-        public void setLocation(Location location) {
-            this.location = location;
-        }
-
-
-        UUID uuid;
 
     }
 
