@@ -23,6 +23,7 @@ import org.ajls.megawallsclasses.nmsmodify.TamedTeleport;
 import org.ajls.megawallsclasses.playerdata.PlayerDataManager;
 import org.ajls.megawallsclasses.provider.NearbyJudge;
 import org.ajls.megawallsclasses.rating.Rating;
+import org.ajls.megawallsclasses.skillblock.SkillBlockManager;
 import org.ajls.megawallsclasses.types.DamageType;
 import org.ajls.megawallsclasses.utils.EventU;
 import org.ajls.megawallsclasses.utils.InventoryIterator;
@@ -2888,7 +2889,7 @@ public class MyListener implements Listener {
 //        if (block_blizzardTimes.containsKey(block)) {
 //            HashMapUtils.hashMapIncrease(block, block_blizzardTimes); // add 1 so can't be turned into original block ,except reblizzared it
 //        }
-        block_blizzardBlockState.remove(block); // destroyed
+        SkillBlockManager.cancelAll(block.getLocation());
         sensor_warden.remove(block);
         if (material == Material.SNOW_BLOCK) {
             event.setDropItems(false);

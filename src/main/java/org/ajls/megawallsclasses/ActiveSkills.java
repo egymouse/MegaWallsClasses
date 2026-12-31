@@ -46,8 +46,6 @@ public class ActiveSkills {
     static HashMap<UUID, BukkitTask> tnt_explode_task = new HashMap<>();
     static HashMap<UUID, UUID> tornado_shaman = new HashMap<>();
     static HashMap<UUID, BukkitTask> snowman_blizzardTask = new HashMap<>();
-    static HashMap<Block, Integer> block_blizzardTimes = new HashMap<>(); // check the latest time block was turned into blizzard preventing previous blizzard make block normal
-    static HashMap<Block, BlockState> block_blizzardBlockState = new HashMap<>();
 
     public static HashSet<HashMap<UUID, BukkitTask>> cancelWhenOfflineTask = new HashSet<>();
 
@@ -764,45 +762,6 @@ public class ActiveSkills {
                                 player,
                                 SkillBlockType.BLIZZARD,
                                 0);
-
-
-//                        boolean turn = false;
-//                        if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
-//                            turn = true;
-//                            BlockState state = block.getState();
-//                            block_blizzardBlockState.put(block, state);
-//                        }
-//                        if (turn) {
-//                            block.setType(Material.SNOW_BLOCK, false);
-//                        }
-//                        if (block.getType() != Material.SNOW_BLOCK) {
-//
-//                        }
-//                        /*
-//                                                if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
-//                            BlockState state = block.getState();
-//                            block_blizzardBlockState.put(block, state);
-//                        }
-//                        if (block.getType() != Material.SNOW_BLOCK) {
-//                            block.setType(Material.SNOW_BLOCK, false);
-//                        }
-//                         */
-//                        int blizzardTimes = HashMapUtils.hashMapIncrease(block, block_blizzardTimes);
-//                        BukkitScheduler scheduler = Bukkit.getScheduler();
-//                        scheduler.scheduleSyncDelayedTask(plugin, () -> {
-////                        Block newBlock = location1.getBlock();
-//                            if ( block_blizzardTimes.get(block) == blizzardTimes) {
-//                                block_blizzardTimes.remove(block);
-//                                BlockState blockState = block_blizzardBlockState.remove(block);
-//                                if (blockState != null) {
-//                                    blockState.update(true);  //这里apply因为这个是长期的state
-//                                }
-//                            }
-////                            if ( block_blizzardTimes.get(block) == blizzardTimes) {   //block.getType().equals(Material.SNOW_BLOCK) &&
-////                                state.update(true); // update the block by this state
-//////                                block.setType(material, false);
-////                            }
-//                        }, 200);
                     }
                 }
             }
