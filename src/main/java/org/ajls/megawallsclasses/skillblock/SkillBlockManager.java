@@ -13,15 +13,32 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class SkillBlockManager {
     //location, uuid, type, 获取全局heap中的扎啤data
     public static TripleHashMap<Location, UUID, SkillBlockType, ActiveData> activeTriMap = new TripleHashMap<>();
     public static HashMap<Location, AppearDataBig> appearMap = new HashMap<Location, AppearDataBig>();
+    public static TripleHashMap<UUID, SkillBlockType, Integer, HashSet<AppearData>> appearPlayerBasedMap = new TripleHashMap<>();
 
+    public static void addAppearPlayerBasedMap(UUID uuid, SkillBlockType skillBlockType, Integer integer, AppearData appearData) {
+        HashSet<AppearData> hashSet = appearPlayerBasedMap.get(uuid, skillBlockType, integer);
+        if (hashSet == null) {
+            hashSet = new HashSet<>();
+            appearPlayerBasedMap.put(uuid, skillBlockType, integer, hashSet);
+        }
+        hashSet.add(appearData);
+    }
+
+    public static void removeAppearPlayerBasedMap(UUID uuid, SkillBlockType skillBlockType, Integer integer, AppearData appearData) {
+        HashSet<AppearData> hashSet = appearPlayerBasedMap.get(uuid, skillBlockType, integer);
+        if (hashSet != null) {
+            hashSet.remove(appearData);
+            if (hashSet.isEmpty()) {
+                appearPlayerBasedMap.remove(uuid, skillBlockType, integer);
+            }
+        }
+    }
 
 
     public static void register(Location activeLocation,
@@ -62,12 +79,21 @@ public class SkillBlockManager {
         }
         appearDataBig.add(appearBlock, currentTimestamp, priority, skillBlockAppearanceApplier, activeEntry);
 
+    }
 
+    public static void cancelAll(Location location) {
+        if (appearMap.containsKey(location)) {
+            appearMap.get(location).cancelAll();
+        }
+    }
 
-
-
-
-
+    public static void cancelAll(UUID uuid, SkillBlockType skillBlockType, Integer priority) {
+        HashSet<AppearData> appearDataSet = appearPlayerBasedMap.remove(uuid, skillBlockType, priority);
+        if (appearDataSet != null) {
+            for (AppearData appearData : appearDataSet) {
+                appearData.cancel();
+            }
+        }
     }
 
     public static class AppearDataBig extends MergedLibNotifyTask{
@@ -86,6 +112,7 @@ public class SkillBlockManager {
             while (appearData != null) {
                 if (currentTick >= appearData.getTimestamp()) {
                     blockState = appearData.getOriginalBlockState();
+                    appearData.cancelWithoutUpdate();  //其实在activeData那里也过期了，没必要那么紧急
                     appearData = appearData.getPreviousAppearData();;
                 }
                 else {
@@ -94,15 +121,11 @@ public class SkillBlockManager {
             }
             if (blockState != null) {
                 blockState.update(true, false);
-                lastAppearData = appearData;
 
                 if (appearData != null) {
                     appearData.setNextAppearData(null);
                 }
-                else {
-                    cancel();
-                }
-
+                setLastAppearData(appearData);
             }
         }
 
@@ -112,7 +135,8 @@ public class SkillBlockManager {
                 return lastAppearData.getTimestamp();
             }
             else {
-                return -1;
+                throw new RuntimeException("检查一下有没有正常cancel");
+//                return -1;
             }
 
         }
@@ -132,6 +156,19 @@ public class SkillBlockManager {
         }
 
 
+        public AppearData getLastAppearData() {
+            return lastAppearData;
+        }
+
+        public void setLastAppearData(AppearData lastAppearData) {
+            this.lastAppearData = lastAppearData;
+            if (lastAppearData != null) {
+                notifyHeap();
+            }
+            else {
+                cancel();
+            }
+        }
 
         public AppearData lastAppearData;
         public void add(Block block, int timeStamp, int priority, SkillBlockAppearanceApplier skillBlockAppearanceApplier, ActiveData.ActiveEntry activeEntry) {
@@ -142,15 +179,29 @@ public class SkillBlockManager {
             appearData2.setPreviousAppearData(lastAppearData);
             appearData2.setActiveEntry(activeEntry);
             appearData2.setAppearDataBig(this);
+            addAppearPlayerBasedMap(appearData2.getUUID(), appearData2.getSkillBlockType(), appearData2.getPriority(), appearData2);
             if (lastAppearData != null) {
                 lastAppearData.setNextAppearData(appearData2);
             }
             if (!appearData2.swap()) {
-                lastAppearData = appearData2;
+                setLastAppearData(appearData2);
                 skillBlockAppearanceApplier.apply(block);
-                notifyHeap();
+            }
+        }
+
+
+        public void cancelAll() {
+            if (lastAppearData == null) {
+                throw new RuntimeException("lastAppearData不应该是null");
             }
 
+            BlockState originalBlockState = null;
+            while (lastAppearData != null) {
+                originalBlockState = lastAppearData.cancelWithoutUpdate();
+                lastAppearData = lastAppearData.getPreviousAppearData();
+            }
+            originalBlockState.update(true, true);
+            cancel();
         }
 
     }
@@ -160,26 +211,13 @@ public class SkillBlockManager {
 
     public static class AppearData {
 
-
+        ActiveData.ActiveEntry activeEntry;
         public ActiveData.ActiveEntry getActiveEntry() {
             return activeEntry;
         }
-
         public void setActiveEntry(ActiveData.ActiveEntry activeEntry) {
             this.activeEntry = activeEntry;
         }
-
-        //        Location activeLocation;
-//        public Location getActiveLocation() {
-//            return activeLocation;
-//        }
-//        public void setActiveLocation(Location activeLocation) {
-//            this.activeLocation = activeLocation;
-//        }
-        ActiveData.ActiveEntry activeEntry;
-
-
-
 
         AppearDataBig appearDataBig;
         public AppearDataBig getAppearDataBig() {
@@ -190,13 +228,6 @@ public class SkillBlockManager {
         }
 
 
-        SkillBlockType skillBlockType;
-        public SkillBlockType getSkillBlockType() {
-            return skillBlockType;
-        }
-        public void setSkillBlockType(SkillBlockType skillBlockType) {
-            this.skillBlockType = skillBlockType;
-        }
 
 
         int priority;
@@ -243,13 +274,26 @@ public class SkillBlockManager {
         }
 
 
+        public UUID getUUID() {
+            return activeEntry.getActiveData().getUuid();
+        }
+
+        public Location getLocation(){
+            return appearDataBig.getLocation();
+        }
+
+        public SkillBlockType getSkillBlockType() {
+            return activeEntry.getActiveData().getSkillBlockType();
+        }
 
 
 
 
-        public boolean swap() {
+
+
+        public boolean swap() {//todo 如果是同类型直接合并
             if (previousAppearData == null) return false;
-            if (skillBlockType != previousAppearData.getSkillBlockType()) { return false; }
+            if (getSkillBlockType() != previousAppearData.getSkillBlockType()) { return false; }
             if (priority >= previousAppearData.getPriority()) { return false; }
 
             BlockState blockState1 = previousAppearData.getOriginalBlockState();
@@ -275,7 +319,7 @@ public class SkillBlockManager {
             }
             else {
                 //这个就是最后的了
-                appearDataBig.lastAppearData = previousAppearData;
+                appearDataBig.setLastAppearData(previousAppearData);
 
                 if (originalBlockState != null) {
                     originalBlockState.update(true, false);
@@ -286,15 +330,22 @@ public class SkillBlockManager {
             if (previousAppearData != null) {
                 previousAppearData.setNextAppearData(nextAppearData);
             }
-            else {
-                appearDataBig.cancel();
-            }
 
 
+            cancelWithoutUpdate();
+        }
+
+        public void cancelWithoutBlockRecover() {
+
+        }
+
+        public BlockState cancelWithoutUpdate() {
             Location location = activeEntry.getActiveData().getLocation();
             UUID uuid = activeEntry.getActiveData().getUuid();
             SkillBlockType skillBlockType = activeEntry.getActiveData().getSkillBlockType();
             activeTriMap.remove(location, uuid, skillBlockType).priorityQueue.remove(activeEntry.getIndex());
+            removeAppearPlayerBasedMap(uuid, skillBlockType, getPriority(), this);
+            return originalBlockState;
         }
 
 
