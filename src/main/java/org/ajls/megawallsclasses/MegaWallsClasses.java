@@ -49,6 +49,8 @@ import static org.ajls.trackercompass.MyListener.setTracked_teams;
 public final class MegaWallsClasses extends JavaPlugin {
     public static MegaWallsClasses plugin;
     public static boolean speedMode = true;
+    public static boolean skillBlockManger = true;
+    public static boolean skillBlockDebugMessage = true;
 
     public static MidiMusicPlayer getMidiMusicPlayer() {
         return midiMusicPlayer;

@@ -290,10 +290,18 @@ public class SkillBlockManager {
 
 
 
-        public boolean swap() {//todo 如果是同类型直接合并
+        public boolean swap() {
             if (previousAppearData == null) return false;
             if (getSkillBlockType() != previousAppearData.getSkillBlockType()) { return false; }
-            if (priority >= previousAppearData.getPriority()) { return false; }
+            if (priority > previousAppearData.getPriority()) { return false; }
+            else if (priority == previousAppearData.getPriority()) {  // 如果是同类型同优先级直接合并
+                previousAppearData.setNextAppearData(null);
+                if (previousAppearData.getTimestamp() < getTimestamp()) {
+                    previousAppearData.setTimestamp(getTimestamp());
+                }
+                this.cancelWithoutUpdate();
+                return false;
+            }
 
             BlockState blockState1 = previousAppearData.getOriginalBlockState();
             BlockState blockState2 = getOriginalBlockState();
