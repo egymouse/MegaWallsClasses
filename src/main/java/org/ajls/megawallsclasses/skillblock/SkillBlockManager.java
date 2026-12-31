@@ -1,7 +1,10 @@
 package org.ajls.megawallsclasses.skillblock;
 
 import org.ajls.lib.collection.TripleHashMap;
+import org.ajls.lib.index.IndexedC;
+import org.ajls.lib.integer.Int;
 import org.ajls.lib.queue.IndexedIntBinaryHeap;
+import org.ajls.lib.queue.IndexedIntI;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.MergedLibNotifyTask;
 import org.bukkit.Bukkit;
@@ -348,7 +351,7 @@ public class SkillBlockManager {
         }
 
 
-        IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap();
+        IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap<>();
 
         Location location;
         public Location getLocation() {
@@ -377,7 +380,7 @@ public class SkillBlockManager {
         }
 
 
-        public static class ActiveEntry extends MergedLibNotifyTask{
+        public static class ActiveEntry extends IndexedC implements IndexedIntI {
             public SkillBlockActiveApplier getSkillBlockActiveApplier() {
                 return skillBlockActiveApplier;
             }
@@ -389,13 +392,6 @@ public class SkillBlockManager {
             SkillBlockActiveApplier skillBlockActiveApplier;
 
 
-            int priority;
-            public int getPriority() {
-                return priority;
-            }
-            public void setPriority(int priority) {
-                this.priority = priority;
-            }
 
 
             ActiveData activeData;
@@ -406,6 +402,22 @@ public class SkillBlockManager {
                 this.activeData = activeData;
             }
 
+
+            int priority;
+            public int getPriority() {
+                return priority;
+            }
+            public void setPriority(int priority) {
+                this.priority = priority;
+            }
+            @Override
+            public int getInt() {
+                return priority;
+            }
+            @Override
+            public void setInt(int intValue) {
+                this.priority = intValue;
+            }
         }
 
     }
