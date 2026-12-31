@@ -135,8 +135,7 @@ public class SkillBlockManager {
                 return lastAppearData.getTimestamp();
             }
             else {
-                throw new RuntimeException("检查一下有没有正常cancel");
-//                return -1;
+                return -1;
             }
 
         }
