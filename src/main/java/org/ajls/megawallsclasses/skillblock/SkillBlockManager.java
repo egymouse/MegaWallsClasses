@@ -57,8 +57,8 @@ public class SkillBlockManager {
             appearDataBig = new AppearDataBig();
             appearDataBig.setLocation(activeLocation);
             appearMap.put(appearLocation, appearDataBig);
+            LibScheduler.registerTask(appearDataBig);
         }
-
         appearDataBig.add(appearBlock, currentTimestamp, priority, skillBlockAppearanceApplier);
 
 
@@ -72,7 +72,7 @@ public class SkillBlockManager {
     public static class AppearDataBig extends MergedLibNotifyTask{
 
         AppearDataBig() {
-            LibScheduler.registerTask(this);
+
         }
         @Override
         public void run() {
@@ -142,6 +142,7 @@ public class SkillBlockManager {
             if (!appearData2.swap()) {
                 previousAppearData = appearData2;
                 skillBlockAppearanceApplier.apply(block);
+                notifyHeap();
             }
 
         }
