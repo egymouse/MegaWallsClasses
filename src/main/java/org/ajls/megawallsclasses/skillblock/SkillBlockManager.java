@@ -1,6 +1,5 @@
 package org.ajls.megawallsclasses.skillblock;
 
-import com.mojang.datafixers.kinds.App;
 import org.ajls.lib.collection.NestedMap;
 import org.ajls.lib.collection.TripleHashMap;
 import org.ajls.lib.queue.IndexedBinaryHeap;
@@ -49,7 +48,7 @@ public class SkillBlockManager {
         }
 
 
-        activeData.add(priority, currentTimestamp, skillBlockActiveApplier);
+        activeData.add(player.getUniqueId(), skillBlockType, priority, currentTimestamp, skillBlockActiveApplier);
 
 
         AppearDataBig appearDataBig = appearMap.get(appearLocation);
@@ -261,20 +260,27 @@ public class SkillBlockManager {
     }
 
     public static class ActiveData   {
+        public NestedMap<UUID, SkillBlockType, IndexedIntBinaryHeap<ActiveEntry>> queues = new NestedMap<>();
+
 
         public void apply(Player player) {
             int currentTick = Bukkit.getCurrentTick();
-            while (!priorityQueue.isEmpty()) {
-                ActiveEntry activeEntry = (ActiveEntry) priorityQueue.get(0);
-                if (activeEntry.getInt() <= currentTick) {
-                    priorityQueue.pop();
-                }
-                else {
-                    activeEntry.getSkillBlockActiveApplier().apply(player);
-                    break;
+
+            for (UUID uuid : queues.keySet()) {
+                Map<SkillBlockType, IndexedIntBinaryHeap<ActiveEntry>> inner = queues.inner(uuid);
+                for (IndexedIntBinaryHeap<ActiveEntry> priorityQueue : inner.values()) {
+                    while (!priorityQueue.isEmpty()) {
+                        ActiveEntry activeEntry = priorityQueue.get(0);
+                        if (activeEntry.getInt() <= currentTick) {
+                            priorityQueue.pop();//todo 内存泄露 怎么安全把priorityQueue从nestedmap中移除啊
+                        }
+                        else {
+                            activeEntry.getSkillBlockActiveApplier().apply(player);
+                            break;
+                        }
+                    }
                 }
             }
-
 
         }
 
@@ -312,7 +318,12 @@ public class SkillBlockManager {
 
         }
 
-        public void add(int priority, int timestamp, SkillBlockActiveApplier skillBlockActiveApplier) {
+        public void add(UUID uuid, SkillBlockType skillBlockType, int priority, int timestamp, SkillBlockActiveApplier skillBlockActiveApplier) {
+            IndexedIntBinaryHeap<ActiveEntry> priorityQueue = queues.get(uuid, skillBlockType);
+            if (priorityQueue == null) {
+                priorityQueue = new IndexedIntBinaryHeap<>();
+                queues.put(uuid, skillBlockType, priorityQueue);
+            }
             ActiveEntry activeEntry = new ActiveEntry();
             activeEntry.setPriority(priority);
             activeEntry.setInt(timestamp);
@@ -324,7 +335,7 @@ public class SkillBlockManager {
         }
 
 
-        IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap();
+
 
         Location location;
 

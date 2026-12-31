@@ -165,6 +165,7 @@ public final class MegaWallsClasses extends JavaPlugin {
     //todo 高版本伤害逻辑给布吉岛职业战争
     //todo hook ClientboundSetEquipmentPacket 来call event
     //todo 基岩版力量
+    //todo 通过mapchunk把屏障变成红色染色玻璃
     //
     //### 方案 A：只是不想看到警告（推荐，离线服）
     //
