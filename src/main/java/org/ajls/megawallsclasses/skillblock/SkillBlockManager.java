@@ -369,7 +369,7 @@ public class SkillBlockManager {
     public static void apply(Player player) {
         Location location = player.getLocation();
         Location blockLocation = toBlockLocation(location);
-        Map<UUID, Map<SkillBlockType, ActiveData>> map = activeTriMap.get(location);
+        Map<UUID, Map<SkillBlockType, ActiveData>> map = activeTriMap.get(blockLocation);
         if (map != null) {
             for (Map<SkillBlockType, ActiveData> inner : map.values()) {
                 for (ActiveData activeData : inner.values()) {
