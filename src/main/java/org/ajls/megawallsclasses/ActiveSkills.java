@@ -8,6 +8,8 @@ import org.ajls.lib.utils.PlayerU;
 import org.ajls.lib.utils.ScoreboardU;
 import org.ajls.megawallsclasses.customclasses.WardenClass;
 import org.ajls.megawallsclasses.maths.Cylinder;
+import org.ajls.megawallsclasses.skillblock.SkillBlockManager;
+import org.ajls.megawallsclasses.skillblock.SkillBlockType;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
@@ -753,43 +755,54 @@ public class ActiveSkills {
                     Block block = location1.getBlock();
 //                    Material material = block.getType();
                     if (!block.isPassable()) {  //!block.isEmpty() &&
-                        boolean turn = false;
-                        if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
-                            turn = true;
-                            BlockState state = block.getState();
-                            block_blizzardBlockState.put(block, state);
-                        }
-                        if (turn) {
-                            block.setType(Material.SNOW_BLOCK, false);
-                        }
-                        if (block.getType() != Material.SNOW_BLOCK) {
 
-                        }
-                        /*
-                                                if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
-                            BlockState state = block.getState();
-                            block_blizzardBlockState.put(block, state);
-                        }
-                        if (block.getType() != Material.SNOW_BLOCK) {
-                            block.setType(Material.SNOW_BLOCK, false);
-                        }
-                         */
-                        int blizzardTimes = HashMapUtils.hashMapIncrease(block, block_blizzardTimes);
-                        BukkitScheduler scheduler = Bukkit.getScheduler();
-                        scheduler.scheduleSyncDelayedTask(plugin, () -> {
-//                        Block newBlock = location1.getBlock();
-                            if ( block_blizzardTimes.get(block) == blizzardTimes) {
-                                block_blizzardTimes.remove(block);
-                                BlockState blockState = block_blizzardBlockState.remove(block);
-                                if (blockState != null) {
-                                    blockState.update(true);  //这里apply因为这个是长期的state
-                                }
-                            }
-//                            if ( block_blizzardTimes.get(block) == blizzardTimes) {   //block.getType().equals(Material.SNOW_BLOCK) &&
-//                                state.update(true); // update the block by this state
-////                                block.setType(material, false);
+                        SkillBlockManager.register(location1,
+                                location1,
+                                (player1) -> { },
+                                (block1) -> {block.setType(Material.SNOW_BLOCK, false);},
+                                200,
+                                player,
+                                SkillBlockType.BLIZZARD,
+                                0);
+
+
+//                        boolean turn = false;
+//                        if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
+//                            turn = true;
+//                            BlockState state = block.getState();
+//                            block_blizzardBlockState.put(block, state);
+//                        }
+//                        if (turn) {
+//                            block.setType(Material.SNOW_BLOCK, false);
+//                        }
+//                        if (block.getType() != Material.SNOW_BLOCK) {
+//
+//                        }
+//                        /*
+//                                                if (!block_blizzardBlockState.containsKey(block)) { // block wasn't blizzard or destroyed
+//                            BlockState state = block.getState();
+//                            block_blizzardBlockState.put(block, state);
+//                        }
+//                        if (block.getType() != Material.SNOW_BLOCK) {
+//                            block.setType(Material.SNOW_BLOCK, false);
+//                        }
+//                         */
+//                        int blizzardTimes = HashMapUtils.hashMapIncrease(block, block_blizzardTimes);
+//                        BukkitScheduler scheduler = Bukkit.getScheduler();
+//                        scheduler.scheduleSyncDelayedTask(plugin, () -> {
+////                        Block newBlock = location1.getBlock();
+//                            if ( block_blizzardTimes.get(block) == blizzardTimes) {
+//                                block_blizzardTimes.remove(block);
+//                                BlockState blockState = block_blizzardBlockState.remove(block);
+//                                if (blockState != null) {
+//                                    blockState.update(true);  //这里apply因为这个是长期的state
+//                                }
 //                            }
-                        }, 200);
+////                            if ( block_blizzardTimes.get(block) == blizzardTimes) {   //block.getType().equals(Material.SNOW_BLOCK) &&
+////                                state.update(true); // update the block by this state
+//////                                block.setType(material, false);
+////                            }
+//                        }, 200);
                     }
                 }
             }

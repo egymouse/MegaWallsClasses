@@ -40,6 +40,8 @@ public class SkillBlockManager {
         }
     }
 
+    //todo 加入null适配 比如只有主动没有方块的，和只有方块没有主动的
+
 
     public static void register(Location activeLocation,
                                 Location appearLocation,
@@ -112,7 +114,7 @@ public class SkillBlockManager {
             while (appearData != null) {
                 if (currentTick >= appearData.getTimestamp()) {
                     blockState = appearData.getOriginalBlockState();
-//                    appearData.cancelWithoutUpdate();  //其实在activeData那里也过期了，没必要那么紧急
+                    appearData.cancelWithoutUpdate();  //其实在activeData那里也过期了，没必要那么紧急
                     appearData = appearData.getPreviousAppearData();;
                 }
                 else {
@@ -350,9 +352,12 @@ public class SkillBlockManager {
             Location location = activeEntry.getActiveData().getLocation();
             UUID uuid = activeEntry.getActiveData().getUuid();
             SkillBlockType skillBlockType = activeEntry.getActiveData().getSkillBlockType();
-            activeTriMap.remove(location, uuid, skillBlockType).priorityQueue.remove(activeEntry.getIndex());
+            ActiveData activeData = activeTriMap.remove(location, uuid, skillBlockType);
+            if (activeData != null) {
+                activeData.remove(activeEntry.getIndex());
+            }
             removeAppearPlayerBasedMap(uuid, skillBlockType, getPriority(), this);
-            Bukkit.broadcastMessage(getLocation() + " " + getUUID() + " " + getSkillBlockType() + "在显示被取消");
+//            Bukkit.broadcastMessage(getLocation() + " " + getUUID() + " " + getSkillBlockType() + "在显示被取消");
             return originalBlockState;
         }
 
@@ -360,6 +365,7 @@ public class SkillBlockManager {
     }
 
     public static Location toBlockLocation(Location location) {
+        if (location == null) return null;
         Location blockLocation = location.toBlockLocation();
         blockLocation.setYaw(0);
         blockLocation.setPitch(0);
@@ -387,12 +393,15 @@ public class SkillBlockManager {
                 ActiveEntry activeEntry = priorityQueue.get(0);
                 if (activeEntry.getTimestamp() <= currentTick) {
                     priorityQueue.pop();
-                    Bukkit.broadcastMessage(getLocation() + " " + getUuid() + " " + getSkillBlockType() + "在主动被取消");
+//                    Bukkit.broadcastMessage(getLocation() + " " + getUuid() + " " + getSkillBlockType() + "在主动被取消");
                 }
                 else {
                     activeEntry.getSkillBlockActiveApplier().apply(player);
                     break;
                 }
+            }
+            if (priorityQueue.isEmpty()) {
+                activeTriMap.remove(getLocation(), getUuid(), getSkillBlockType());
             }
 
 
@@ -413,6 +422,9 @@ public class SkillBlockManager {
 
         IndexedIntBinaryHeap<ActiveEntry> priorityQueue = new IndexedIntBinaryHeap<>();
 
+        public void remove(int index) {
+            priorityQueue.remove(index);
+        }
         Location location;
         public Location getLocation() {
             return location;
