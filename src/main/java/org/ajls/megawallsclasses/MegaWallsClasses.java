@@ -481,7 +481,6 @@ public final class MegaWallsClasses extends JavaPlugin {
                     }
                 }
 
-                SkillBlockManager.tick();
                 SkillBlockManager.apply(player);
 
 

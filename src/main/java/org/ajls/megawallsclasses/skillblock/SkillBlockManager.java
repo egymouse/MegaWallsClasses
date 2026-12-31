@@ -1,5 +1,6 @@
 package org.ajls.megawallsclasses.skillblock;
 
+import com.mojang.datafixers.kinds.App;
 import org.ajls.lib.collection.NestedMap;
 import org.ajls.lib.collection.TripleHashMap;
 import org.ajls.lib.queue.IndexedBinaryHeap;
@@ -19,8 +20,9 @@ import java.util.UUID;
 public class SkillBlockManager {
     //location, uuid, type, 获取全局heap中的扎啤data
     public static TripleHashMap<Location, UUID, SkillBlockType, ActiveData> activeTriMap = new TripleHashMap<>();
+    public static HashMap<Location, AppearDataBig> appearMap = new HashMap<Location, AppearDataBig>();
 
-    public static AppearData previousAppearData;
+
 
     public static void register(Location activeLocation,
                                 Location appearLocation,
@@ -30,6 +32,8 @@ public class SkillBlockManager {
                                 Player player,
                                 SkillBlockType skillBlockType,
                                 int priority) {
+        activeLocation = toBlockLocation(activeLocation);
+        appearLocation = toBlockLocation(appearLocation);
 
         Block appearBlock = appearLocation.getBlock();
 
@@ -48,18 +52,16 @@ public class SkillBlockManager {
         activeData.add(priority, currentTimestamp, skillBlockActiveApplier);
 
 
-        AppearData appearData2 = new AppearData();
-        appearData2.setOriginalBlockState(appearLocation.getBlock().getState());
-        appearData2.setTimestamp(currentTimestamp);
-        appearData2.setPriority(priority);
-        appearData2.setPreviousAppearData(previousAppearData);
-        if (previousAppearData != null) {
-            previousAppearData.setNextAppearData(appearData2);
+        AppearDataBig appearDataBig = appearMap.get(appearLocation);
+        if (appearDataBig == null) {
+            appearDataBig = new AppearDataBig();
+            appearDataBig.setLocation(activeLocation);
+            appearMap.put(appearLocation, appearDataBig);
         }
-        if (!appearData2.swap()) {
-            previousAppearData = appearData2;
-            skillBlockAppearanceApplier.apply(appearLocation.getBlock());
-        }
+
+        appearDataBig.add(appearBlock, currentTimestamp, priority, skillBlockAppearanceApplier);
+
+
 
 
 
@@ -67,11 +69,86 @@ public class SkillBlockManager {
 
     }
 
-    public static void tick() {
-        if (previousAppearData != null) {
-            previousAppearData.tick();
+    public static class AppearDataBig extends MergedLibNotifyTask{
+
+        AppearDataBig() {
+            LibScheduler.registerTask(this);
         }
+        @Override
+        public void run() {
+            int currentTick = Bukkit.getCurrentTick();
+            BlockState blockState = null;
+            AppearData appearData = previousAppearData;
+            while (appearData != null) {
+                if (currentTick >= appearData.getTimestamp()) {
+                    blockState = appearData.getOriginalBlockState();
+                    appearData = appearData.getPreviousAppearData();;
+                }
+                else {
+                    break;
+                }
+            }
+            if (blockState != null) {
+                blockState.update(true, false);
+                previousAppearData = appearData;
+
+                if (appearData != null) {
+                    appearData.setNextAppearData(null);
+                }
+                else {
+                    cancel();
+                }
+
+            }
+        }
+
+        @Override
+        public int getInt() {
+            if (previousAppearData != null) {
+                return previousAppearData.getTimestamp();
+            }
+            else {
+                return -1;
+            }
+
+        }
+
+        @Override
+        public void cancel() {
+            super.cancel();
+            appearMap.remove(location);
+        }
+
+        Location location;
+        public Location getLocation() {
+            return location;
+        }
+        public void setLocation(Location location) {
+            this.location = location;
+        }
+
+
+
+        public AppearData previousAppearData;
+        public void add(Block block, int timeStamp, int priority, SkillBlockAppearanceApplier skillBlockAppearanceApplier) {
+            AppearData appearData2 = new AppearData();
+            appearData2.setOriginalBlockState(block.getState());
+            appearData2.setTimestamp(timeStamp);
+            appearData2.setPriority(priority);
+            appearData2.setPreviousAppearData(previousAppearData);
+            if (previousAppearData != null) {
+                previousAppearData.setNextAppearData(appearData2);
+            }
+            if (!appearData2.swap()) {
+                previousAppearData = appearData2;
+                skillBlockAppearanceApplier.apply(block);
+            }
+
+        }
+
     }
+
+
 
 
     public static class AppearData {
@@ -131,30 +208,7 @@ public class SkillBlockManager {
 
 
 
-        public void tick() {
-            int currentTick = Bukkit.getCurrentTick();
-            BlockState blockState = null;
-            AppearData appearData = this;
-            while (true) {
-                if (currentTick >= appearData.getTimestamp()) {
-                    blockState = appearData.getOriginalBlockState();
-                    if (appearData.getPreviousAppearData() == null) {
-                        break;
-                    }
-                    appearData = appearData.getPreviousAppearData();;
-                }
-                else {
-                    break;
-                }
-            }
-            if (blockState != null) {
-                appearData.setNextAppearData(null);
-                SkillBlockManager.previousAppearData = appearData;
-                blockState.update(true, false);
-            }
 
-
-        }
 
         public boolean swap() {
             if (previousAppearData == null) return false;

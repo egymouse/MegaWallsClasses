@@ -46,7 +46,7 @@ public class Test implements CommandExecutor {
             SkillBlockManager.register(player.getLocation(),
                     player.getLocation(),
                     (other) -> other.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20, 0)),
-                    (block -> block.setType(Material.WATER)),
+                    (block -> block.setType(Material.WATER, false)),
                     100,
                     player,
                     SkillBlockType.TEST,
